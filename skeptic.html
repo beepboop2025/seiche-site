@@ -7,7 +7,7 @@
 <meta name="description" content="The two questions a skeptical economist asks first, answered with the board's own numbers: the leak audit that prices what look-ahead would have bought, the orthogonal test that reruns event capture with the target's own variables removed, the final-vintage construction-PIT replay, the hash-chained notary, and what would falsify the whole board.">
 <link rel="canonical" href="https://seiche.info/skeptic">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/research-ui/research.css"><link rel="stylesheet" href="/research-ui/family-tokens.css"><link rel="stylesheet" href="/research-ui/seiche-pages.css"><style>
+<link rel="stylesheet" href="/research-ui/research.css"><link rel="stylesheet" href="/research-ui/family-tokens.css"><link rel="stylesheet" href="/research-ui/seiche-pages.css"><script src="/seiche-web.js" defer></script><style>
 :root { --bg:var(--research-bg,#000); --panel:var(--research-surface,#0b0d15); --edge:var(--research-line,#1c1f2b); --text:var(--research-text,#edeef4);
         --dim:var(--research-muted,#9aa0b6); --faint:var(--research-muted,#787f95); --accent:var(--research-accent,#abc7ff);
         --accent-soft:var(--research-accent,#abc7ff); --accent-bright:var(--research-accent,#abc7ff);
@@ -64,14 +64,14 @@ li { margin:6px 0; }
 .q { color:var(--accent-bright); font-weight:500; }
 </style>
 </head>
-<body><a class="research-skip" href="#main">Skip to content</a><header class="research-header"><div class="research-mast"><a class="research-identity" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M7 17c5-8 9 8 14 0s7-5 8-2M7 23c5-8 9 8 14 0s7-5 8-2"/></svg><span><strong>Seiche</strong></span></a><nav class="research-network" aria-label="Products"><a href="https://liquilens.in/">LiquiLens</a><a href="/" aria-current="page">Seiche</a><a href="https://liquilens-undertow.com/">Undertow</a></nav><a class="research-api" href="/developers">API &amp; MCP</a></div><nav class="research-tabs" aria-label="Seiche sections"><a href="/#today">Today</a><a href="/money-markets/">Money markets</a><a href="/gift-city/">GIFT City</a><a href="/#geography">India geography</a><a href="/#workbench">Workbench</a><a href="/#corpus">Market atlas</a><a href="/#research">Research</a><a href="/markets/">World markets</a><a href="/articles/">Published research</a><a href="/use-cases">Use cases</a><a href="/guide">Guide</a><a href="https://liquilens.in/investors/">Company &amp; investors</a></nav></header>
+<body><a class="research-skip" href="#main">Skip to content</a><header class="research-header"><div class="research-mast"><a class="research-identity" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M7 17c5-8 9 8 14 0s7-5 8-2M7 23c5-8 9 8 14 0s7-5 8-2"/></svg><span><strong>Seiche</strong></span></a><nav class="research-network" aria-label="Products"><a href="https://liquilens.in/">LiquiLens</a><a href="/" aria-current="page">Seiche</a><a href="https://liquilens-undertow.com/">Undertow</a></nav><a class="research-api" href="/developers">API &amp; MCP</a></div><nav class="research-tabs" aria-label="Seiche sections"><a href="/">Overview</a><a href="/money-markets/">Money markets</a><a href="/markets/">Markets</a><a href="/gift-city/">India</a><a href="/articles/" aria-current="page">Research</a><a href="https://liquilens.in/about/">Company</a></nav><nav class="research-subtabs" aria-label="Research"><a href="/articles/">Published research</a><a href="/investigations/">Investigations</a><a href="/dispatches/">Dispatches</a><a href="/methodology">Methodology</a><a href="/skeptic" aria-current="page">Skeptic pack</a><a href="/use-cases">Use cases</a><a href="/questions/">Questions</a><a href="/guide">Guide</a><a href="/#research">Research catalog</a></nav></header>
 <div class="top">
   <div class="wordmark">SEI<span>CHE</span></div>
   <div class="faint"><a href="/">back to the board</a> &middot; <a href="/methodology">methodology</a> &middot; <a href="/guide">plain English guide</a></div>
 </div>
 
 <h1 id="main">The skeptic pack</h1>
-<p class="faint mono">skeptic pack 2026-07-28 / board 0.16.18 estuary / board snapshot 2026-11-30</p>
+<p class="faint mono">skeptic pack 2026-07-28 / board 0.16.19 estuary / board snapshot 2026-12-02</p>
 <p class="dim">Two questions open every serious conversation about a board like
 this one. <span class="q">Isn't this just autocorrelation?</span> and
 <span class="q">isn't there look-ahead in your backtest?</span> The board has
@@ -84,7 +84,20 @@ source that serves it. A section whose artifact is missing says so rather than
 filling the space with confident prose.</p>
 
 <h2>1. The leak audit: what cheating would have bought</h2>
-<div class='gap'><strong>Not yet published.</strong> The leak audit is dark on this snapshot. It needs the deep layer live with enough scored history to rebuild the index three times and score every variant against the same event list; when that runs, this section prints what each deliberate leak would have bought.</div>
+<p>The one-switch protocol, run against ourselves. The audit rebuilds the same backtestable index with exactly ONE discipline deliberately broken, scores every variant against the SAME events, and publishes the gain that break would have bought. A clean pipeline is one whose published number sits at the bottom of its own audit table: everything above it is skill the board refuses to claim.</p>
+<p>The largest gain on offer today is <code>NORM_GLOBAL</code>: event AUROC 0.801 against the honest 0.779, a leakage gain of +0.022. That is the number a leaky version of this board would print instead, and it is exactly the number this board declines to print.</p>
+<div class="leak-audit-scroll" role="region" aria-label="Leakage audit results" tabindex="0"><table>
+<tr><th>toggle</th><th>what breaks</th><th>AUROC</th><th>recall</th><th>run precision</th><th>LG AUROC</th><th>LG recall</th></tr>
+<tr><td><code>clean</code></td><td><span class='dim'>the published pipeline: expanding windows, trailing smoothers</span></td><td class='num'>0.779</td><td class='num'>0.692</td><td class='num'>0.231</td><td class='num'>+0.000</td><td class='num'>+0.000</td></tr>
+<tr><td><code>NORM_GLOBAL</code></td><td><span class='dim'>every z/percentile standardized on the FULL sample</span></td><td class='num'>0.801</td><td class='num'>0.524</td><td class='num'>0.733</td><td class='num'>+0.022</td><td class='num'>-0.168</td></tr>
+<tr><td><code>TEMP_CENTER</code></td><td><span class='dim'>tails smoother centered - peeks 2 days forward</span></td><td class='num'>0.791</td><td class='num'>0.769</td><td class='num'>0.261</td><td class='num'>+0.012</td><td class='num'>+0.077</td></tr>
+<tr><td><code>THRESH_FIT</code></td><td><span class='dim'>alert threshold fitted in-sample (best F1 at pctl 86 vs config-frozen 80)</span></td><td class='num'>0.779</td><td class='num'>0.538</td><td class='num'>0.385</td><td class='num'>+0.000</td><td class='num'>-0.154</td></tr>
+</table></div>
+<p>leak selectivity, measured on ourselves: the forward-peeking smoother would buy +0.012 AUROC - refused; full-sample standardization would buy +0.022 AUROC - refused; a self-fitted threshold would print run-precision 0.39 instead of the honest 0.23.</p>
+<p>Determinism check: the clean build ran twice on the same inputs and hashed identically both times (sha256 prefix <code>07d8bfcde6d79ba2</code>, over the dated index values). Pin that hash and you can tell whether tomorrow's audit scored the same index you read about today.</p>
+<p class='faint mono'>audit as of 2026-12-01</p>
+<p class='dim'>The audit's own caveats, verbatim from the engine that computed the table:</p><ul class='dim'><li>the leaky variants exist ONLY inside this audit - they are never published as signals and never feed any other engine</li><li>all variants score against the identical declustered event list and warmup slice as PROOF - one switch flips per row, everything else held fixed</li><li>Leakage Gain is measured on final-vintage data like PROOF itself; the audit measures pipeline discipline, not vendor revisions</li><li>a near-zero gain on one toggle does not certify the pipeline leak-free - it certifies immunity to THAT leak class only</li></ul>
+<p class='limit'><b>Limit</b><br>A near zero gain on one toggle certifies immunity to that leak class and nothing wider. The audit is run on final-vintage data, so it measures pipeline discipline, not vendor revisions. And note the awkward direction: if the real pipeline were already peeking forward, the forward-peeking toggle would buy almost nothing, so read this table next to the forward as-published record in section 3, not instead of it.</p>
 
 <h2>2. The orthogonal test: the board without its own headline input</h2>
 <div class='gap'><strong>Not yet published.</strong> The orthogonal run is not on this snapshot. It needs the PROOF backtest live, because it is the same capture test rerun on an index rebuilt without the target&#x27;s own variable family; when that runs, this section prints both scores side by side.</div>

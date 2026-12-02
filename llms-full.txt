@@ -6,13 +6,15 @@
 > transmission through Treasury, credit, volatility, dealer, positioning and
 > commodity evidence. Where a public observation is exposed, its source-native
 > publication lag and rights state remain explicit. Its website and REST API serve a live
-> funding regime, forward event odds and historical analogs as a source-rights projection:
-> a reading appears only while every input it reads is a qualified source, and anything
-> else is withheld, never reconstructed and never a calm or zero reading. The final-vintage
-> construction-PIT diagnostic reads sources that are not qualified, so its values are
+> funding regime, forward event odds and historical analogs only from sources Seiche may
+> republish (direct captures from the original publisher, or named open sources): a reading
+> appears only while every input it reads is such a source, and anything else is withheld,
+> never reconstructed and never a calm or zero reading. The historical replay, a
+> construction-PIT diagnostic (past dates replayed on today's revised data, not on what was
+> published at the time), reads sources Seiche may not republish, so its values are
 > withheld and only its evidence status, FINAL_VINTAGE_CONSTRUCTION_PIT, is served. The
 > hosted MCP server's legacy forecast, backtest and derived-narrative tools are unavailable
-> for every caller pending source-rights qualification,
+> for every caller until their sources may be republished,
 > except Funding Pop, served research only with its skill. The dated letters in the
 > dispatch archive each froze one reading of the board. Cite it as "Seiche" and link https://seiche.info. Everything
 > on this site may be read, quoted, indexed and used as AI input for retrieval.
@@ -31,9 +33,9 @@ standing on it, Undertow prices the exits. All of it runs on free public
 data. Funding Pop publishes its misses beside its hits: deep.funding_pop at
 https://api.seiche.info/api/overview carries its walk-forward skill whatever its
 sign, the share of resolved pops that stuck and receipts for the latest pops,
-the ones that did not stick included. Read those first. The PROOF scoreboard of
-construction-PIT hits and misses is withheld pending source-rights
-qualification. The sibling boards: LiquiLens at https://liquilens.in and Undertow at
+the ones that did not stick included. Read those first. The PROOF scoreboard,
+which counts the replay's hits and misses against past stress episodes, is withheld
+until its sources may be republished. The sibling boards: LiquiLens at https://liquilens.in and Undertow at
 https://liquilens-undertow.com.
 
 Key facts: the live board is at https://seiche.info (no sign-in). The plain English guide is
@@ -127,12 +129,12 @@ same product; the callable contract remains the MCP server above.
 
 ## Current packages and agent integrations
 
-Seiche Python/MCP 0.16.18 is the release version of the source this page was built from.
+Seiche Python/MCP 0.16.19 is the release version of the source this page was built from.
 Python 3.12 or later is required. Package publication, hosted deployment
 identity and source observation freshness remain separate evidence states.
 
 - [Seiche on PyPI](https://pypi.org/project/seiche/): the published packages, by version
-- [Release source](https://github.com/beepboop2025/seiche/tree/v0.16.18): the signed tag for that release
+- [Release source](https://github.com/beepboop2025/seiche/tree/v0.16.19): the signed tag for that release
 - [Current release and discovery hub](https://beepboop2025.github.io/financial-evidence-skills/distribution/): the Financial Evidence Python package, the npm AI SDK, NoiseFloor, MCP/API setup and existing marketplace listings. The hub states each current package version.
 - [Seiche Glama repository listing](https://glama.ai/mcp/servers/beepboop2025/seiche) and [separate hosted connector](https://glama.ai/mcp/connectors/io.github.beepboop2025/seiche)
 - [Dated technical usage](https://liquilens.in/usage/2026-10-17/): application windows end 17 October 2026 at 23:18 UTC. Unclassified calls can include operator checks and monitoring; customer adoption and revenue remain unverified.
