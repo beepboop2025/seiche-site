@@ -1,6 +1,6 @@
 {
   "schema": "seiche.social-cards.v1",
-  "generated_at": "2026-12-04T11:16:41+00:00",
+  "generated_at": "2026-12-04T15:23:46+00:00",
   "image_contract": {
     "width": 1200,
     "height": 630,
@@ -111,20 +111,20 @@
         },
         {
           "label": "source faults",
-          "value": "1"
+          "value": "3"
         },
         {
           "label": "history in response",
           "value": "no"
         }
       ],
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche world-markets v1",
       "rights": "Observed, derived, structural, restricted and unavailable remain distinct.",
-      "image": "https://seiche.info/share/cards/world-markets/summary.ba21d096bec7ddce.png",
-      "sha256_prefix": "ba21d096bec7ddce"
+      "image": "https://seiche.info/share/cards/world-markets/summary.6b0d5b8f4b00bd5f.png",
+      "sha256_prefix": "6b0d5b8f4b00bd5f"
     },
     {
       "kind": "world-markets",
@@ -143,20 +143,20 @@
         },
         {
           "label": "source faults",
-          "value": "1"
+          "value": "3"
         },
         {
           "label": "history in response",
           "value": "no"
         }
       ],
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche world-markets v1",
       "rights": "Observed, derived, structural, restricted and unavailable remain distinct.",
-      "image": "https://seiche.info/share/cards/world-markets/money-markets.d496d84bcc6646a3.png",
-      "sha256_prefix": "d496d84bcc6646a3"
+      "image": "https://seiche.info/share/cards/world-markets/money-markets.c110131e8e99638e.png",
+      "sha256_prefix": "c110131e8e99638e"
     },
     {
       "kind": "world-markets",
@@ -175,7 +175,7 @@
         },
         {
           "label": "source faults",
-          "value": "1"
+          "value": "3"
         },
         {
           "label": "history in response",
@@ -184,11 +184,11 @@
       ],
       "as_of": null,
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche world-markets v1",
       "rights": "Observed, derived, structural, restricted and unavailable remain distinct.",
-      "image": "https://seiche.info/share/cards/world-markets/forex.4fb3463a1614a12e.png",
-      "sha256_prefix": "4fb3463a1614a12e"
+      "image": "https://seiche.info/share/cards/world-markets/forex.eac20b45f3c03d0b.png",
+      "sha256_prefix": "eac20b45f3c03d0b"
     },
     {
       "kind": "world-markets",
@@ -207,20 +207,20 @@
         },
         {
           "label": "source faults",
-          "value": "1"
+          "value": "3"
         },
         {
           "label": "history in response",
           "value": "no"
         }
       ],
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche world-markets v1",
       "rights": "Observed, derived, structural, restricted and unavailable remain distinct.",
-      "image": "https://seiche.info/share/cards/world-markets/capital-markets.9019324499cc74c3.png",
-      "sha256_prefix": "9019324499cc74c3"
+      "image": "https://seiche.info/share/cards/world-markets/capital-markets.49fd01c5097122ee.png",
+      "sha256_prefix": "49fd01c5097122ee"
     },
     {
       "kind": "world-markets",
@@ -239,7 +239,7 @@
         },
         {
           "label": "source faults",
-          "value": "1"
+          "value": "3"
         },
         {
           "label": "history in response",
@@ -248,11 +248,11 @@
       ],
       "as_of": null,
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche world-markets v1",
       "rights": "Observed, derived, structural, restricted and unavailable remain distinct.",
-      "image": "https://seiche.info/share/cards/world-markets/china-macro.dbbda823f9dc67d9.png",
-      "sha256_prefix": "dbbda823f9dc67d9"
+      "image": "https://seiche.info/share/cards/world-markets/china-macro.116356d6d4af170e.png",
+      "sha256_prefix": "116356d6d4af170e"
     },
     {
       "kind": "world-markets",
@@ -271,7 +271,7 @@
         },
         {
           "label": "source faults",
-          "value": "1"
+          "value": "3"
         },
         {
           "label": "history in response",
@@ -280,11 +280,11 @@
       ],
       "as_of": null,
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche world-markets v1",
       "rights": "Observed, derived, structural, restricted and unavailable remain distinct.",
-      "image": "https://seiche.info/share/cards/world-markets/sources.c278f12e534b81d9.png",
-      "sha256_prefix": "c278f12e534b81d9"
+      "image": "https://seiche.info/share/cards/world-markets/sources.7860dae83a5dcbbc.png",
+      "sha256_prefix": "7860dae83a5dcbbc"
     },
     {
       "kind": "world-markets",
@@ -303,7 +303,7 @@
         },
         {
           "label": "source faults",
-          "value": "1"
+          "value": "3"
         },
         {
           "label": "history in response",
@@ -312,11 +312,11 @@
       ],
       "as_of": null,
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche world-markets v1",
       "rights": "Observed, derived, structural, restricted and unavailable remain distinct.",
-      "image": "https://seiche.info/share/cards/world-markets/methodology.75b1d04ce3816d7a.png",
-      "sha256_prefix": "75b1d04ce3816d7a"
+      "image": "https://seiche.info/share/cards/world-markets/methodology.e1338a63cbedef84.png",
+      "sha256_prefix": "e1338a63cbedef84"
     },
     {
       "kind": "world-markets",
@@ -335,20 +335,20 @@
         },
         {
           "label": "source faults",
-          "value": "1"
+          "value": "3"
         },
         {
           "label": "history in response",
           "value": "no"
         }
       ],
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche world-markets v1",
       "rights": "Observed, derived, structural, restricted and unavailable remain distinct.",
-      "image": "https://seiche.info/share/cards/world-markets/all.c575d6fe93620d1a.png",
-      "sha256_prefix": "c575d6fe93620d1a"
+      "image": "https://seiche.info/share/cards/world-markets/all.f65d61b76e1957d3.png",
+      "sha256_prefix": "f65d61b76e1957d3"
     },
     {
       "kind": "money-markets",
@@ -376,11 +376,11 @@
       ],
       "as_of": "2026-08-21",
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche money-market coverage receipt",
       "rights": "Discovery is not live coverage; upstream rights remain attached.",
-      "image": "https://seiche.info/share/cards/money-markets/overview.d11842c667bd90ca.png",
-      "sha256_prefix": "d11842c667bd90ca"
+      "image": "https://seiche.info/share/cards/money-markets/overview.cefede2e1c68d57d.png",
+      "sha256_prefix": "cefede2e1c68d57d"
     },
     {
       "kind": "money-markets",
@@ -408,11 +408,11 @@
       ],
       "as_of": "2026-08-19",
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche registered market pack",
       "rights": "Raw value may be shown under the registered source terms.",
-      "image": "https://seiche.info/share/cards/money-markets/au-aud.feae0641c4c0fc97.png",
-      "sha256_prefix": "feae0641c4c0fc97"
+      "image": "https://seiche.info/share/cards/money-markets/au-aud.44f8874d71a7f570.png",
+      "sha256_prefix": "44f8874d71a7f570"
     },
     {
       "kind": "money-markets",
@@ -440,11 +440,11 @@
       ],
       "as_of": null,
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche registered market pack",
       "rights": "The raw value is withheld or unavailable; this is not a zero.",
-      "image": "https://seiche.info/share/cards/money-markets/cn-cny.7528c64b2efb3697.png",
-      "sha256_prefix": "7528c64b2efb3697"
+      "image": "https://seiche.info/share/cards/money-markets/cn-cny.39d855b259fab30b.png",
+      "sha256_prefix": "39d855b259fab30b"
     },
     {
       "kind": "money-markets",
@@ -472,11 +472,11 @@
       ],
       "as_of": "2026-08-19",
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche registered market pack",
       "rights": "Raw value may be shown under the registered source terms.",
-      "image": "https://seiche.info/share/cards/money-markets/ea-eur.3813952dcafb6d66.png",
-      "sha256_prefix": "3813952dcafb6d66"
+      "image": "https://seiche.info/share/cards/money-markets/ea-eur.36940f8e4c88208b.png",
+      "sha256_prefix": "36940f8e4c88208b"
     },
     {
       "kind": "money-markets",
@@ -504,11 +504,11 @@
       ],
       "as_of": "2026-08-18",
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche registered market pack",
       "rights": "Raw value may be shown under the registered source terms.",
-      "image": "https://seiche.info/share/cards/money-markets/hk-hkd.c342f345e4d6a646.png",
-      "sha256_prefix": "c342f345e4d6a646"
+      "image": "https://seiche.info/share/cards/money-markets/hk-hkd.268c233439333844.png",
+      "sha256_prefix": "268c233439333844"
     },
     {
       "kind": "money-markets",
@@ -536,11 +536,11 @@
       ],
       "as_of": "2026-08-19",
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche registered market pack",
       "rights": "Raw value may be shown under the registered source terms.",
-      "image": "https://seiche.info/share/cards/money-markets/in-inr.74b4c7ceed8381e1.png",
-      "sha256_prefix": "74b4c7ceed8381e1"
+      "image": "https://seiche.info/share/cards/money-markets/in-inr.84667158c978dfdb.png",
+      "sha256_prefix": "84667158c978dfdb"
     },
     {
       "kind": "money-markets",
@@ -568,11 +568,11 @@
       ],
       "as_of": "2026-08-18",
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche registered market pack",
       "rights": "Raw value may be shown under the registered source terms.",
-      "image": "https://seiche.info/share/cards/money-markets/jp-jpy.84a446aee77ad357.png",
-      "sha256_prefix": "84a446aee77ad357"
+      "image": "https://seiche.info/share/cards/money-markets/jp-jpy.94b89347ec24c628.png",
+      "sha256_prefix": "94b89347ec24c628"
     },
     {
       "kind": "money-markets",
@@ -600,11 +600,11 @@
       ],
       "as_of": null,
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche registered market pack",
       "rights": "The raw value is withheld or unavailable; this is not a zero.",
-      "image": "https://seiche.info/share/cards/money-markets/kr-krw.2d069a2e77894185.png",
-      "sha256_prefix": "2d069a2e77894185"
+      "image": "https://seiche.info/share/cards/money-markets/kr-krw.52ca4438584397b5.png",
+      "sha256_prefix": "52ca4438584397b5"
     },
     {
       "kind": "money-markets",
@@ -632,11 +632,11 @@
       ],
       "as_of": null,
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche registered market pack",
       "rights": "The raw value is withheld or unavailable; this is not a zero.",
-      "image": "https://seiche.info/share/cards/money-markets/nz-nzd.55e1e26a3cebb453.png",
-      "sha256_prefix": "55e1e26a3cebb453"
+      "image": "https://seiche.info/share/cards/money-markets/nz-nzd.8ccb9c459513d9cc.png",
+      "sha256_prefix": "8ccb9c459513d9cc"
     },
     {
       "kind": "money-markets",
@@ -664,11 +664,11 @@
       ],
       "as_of": "2026-08-19",
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche registered market pack",
       "rights": "Raw value may be shown under the registered source terms.",
-      "image": "https://seiche.info/share/cards/money-markets/sg-sgd.b0ca07a4a64bce84.png",
-      "sha256_prefix": "b0ca07a4a64bce84"
+      "image": "https://seiche.info/share/cards/money-markets/sg-sgd.b3b88bb88c86d99f.png",
+      "sha256_prefix": "b3b88bb88c86d99f"
     },
     {
       "kind": "money-markets",
@@ -696,11 +696,11 @@
       ],
       "as_of": null,
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche registered market pack",
       "rights": "The raw value is withheld or unavailable; this is not a zero.",
-      "image": "https://seiche.info/share/cards/money-markets/uk-gbp.6502f87556383934.png",
-      "sha256_prefix": "6502f87556383934"
+      "image": "https://seiche.info/share/cards/money-markets/uk-gbp.84a662f546c7ca0e.png",
+      "sha256_prefix": "84a662f546c7ca0e"
     },
     {
       "kind": "money-markets",
@@ -728,11 +728,11 @@
       ],
       "as_of": "2026-08-19",
       "as_of_label": "EVIDENCE AS OF",
-      "generated_at": "2026-12-04T11:16:41+00:00",
+      "generated_at": "2026-12-04T15:23:46+00:00",
       "source": "Seiche registered market pack",
       "rights": "Raw value may be shown under the registered source terms.",
-      "image": "https://seiche.info/share/cards/money-markets/us-usd.8d09cb0eb9b39809.png",
-      "sha256_prefix": "8d09cb0eb9b39809"
+      "image": "https://seiche.info/share/cards/money-markets/us-usd.a4eb5507fb39ced5.png",
+      "sha256_prefix": "a4eb5507fb39ced5"
     },
     {
       "kind": "series",
