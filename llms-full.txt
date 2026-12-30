@@ -35,7 +35,8 @@ https://api.seiche.info/api/overview carries its walk-forward skill whatever its
 sign, the share of resolved pops that stuck and receipts for the latest pops,
 the ones that did not stick included. Read those first. The PROOF scoreboard,
 which counts the replay's hits and misses against past stress episodes, is withheld
-until its sources may be republished. The sibling boards: LiquiLens at https://liquilens.in and Undertow at
+until its sources may be republished. The calls our letters made beforehand stand
+counted, misses included, at https://seiche.info/#proof. The sibling boards: LiquiLens at https://liquilens.in and Undertow at
 https://liquilens-undertow.com.
 
 Key facts: the live board is at https://seiche.info (no sign-in). The plain English guide is
@@ -73,14 +74,16 @@ The unified world-markets evidence atlas is at https://seiche.info/markets/. It 
 money-market funding, 22 registered Federal Reserve H.10 bilateral FX reference series,
 three trade-weighted dollar indexes, and a bounded derived macro-capital
 transmission projection without claiming every tradable quote or security. Forex coverage and
-pair conventions are at https://seiche.info/markets/forex/. Treasury rates and supply, credit,
+pair conventions are at https://seiche.info/markets/forex/. Its drawings use the European Central
+Bank's reference rates; any pair of them, day by day, is open at
+https://api.seiche.info/api/v2/market-workbench?provider=ecb&base=USD&quote=INR&days=365. Treasury rates and supply, credit,
 volatility, dealer balance sheet, official custody, futures positioning and
 commodity cash-demand context are at https://seiche.info/markets/capital-markets/. Executable
 quotes, order books, forward/basis curves, options surfaces, complete security
 masters and redistribution-restricted feeds remain explicit gaps. The cache-only
 machine twin is https://api.seiche.info/api/v2/world-markets.
 
-The live Market Atlas is at https://seiche.info/#corpus. It drills from each canonical
+All rates (formerly the Market Atlas) are at https://seiche.info/#corpus. The view drills from each canonical
 market and instrument into exact observations, source/publication/knowledge
 clocks, revisions, quality, staleness and redistribution state. The same view
 opens the independently operated Hetzner evidence lake at
@@ -92,7 +95,10 @@ Discovery never grants model, training, scoring, execution or redistribution
 permission, and corpus rows do not enter Seiche analytics merely because they
 are inspectable.
 
-China macro evidence is at https://seiche.info/markets/china-macro/. It binds four official
+China is at https://seiche.info/markets/china-macro/. From open records the page draws the yuan
+against the dollar, the euro and the Indian rupee over ten years, the one-year
+loan prime rate and a monthly three-month rate between banks. It also carries the
+China macro evidence catalog, which binds four official
 NBS monthly-series identities to exact labels, semantics, release references and
 source semantics. Its structural catalog is unsigned; only a restricted response
 adds verified Seiche owner-attested capture provenance, which is not an NBS
@@ -103,8 +109,8 @@ https://seiche.info/markets/china-macro/.
 
 Evidence receipt captured 2026-08-09 at 14:36 UTC: the v2 data plane had 10 market packs,
 87,000 canonical observations across 28 role series, and 220 forward market-pack
-validation records. This remains a dated 10-pack receipt even though the current
-catalog registers 11 packs. At that snapshot the US pack was VALIDATING, nine packs
+validation records. This is a dated receipt and the
+catalog has grown since. At that snapshot the US pack was VALIDATING, nine packs
 were REFERENCE, no pack was SUPPORTED or evidence-eligible, and Global Tide was
 UNAVAILABLE. The public notary has 145 entries. Query the live coverage receipt at
 https://api.seiche.info/api/v2/coverage because forward records continue to accrue.
@@ -129,12 +135,12 @@ same product; the callable contract remains the MCP server above.
 
 ## Current packages and agent integrations
 
-Seiche Python/MCP 0.16.20 is the release version of the source this page was built from.
+Seiche Python/MCP 0.16.22 is the release version of the source this page was built from.
 Python 3.12 or later is required. Package publication, hosted deployment
 identity and source observation freshness remain separate evidence states.
 
 - [Seiche on PyPI](https://pypi.org/project/seiche/): the published packages, by version
-- [Release source](https://github.com/beepboop2025/seiche/tree/v0.16.20): the signed tag for that release
+- [Release source](https://github.com/beepboop2025/seiche/tree/v0.16.22): the signed tag for that release
 - [Current release and discovery hub](https://beepboop2025.github.io/financial-evidence-skills/distribution/): the Financial Evidence Python package, the npm AI SDK, NoiseFloor, MCP/API setup and existing marketplace listings. The hub states each current package version.
 - [Seiche Glama repository listing](https://glama.ai/mcp/servers/beepboop2025/seiche) and [separate hosted connector](https://glama.ai/mcp/connectors/io.github.beepboop2025/seiche)
 - [Dated technical usage](https://liquilens.in/usage/2026-10-17/): application windows end 17 October 2026 at 23:18 UTC. Unclassified calls can include operator checks and monitoring; customer adoption and revenue remain unverified.

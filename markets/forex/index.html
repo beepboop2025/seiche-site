@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" class="research-interface" data-product="seiche">
+<html lang="en" class="research-interface" data-product="seiche" data-explore>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- SITE-ICONS:START --><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><!-- SITE-ICONS:END -->
-  <title>Forex market data: 22 currencies and dollar indexes | Seiche</title>
-  <meta name="description" content="Seiche's citable forex ledger covers 22 public Federal Reserve H.10 currency reference-rate series and three trade-weighted dollar indexes, with pair convention, clocks and explicit gaps.">
+  <title>Forex reference rates: every currency against any other | Seiche</title>
+  <meta name="description" content="How far every currency moved against any other, over a day or over months, and one pair day by day. European Central Bank reference rates, with their dates.">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
   <link rel="canonical" href="https://seiche.info/markets/forex/">
   <link rel="stylesheet" href="/research-ui/research.css"><link rel="stylesheet" href="/research-ui/family-tokens.css"><link rel="stylesheet" href="/research-ui/seiche-pages.css"><link rel="stylesheet" href="/markets/markets.css">
@@ -59,9 +59,9 @@
           },
           {
             "@type": "DataDownload",
-            "name": "Estuary FX and materials context",
+            "name": "Any pair, day by day, from the European Central Bank’s reference rates",
             "encodingFormat": "application/json",
-            "contentUrl": "https://api.seiche.info/api/estuary"
+            "contentUrl": "https://api.seiche.info/api/v2/market-workbench?provider=ecb&base=USD&quote=INR&days=365"
           },
           {
             "@type": "DataDownload",
@@ -106,79 +106,70 @@
   }
   </script>
   <script src="/seiche-web.js" defer></script>
-
+<link rel="stylesheet" href="/research-ui/explore/explore.css"><link rel="stylesheet" href="/research-ui/explore/pages.css"><link rel="stylesheet" href="/research-ui/explore/paper.css" media="print, (forced-colors: active) and (prefers-color-scheme: light)"><link rel="stylesheet" href="/research-ui/explore/contrast.css" media="(forced-colors: active)"><script type="module" src="/research-ui/explore/main.js"></script>
 <!--social-cards:meta-->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Seiche">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://seiche.info/markets/forex/">
-<meta property="og:title" content="Foreign-exchange reference evidence">
-<meta property="og:description" content="Evidence coverage and known gaps. Status, source-native clocks and explicit coverage gaps travel with this bounded projection.">
-<meta property="og:image" content="https://seiche.info/share/cards/world-markets/forex.3a78e2079028baa8.png">
-<meta property="og:image:secure_url" content="https://seiche.info/share/cards/world-markets/forex.3a78e2079028baa8.png">
+<meta property="og:title" content="Forex reference rates: every currency against any other">
+<meta property="og:description" content="How far every currency moved against any other, over a day or over months, and one pair day by day. European Central Bank reference rates, with their dates.">
+<meta property="og:image" content="https://seiche.info/share/cards/world-markets/forex.bfe53eb2fbfa5024.png">
+<meta property="og:image:secure_url" content="https://seiche.info/share/cards/world-markets/forex.bfe53eb2fbfa5024.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Seiche world markets / forex: Foreign-exchange reference evidence. Evidence coverage and known gaps context only · no executable prices. status unavailable">
+<meta property="og:image:alt" content="Seiche, World markets: Forex reference rates: every currency against any other. Below, a line: what a night of dollars cost on every day since April 2018.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Foreign-exchange reference evidence">
-<meta name="twitter:description" content="Evidence coverage and known gaps. Status, source-native clocks and explicit coverage gaps travel with this bounded projection.">
-<meta name="twitter:image" content="https://seiche.info/share/cards/world-markets/forex.3a78e2079028baa8.png">
-<meta name="twitter:image:alt" content="Seiche world markets / forex: Foreign-exchange reference evidence. Evidence coverage and known gaps context only · no executable prices. status unavailable">
+<meta name="twitter:title" content="Forex reference rates: every currency against any other">
+<meta name="twitter:description" content="How far every currency moved against any other, over a day or over months, and one pair day by day. European Central Bank reference rates, with their dates.">
+<meta name="twitter:image" content="https://seiche.info/share/cards/world-markets/forex.bfe53eb2fbfa5024.png">
+<meta name="twitter:image:alt" content="Seiche, World markets: Forex reference rates: every currency against any other. Below, a line: what a night of dollars cost on every day since April 2018.">
 <!--/social-cards:meta-->
 </head>
-<body><a class="research-skip" href="#main">Skip to content</a><header class="research-header"><div class="research-mast"><a class="research-identity" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M7 17c5-8 9 8 14 0s7-5 8-2M7 23c5-8 9 8 14 0s7-5 8-2"/></svg><span><strong>Seiche</strong></span></a><nav class="research-network" aria-label="Products"><a href="https://liquilens.in/">LiquiLens</a><a href="/" aria-current="page">Seiche</a><a href="https://liquilens-undertow.com/">Undertow</a></nav><a class="research-api" href="/developers">API &amp; MCP</a></div><nav class="research-tabs" aria-label="Seiche sections"><a href="/">Overview</a><a href="/money-markets/">Money markets</a><a href="/markets/" aria-current="page">Markets</a><a href="/gift-city/">India</a><a href="/articles/">Research</a><a href="https://liquilens.in/about/">Company</a></nav><nav class="research-subtabs" aria-label="Markets"><a href="/markets/">World markets</a><a href="/markets/forex/" aria-current="page">Forex</a><a href="/markets/capital-markets/">Capital markets</a><a href="/markets/china-macro/">China macro</a><a href="/#corpus">Market atlas</a><a href="/#workbench">Workbench</a></nav></header>
-  <header class="shell topbar">
-    <a class="wordmark" href="/">SEI<span>CHE</span></a>
-    <nav aria-label="Primary">
-      <a href="/markets/">World markets</a>
-      <a href="/markets/forex/" aria-current="page">Forex</a>
-      <a href="/markets/capital-markets/">Capital</a>
-      <a href="/money-markets/">Money</a>
-      <a href="/developers">API + MCP</a>
-      <a href="/methodology">Methods</a>
-    </nav>
-  </header>
-
-  <main id="main" class="shell">
-    <div class="breadcrumbs"><a href="/">Seiche</a> / <a href="/markets/">world markets</a> / forex</div>
+<body><a class="research-skip" href="#main">Skip to content</a><header class="research-header"><div class="research-mast"><a class="research-identity" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M7 17c5-8 9 8 14 0s7-5 8-2M7 23c5-8 9 8 14 0s7-5 8-2"/></svg><span><strong>Seiche</strong></span></a><nav class="research-network" aria-label="Products"><a href="https://liquilens.in/">LiquiLens</a><a href="/" aria-current="page">Seiche</a><a href="https://liquilens-undertow.com/">Undertow</a></nav><a class="research-api" href="/developers">API &amp; MCP</a></div><nav class="research-tabs" aria-label="Seiche sections"><a href="/">Overview</a><a href="/money-markets/">Money markets</a><a href="/markets/" aria-current="page">Markets</a><a href="/gift-city/">India</a><a href="/articles/">Research</a><a href="https://liquilens.in/about/">Company</a></nav><nav class="research-subtabs" aria-label="Markets"><a href="/markets/">World markets</a><a href="/markets/forex/" aria-current="page">Forex</a><a href="/markets/capital-markets/">Capital markets</a><a href="/markets/china-macro/">China</a><a href="/#corpus">All rates</a><a href="/#workbench">Currency history</a></nav></header>
+<main id="main" class="shell">
     <article>
-      <header class="hero">
+      <header class="hero is-plain">
         <div>
-          <p class="kicker">Foreign exchange / public reference ledger</p>
-          <h1>FX without the quotation fog.</h1>
-          <p class="lede">Twenty-two registered daily bilateral reference series. Three trade-weighted dollar indexes. The ledger records each source quote convention; a returned API observation adds its value, unit, source ID and as-of date without implying an executable market price.</p>
+          <h1 data-x-name="Currencies">How far did every currency move?</h1><p class="x-under">Forex: the dollar, or any other currency, against all the rest</p>
+          <p class="lede">Choose a currency and see how far all the others moved against it, over a day or over months. Press one of them to see the pair day by day. These are the European Central Bank’s reference rates for each day. Nobody can trade at them.</p>
         </div>
-        <aside class="receipt" aria-label="FX integration receipt">
-          <span class="label">Coverage record</span>
-          <strong>22 registered series</strong>
-          <p>The public ledger lists registered H.10 series. Use the API for each current observation clock.</p>
-        </aside>
       </header>
-
-      <dl class="pulse" aria-label="Forex coverage summary">
-        <div><dt>Bilateral currencies</dt><dd>22</dd><small>USD reference legs</small></div>
-        <div><dt>Dollar indexes</dt><dd>3</dd><small>broad / AFE / EME</small></div>
-        <div><dt>Native cadence</dt><dd>1d</dd><small>publication days only</small></div>
-        <div><dt>Intraday ticks</dt><dd>0</dd><small>explicitly unavailable</small></div>
-        <div><dt>Quote conventions</dt><dd>2</dd><small>USD/local or local/USD</small></div>
-      </dl>
-
-      <section aria-labelledby="answer-title">
+      <div class="x-stage is-currencies" data-x-stage data-x-part="Every currency"></div><section class="pg-next" aria-labelledby="next">
+        <h2 id="next" data-x-part="Go on">Where to go on</h2>
+        <div class="source-grid">
+          <a class="source" href="/#workbench"><strong>Currency history</strong><span>What a hundred units kept in one currency are worth in all the others, from any month since 1999.</span></a>
+          <a class="source" href="/#fx%C3%97materials"><strong>Currencies and cash</strong><span>Whether a currency’s largest jumps come with a jump in what overnight dollars cost.</span></a>
+          <a class="source" href="/markets/china-macro/"><strong>The yuan</strong><span>Against the dollar, the euro and the rupee on one clock, beside what money costs in China.</span></a>
+          <a class="source" href="/gift-city/"><strong>The rupee</strong><span>One night of rupees, one night of dollars and the rate between them.</span></a>
+        </div>
+      </section>
+      <div class="pg-folds">
+<details class="pg-fold"><summary data-x-part="Coverage"><h2 id="answer-title">What a reference rate can tell you</h2><span>Which way and how far a currency moved, and what no daily rate can say</span></summary><div class="pg-in">
         <div class="section-head">
-          <div><span class="label">Direct answer</span><h2 id="answer-title">What the FX layer can establish</h2></div>
+          <div><p class="pg-was"><strong>What the FX layer can establish</strong> Direct answer</p></div>
           <p>The ledger supports sourced statements about the direction and scale of daily bilateral currency moves, broad dollar conditions and cross-market transmission into public funding and materials context.</p>
         </div>
         <div class="answer-block">
           <p><strong>Registered public series:</strong> the configured ledger contains a Federal Reserve H.10 reference-rate series for each listed currency plus the broad, advanced-foreign-economy and emerging-market trade-weighted dollar indexes. A series becomes <em>observed</em> only when the current API response contains a value, unit, source ID and as-of date.</p>
           <p><strong>Not established:</strong> the price currently available to trade, bid/ask spread, executable size, venue depth, forward carry, NDF curve, basis term structure, option-implied distribution or dealer positioning. Those require different instruments and, often, licensed data.</p>
         </div>
-      </section>
-
-      <section aria-labelledby="universe-title">
+      <aside class="receipt" aria-label="FX integration receipt">
+          <span class="label">Coverage record</span>
+          <strong>22 registered series</strong>
+          <p>The public ledger lists registered H.10 series. Use the API for each current observation clock.</p>
+        </aside><dl class="pulse" aria-label="Forex coverage summary">
+        <div><dt>Bilateral currencies</dt><dd>22</dd><small>USD reference legs</small></div>
+        <div><dt>Dollar indexes</dt><dd>3</dd><small>broad / AFE / EME</small></div>
+        <div><dt>Native cadence</dt><dd>1d</dd><small>publication days only</small></div>
+        <div><dt>Intraday ticks</dt><dd>0</dd><small>explicitly unavailable</small></div>
+        <div><dt>Quote conventions</dt><dd>2</dd><small>USD/local or local/USD</small></div>
+      </dl></div></details>
+<details class="pg-fold"><summary data-x-part="Dollar rates"><h2 id="universe-title">The dollar rates the Federal Reserve prints</h2><span>Which way round each is written, with a link to the publisher’s copy. The drawings above use the European Central Bank’s rates instead</span></summary><div class="pg-in">
         <div class="section-head">
-          <div><span class="label">Registered universe</span><h2 id="universe-title">The 22-currency ledger</h2></div>
-          <p><code>USD per local</code> means one unit of the local currency expressed in US dollars. <code>Local per USD</code> means local-currency units required for one US dollar. This ledger records the source publication convention; the unified REST and MCP responses normalize bilateral levels to <code>local per USD</code> and label that unit explicitly.</p>
+          <div><p class="pg-was"><strong>The 22-currency ledger</strong> Registered universe</p></div>
+          <p><code>USD per local</code> means one unit of the local currency expressed in US dollars. <code>Local per USD</code> means local-currency units required for one US dollar. This ledger records the source publication convention. The unified REST and MCP responses are built to turn every rate to <code>local per USD</code> and to label that unit; today they return no rate.</p>
         </div>
         <div class="table-wrap">
           <table>
@@ -210,11 +201,10 @@
           </table>
         </div>
         <p class="fineprint">“Registered” identifies a configured public source series, not a current market print. Inspect the API's observation status, source ID, unit, as-of date and stale flag before making a numerical claim.</p>
-      </section>
-
-      <section aria-labelledby="indexes-title">
+      </div></details>
+<details class="pg-fold"><summary><h2 id="indexes-title">Three dollar indexes</h2><span>The dollar against all trading partners, against advanced economies and against emerging markets</span></summary><div class="pg-in">
         <div class="section-head">
-          <div><span class="label">Dollar factor</span><h2 id="indexes-title">Three trade-weighted indexes</h2></div>
+          <div><p class="pg-was"><strong>Three trade-weighted indexes</strong> Dollar factor</p></div>
           <p>Bilateral pairs answer which currencies moved. The indexes answer whether the move resembles broad dollar pressure and which economic grouping carries it.</p>
         </div>
         <div class="table-wrap">
@@ -227,24 +217,22 @@
             </tbody>
           </table>
         </div>
-      </section>
-
-      <section aria-labelledby="normalization-title">
+      </div></details>
+<details class="pg-fold"><summary><h2 id="normalization-title">Which way round a rate is written</h2><span>Dollars for a euro or euros for a dollar: the publisher’s way is kept on this page</span></summary><div class="pg-in">
         <div class="section-head">
-          <div><span class="label">Method</span><h2 id="normalization-title">Document first, normalize for comparison</h2></div>
-          <p>FX series can point in opposite numerical directions solely because their quote convention differs. The page records each source convention, while the unified API normalizes every bilateral level to local-currency units per US dollar for comparison.</p>
+          <div><p class="pg-was"><strong>Document first, normalize for comparison</strong> Method</p></div>
+          <p>FX series can point in opposite numerical directions solely because their quote convention differs. The page records each source convention. Where a rate may be passed on, the unified API normalizes it to local-currency units per US dollar, so that rates can be compared. For these copies permission is not established, so it returns their status and dates and no rate.</p>
         </div>
         <dl class="clock-list">
-          <div><dt>unit</dt><dd>The page records the published orientation, such as USD per EUR or JPY per USD. The unified API returns <code>local per USD</code>; a number without its stated unit is not a complete FX claim.</dd></div>
+          <div><dt>unit</dt><dd>The page records the published orientation, such as USD per EUR or JPY per USD. A rate from the unified API would carry the unit <code>local per USD</code>; a number without its stated unit is not a complete FX claim.</dd></div>
           <div><dt>as_of</dt><dd>The source observation date. Weekends, holidays and non-publication days remain gaps rather than repeated synthetic observations.</dd></div>
           <div><dt>retrieved_at</dt><dd>The capture clock used to diagnose delayed or stale upstream data.</dd></div>
-          <div><dt>normalization</dt><dd>An inversion used to produce <code>local per USD</code> is a Seiche transform. The original source value and convention remain available from the linked upstream publisher, not as a separate raw-value field in this API response.</dd></div>
+          <div><dt>normalization</dt><dd>An inversion used to produce <code>local per USD</code> would be a Seiche transform. The original value and convention are available from the linked publisher, not as a separate raw-value field in this API response.</dd></div>
         </dl>
-      </section>
-
-      <section aria-labelledby="gaps-title">
+      </div></details>
+<details class="pg-fold"><summary data-x-part="Limits"><h2 id="gaps-title">What is not here</h2><span>No prices within the day, no forwards, no options</span></summary><div class="pg-in">
         <div class="section-head">
-          <div><span class="label">Coverage frontier</span><h2 id="gaps-title">The forex market beyond H.10</h2></div>
+          <div><p class="pg-was"><strong>The forex market beyond H.10</strong> Coverage frontier</p></div>
           <p>A reference-rate panel is useful macro evidence, but the global FX market also includes instruments and market microstructure that cannot be inferred from a daily fixing.</p>
         </div>
         <div class="limitations">
@@ -253,37 +241,35 @@
           <article class="limit"><strong><span class="status restricted">restricted</span> Options</strong><p>No full implied-volatility surface, delta risk reversals, butterflies, skew or expiry-by-strike chain.</p></article>
           <article class="limit"><strong><span class="status structural">structural</span> Turnover and conventions</strong><p>BIS surveys and settlement conventions may supply dated structural context, but dated structure is never presented as a live quote.</p></article>
         </div>
-      </section>
-
-      <section aria-labelledby="sources-title">
+      </div></details>
+<details class="pg-fold"><summary data-x-part="Sources"><h2 id="sources-title">Where the rates come from</h2><span>The publishers, each with a link</span></summary><div class="pg-in">
         <div class="section-head">
-          <div><span class="label">Source ledger</span><h2 id="sources-title">Primary and transport sources</h2></div>
-          <p>The Federal Reserve is the publishing authority for H.10. FRED is the public transport used by Seiche for these configured series. BIS is the official statistical source for broader international FX statistics.</p>
+          <div><p class="pg-was"><strong>Primary and transport sources</strong> Source ledger</p></div>
+          <p>The Federal Reserve is the publishing authority for H.10. The European Central Bank publishes the rates drawn on this page. FRED is the public transport used by Seiche for the configured H.10 series. BIS is the official statistical source for broader international FX statistics.</p>
         </div>
         <div class="source-grid">
+          <a class="source" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"><strong>European Central Bank</strong><code>the rates drawn on this page</code><span>Euro foreign exchange reference rates, one for each currency and working day.</span></a>
           <a class="source" href="https://www.federalreserve.gov/releases/h10/current/"><strong>Federal Reserve H.10</strong><code>primary publisher</code><span>Current foreign-exchange release and published quote conventions.</span></a>
           <a class="source" href="https://fred.stlouisfed.org/categories/15"><strong>FRED foreign-exchange category</strong><code>public transport</code><span>Series histories and machine-readable observations used by the Seiche adapter.</span></a>
           <a class="source" href="https://stats.bis.org/api-doc/v2/"><strong>BIS SDMX API</strong><code>official source reference</code><span>Machine-readable international statistics with explicit dimensions and time periods.</span></a>
           <a class="source" href="https://www.bis.org/statistics/dataportal/exr.htm"><strong>BIS exchange-rate statistics</strong><code>structural / cross-country</code><span>Official exchange-rate data portal and methodology context.</span></a>
         </div>
-      </section>
-
-      <section aria-labelledby="api-title">
+      </div></details>
+<details class="pg-fold"><summary data-x-part="For programs"><h2 id="api-title">The same rates for programs</h2><span>One open address for any pair, and what the older ones return</span></summary><div class="pg-in">
         <div class="section-head">
-          <div><span class="label">Retrieval</span><h2 id="api-title">Ask for forex, receive its boundary</h2></div>
-          <p>The world-markets contract returns the forex panel, indexes, source registry, status and methodology together. The older Estuary route remains the focused FX × materials transmission view.</p>
+          <div><p class="pg-was"><strong>Ask for forex, receive its boundary</strong> Retrieval</p></div>
+          <p>The first address is the record the drawings on this page are made from. The second is the forex section of the world-markets contract. It returns status, dates and sources but no rate: its copies came through FRED, and permission to pass those on is not established.</p>
         </div>
         <div class="api-grid">
+          <a class="api" href="https://api.seiche.info/api/v2/market-workbench?provider=ecb&amp;base=USD&amp;quote=INR&amp;days=365"><strong>Any pair, day by day</strong><code>GET /api/v2/market-workbench?provider=ecb</code><span>Name two currencies and a number of days. The rates are the European Central Bank’s.</span></a>
           <a class="api" href="https://api.seiche.info/api/v2/world-markets?section=forex"><strong>Forex section</strong><code>GET /api/v2/world-markets?section=forex</code><span>The deterministic, cache-only response contains only this bounded section.</span></a>
-          <a class="api" href="https://api.seiche.info/api/estuary"><strong>Estuary transmission</strong><code>GET /api/estuary</code><span>FX and materials passage into dollar-funding context.</span></a>
-          <a class="api" href="https://api.seiche.info/mcp"><strong>MCP section</strong><code>world_markets_context(section="forex")</code><span>Agent-ready bounded section with citation fields.</span></a>
+<a class="api" href="https://api.seiche.info/mcp"><strong>MCP section</strong><code>world_markets_context(section="forex")</code><span>Agent-ready bounded section with citation fields.</span></a>
           <a class="api" href="https://api.seiche.info/api/series/index.json"><strong>Series discovery</strong><code>GET /api/series/index.json</code><span>Find available mnemonics and individual JSON/CSV distributions.</span></a>
         </div>
-      </section>
-
-      <section aria-labelledby="faq-visible-title">
+      </div></details>
+<details class="pg-fold"><summary data-x-part="Questions"><h2 id="faq-visible-title">Questions and answers</h2><span>Which currencies, whether the rates are live, and what about forwards</span></summary><div class="pg-in">
         <div class="section-head">
-          <div><span class="label">Frequently asked questions</span><h2 id="faq-visible-title">Use the reference panel correctly</h2></div>
+          <div><p class="pg-was"><strong>Use the reference panel correctly</strong> Frequently asked questions</p></div>
           <p>These visible answers are the same answers published in the page's structured FAQ data.</p>
         </div>
         <div class="limitations">
@@ -291,11 +277,10 @@
           <article class="limit"><h3>Are Seiche FX rates live trading prices?</h3><p>No. When present, they are daily public reference observations, not bid/ask quotes, executable prices, order-book depth or intraday ticks.</p></article>
           <article class="limit"><h3>Does Seiche cover FX forwards and options?</h3><p>Not on the public evidence surface. Forward points, NDFs, cross-currency basis term structures, option volatility surfaces and risk reversals require additional eligible data and redistribution rights.</p></article>
         </div>
-      </section>
-
-      <section aria-labelledby="cite-title">
+      </div></details>
+<details class="pg-fold"><summary><h2 id="cite-title">How to cite a rate</h2><span>Always with its two currencies the right way round, and its day</span></summary><div class="pg-in">
         <div class="section-head">
-          <div><span class="label">Citation protocol</span><h2 id="cite-title">Quote the orientation</h2></div>
+          <div><p class="pg-was"><strong>Quote the orientation</strong> Citation protocol</p></div>
           <p>An FX number without a pair convention can reverse the meaning of a move. Always retain the unit and source date.</p>
         </div>
         <div class="citation">
@@ -303,12 +288,12 @@
           <code>Seiche. “Forex reference ledger.” Schema seiche.forex-reference.v1, 21 Aug. 2026. https://seiche.info/markets/forex/ (for a live series claim, add API generated_at, observation as_of, exact unit and the linked Federal Reserve H.10 series).</code>
           <p>Reference observations are informational market context, not investment advice or executable prices.</p>
         </div>
-      </section>
+      </div></details>
+      </div>
     </article>
   </main>
-
-  <footer>
-    <div class="shell"><span>Seiche · forex reference data with the unit attached</span><span><a href="/markets/">World markets</a> · <a href="/methodology">Methodology</a> · <a href="/developers">Developers</a></span></div>
-  <!-- COMPANY-LINE:START --><p class="company-line">Seiche · LIQUILENS PRIVATE LIMITED · CIN U62011RJ2026PTC116792 · Jaipur, Rajasthan, India · <a href="mailto:mrinal@liquilens.in">mrinal@liquilens.in</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p><!-- COMPANY-LINE:END --></footer>
+<footer>
+    <div class="shell"><span>Public research from dated official records, not investment advice.</span><span><a href="/markets/">World markets</a> · <a href="/methodology">Methodology</a> · <a href="/developers">Developers</a></span></div>
+  <!-- COMPANY-LINE:START --><p class="company-line">Free on Telegram: <a href="https://t.me/USFundingStress">US dollar funding, a card a day and every change of state</a> · On X: <a href="https://x.com/undertow_seiche">@undertow_seiche</a> · <a href="https://liquilens.in/telegram/">All our accounts</a></p><p class="company-line">Seiche · LIQUILENS PRIVATE LIMITED · CIN U62011RJ2026PTC116792 · Jaipur, Rajasthan, India · <a href="mailto:mrinal@liquilens.in">mrinal@liquilens.in</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p><!-- COMPANY-LINE:END --></footer>
 <script type="module" src="/research-ui/context.js"></script></body>
 </html>

@@ -1,0 +1,73 @@
+/* Seiche on a white ground: on paper, in the file a browser saves in its place, and in a light theme of high contrast. Every
+   colour keeps its name and changes its value, so a drawing follows without a rule of its own. The desk and every page link
+   this sheet for those three alone:
+   media="print, (forced-colors: active) and (prefers-color-scheme: light)" */
+html:root.research-interface.research-interface {
+  color-scheme: light;
+  --research-bg: #fff; --research-surface: #fff; --research-raised: #eff1f4; --research-inverse: #fff; --research-overlay: rgb(255 255 255 / .82);
+  --research-line: #d5d9df; --research-line-strong: #868d98; --research-reference: #8a919d;
+  --research-text: #15171b; --research-text-secondary: #3b414a; --research-muted: #545a64;
+  --research-accent: #2a5aae; --research-accent-soft: rgb(42 90 174 / .1); --research-good: #1b7556; --research-warn: #a5660d; --research-bad: #b23838;
+  --research-warn-soft: rgb(165 102 13 / .09); --research-bad-soft: rgb(178 56 56 / .08);
+  --x-lit: #2a5aae; --x-over: #2a5aae; --x-short: #b4730c; --x-idle: #7c8492; --x-quiet: #c6cbd3; --x-drought: #f4e4c4;
+}
+html:root.research-interface, html:root.research-interface * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html:root.research-interface, html:root.research-interface body { background: #fff; color: var(--research-text); }
+
+/* The hand on a clock and the quiet grounds are drawn in the tone of paper; here they need the tone of ink. */
+html:root.research-interface :is(.cu-lines .is-hand, .es-hand, .gl-hand, .hm-hand, .le-time .is-hand, .ni-hand, .ol-hand, .rf-hand, .re-hand, .gc-ground .is-here path, .py-level) { stroke: rgb(21 23 27 / .45); }
+html:root.research-interface :is(.es-chance, .ni-day, .rf-named, .su-day) { fill: rgb(21 23 27 / .06); }
+html:root.research-interface .py-range line { stroke: rgb(21 23 27 / .18); }
+html:root.research-interface .st-now { background: rgb(21 23 27 / .45); }
+html:root.research-interface .gl-record .su-keys .is-bonds::before { background: rgb(21 23 27 / .4); }
+html:root.research-interface .gl-record .su-keys .is-loans::before, html:root.research-interface .x-keys i.x-spread { background: rgb(42 90 174 / .3); }
+html:root.research-interface .py .su-keys .is-range::before { border-left-color: rgb(21 23 27 / .2); }
+html:root.research-interface :is(.x-lane path.x-spread, .x-stage svg .x-band, .x-tour-band) { fill: rgb(42 90 174 / .2); }
+html:root.research-interface .x-lane path.x-river.is-plain { fill: rgb(42 90 174 / .2); stroke: rgb(42 90 174 / .7); }
+html:root.research-interface .x-stage svg .x-tie { stroke: rgb(42 90 174 / .45); }
+html:root.research-interface .x-lane > :is(.x-peak, .x-floor) { background: rgb(255 255 255 / .82); }
+html:root.research-interface .w-intro::before { content: none; }
+/* The water is light on black. Behind the words it only decorates; on the front page it is the drawing. */
+html:root.research-interface .w-water.is-behind { display: none; }
+html:root.research-interface .w-water:not(.is-behind) { background: #000; }
+
+/* Paper alone. What can only be pressed or moved stays off the sheet; of a choice, the one that was made stays. */
+@media print {
+  @page { margin: 14mm 13mm 15mm; }
+  html:root.research-interface :is(.research-header, .research-skip, .x-tabs, .x-find, .w-water, .w-hold, .w-note, .w-deck, .audience-actions, .audience-access, .f-after, .fc-play, .x-off, .x-go, .su-back, .sharebar, .bd-more, .desk-end, .wl-clock, .chart-expand, .key-help, input[type="range"], .x-does, .x-stops, .x-tools, .x-links, .x-graph, .x-rail, .le-go, .le-more button, .at-more button, .rn-rest, .ge-all, .sd-more, .pl-more, .pl-keep, .uf-card button),
+  html:root.research-interface :is(.fo-pick, .fr-bar, .cu-spans, .gc-picks) [aria-pressed="false"],
+  html:root.research-interface .rn-only,
+  html:root.research-interface details:not([open]),
+  html:root.research-interface section:has(> .bd-ask) { display: none !important; }
+
+  /* A chart that is a picture already is turned over as a picture. */
+  html:root.research-interface .uplot canvas { filter: invert(1) hue-rotate(180deg); }
+
+  /* The head of a table comes again on every sheet the table runs on to. A button would keep its words on the first one. */
+  html:root.research-interface button.x-sort { display: contents; }
+  html:root.research-interface button.x-sort::after { content: none; }
+
+  /* What was chosen stands in a small box, not in a bar. */
+  html:root.research-interface :is(.fo-pick, .fr-bar > div, .gc-picks) { display: inline-flex; width: auto; }
+  html:root.research-interface :is(.fo-pick, .fr-bar, .gc-picks) button { flex: none; width: auto; }
+
+  /* The first sheet holds the question, the figure and the drawing that answers it. */
+  html:root.research-interface .research-app .screen-head { min-height: 0; padding: 12px 0 14px; }
+  html:root.research-interface .research-app .screen-head h1 { font-size: 40px; }
+  html:root.research-interface :is(.su-top, .ge-top).is-page { padding-top: 12px; }
+  html:root.research-interface .w-hero { display: block; min-height: 0; padding-top: 12px; padding-bottom: 0; }
+  html:root.research-interface .f-part { padding-top: 34px; }
+  html:root.research-interface .x-stage, html:root.research-interface .f-part > .x-stage { min-height: 0; }
+
+  /* A drawing, its heading and the sentence above it stay on one sheet. */
+  html:root.research-interface :is(h1, h2, h3, .su-said, .su-keys, .x-under) { break-after: avoid; }
+  html:root.research-interface :is(h1, h2, h3, figure, svg, .st-one, .uplot, .fr-chart, .su-first, .x-day-row, .uf-card, tr, li) { break-inside: avoid; }
+  html:root.research-interface p { orphans: 3; widows: 3; }
+  html:root.research-interface .table-scroll { overflow: visible; max-height: none; }
+  /* Rows of drawings may break between two of them; browsers do not manage that inside a grid. */
+  html:root.research-interface :is(.fr-grid, .bd-top) { display: block; }
+  html:root.research-interface .su-first { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 0 34px; align-items: end; }
+  html:root.research-interface .su-first .bd-number strong { font-size: 62px; }
+  html:root.research-interface .su-top { margin-bottom: 20px; }
+  html:root.research-interface .bd-layer { margin-top: 30px; padding-top: 24px; }
+}

@@ -8,6 +8,9 @@
     if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== v || v > new Date().toISOString().slice(0, 10)) throw Error("Source date is invalid or in the future.");
     return v;
   }
+  const spoken = iso => { const one = new Date(day(iso) + "T00:00:00Z"); return one.getUTCDate() + " " + ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][one.getUTCMonth()] + " " + one.getUTCFullYear(); };
+  const billions = v => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " billion";
+  // The same words as the drawing at the top of the page. Each figure stands with its own day, and nothing is graded by its age.
   function money(d) {
     if (!d || d.schema !== "seiche.money-market-desk.v1" || d.ok !== true || !Array.isArray(d.sections)) throw Error("A valid USD funding desk is unavailable.");
     const all = d.sections.flatMap(s => Array.isArray(s.metrics) ? s.metrics : []);
@@ -15,7 +18,11 @@
     const ms = ids.map(id => { const found = all.filter(m => m.id === id); if (found.length !== 1) throw Error("Required source evidence is missing or ambiguous."); return found[0]; });
     ms.forEach((m, i) => { if (m.status !== "available" || !finite(m.value) || m.unit !== ["%", "%", "bp", "$B", "$B"][i]) throw Error("Required evidence is unavailable or has changed units."); day(m.asof); });
     if (new Set(ms.slice(0, 3).map(m => m.asof)).size !== 1 || Math.abs(100 * (ms[0].value - ms[1].value) - ms[2].value) > 1e-7) throw Error("Rate observations do not form a valid same-date spread.");
-    return "Latest published observations; source dates may precede today.\n" + ms.map(m => m.id.replace("policy.", "").replace("liquidity.", "").replaceAll("_", " ") + ": " + m.value + " " + m.unit + " · " + m.asof + " · publisher freshness: " + (m.freshness || "unknown")).join("\n") + "\nA matched rate spread is not a bank-failure signal. Weekly reserves have their own date.";
+    const [sofr, iorb, gap, reserves, lent] = ms, points = Math.round(Math.abs(gap.value) * 10) / 10;
+    return spoken(sofr.asof) + ": overnight cash (SOFR) cost " + sofr.value.toFixed(2) + "%, " + (points ? points + " basis point" + (points === 1 ? "" : "s") + (gap.value > 0 ? " more than" : " less than") : "the same as") + " the " + iorb.value.toFixed(2) + "% the Fed pays banks (IORB).\n"
+      + "Banks held " + billions(reserves.value) + " at the Fed, on average in the week to " + spoken(reserves.asof) + ".\n"
+      + "The Fed\u2019s repo window lent " + (lent.value === 0 ? "nothing" : lent.value < .1 ? "$" + Math.round(lent.value * 1000) + " million" : billions(lent.value)) + " on " + spoken(lent.asof) + ".\n"
+      + "A gap between two rates is a price. It is no sign that a bank will fail.";
   }
   function banks(d) {
     const c = d && d.current_disclosures;

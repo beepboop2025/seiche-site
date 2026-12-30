@@ -1,0 +1,20 @@
+/* Seiche in high contrast (the "contrast themes" of Windows). There the system paints every ground and every line of a page
+   in a few colours of its own. A mark that is nothing but a coloured ground is then gone, and a line that was meant to stay
+   invisible shows. So a mark that carries a figure, or the key to a colour, keeps the colour it has here, and whatever is
+   chosen wears the system's own colour for it. The desk and every page load this sheet with media="(forced-colors: active)";
+   an ordinary screen does not read it. paper.css, beside it, gives a light theme its darker tones. */
+
+/* what is chosen: a frame inside its edge, and a double one while the keys are on it */
+html.research-interface :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"])) { outline: 2px solid Highlight !important; outline-offset: -2px !important; }
+html.research-interface :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"])):focus-visible { outline: 6px double Highlight !important; }
+/* the room kept for the line under a tab is no line */
+html.research-interface :is(.research-tabs, .research-subtabs) a:not([aria-current]) { border-color: Canvas !important; }
+
+/* keys to a colour */
+.chart-reading i, .mk-hand i, .rn-key i,
+/* marks whose place, height or length is the figure */
+.x-meter, .x-amount, .x-day-row u, .fc-months u, .da-days > span, .po-shelves u, .cu-race i, .x-tour-whole i, .status .dot { forced-color-adjust: none; }
+
+/* points on a line, and the sign that opens a fold */
+.x-line button::before, .bd-rail button::before, .bis-flow-list > button::before, .bis-flow-list > button::after, .pg-fold > summary::before, .pg-fold > summary::after { background: CanvasText !important; }
+.x-line button.is-on::before, .bd-rail button[aria-current]::before, .bis-flow-list > button.active::after { background: Highlight !important; }

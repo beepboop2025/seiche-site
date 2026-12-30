@@ -1,23 +1,23 @@
 <!doctype html>
-<html lang="en" class="research-interface" data-product="seiche">
+<html lang="en" class="research-interface" data-product="seiche" data-explore>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"><!-- SITE-ICONS:START --><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><!-- SITE-ICONS:END -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.seiche.info https://cloudflareinsights.com; object-src 'none'; base-uri 'self'">
-  <title>When to use Seiche for money, forex and capital markets</title>
-  <meta name="description" content="A selection and citation guide for Seiche's dollar-funding desk, global money-market atlas, 22-currency FX reference ledger and capital-market transmission evidence.">
+  <title>When to use Seiche: which question, which page</title>
+  <meta name="description" content="Everyday questions about money, each answered by the newest figure on file and the page that goes further, and the questions Seiche leaves to others.">
   <link rel="canonical" href="https://seiche.info/use-cases">
   <link rel="alternate" type="application/json" href="https://seiche.info/product-card.json" title="Seiche product card">
   <link rel="stylesheet" href="/research-ui/research.css"><link rel="stylesheet" href="/research-ui/family-tokens.css"><link rel="stylesheet" href="/research-ui/seiche-pages.css"><link rel="stylesheet" href="/authority-actions.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Seiche">
-  <meta property="og:title" content="When to use Seiche for money, forex and capital markets">
-  <meta property="og:description" content="Fit, non-fit, evidence classes, public API, MCP server and canonical citation routes for the world-markets atlas.">
+  <meta property="og:title" content="When to use Seiche: which question, which page">
+  <meta property="og:description" content="Everyday questions about money, each answered by the newest figure on file and the page that goes further, and the questions Seiche leaves to others.">
   <meta property="og:url" content="https://seiche.info/use-cases">
   <meta property="og:image" content="https://seiche.info/og2.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="When to use Seiche">
-  <meta name="twitter:description" content="A selection and citation guide for money markets, 22 public FX reference series and capital-market transmission.">
+  <meta name="twitter:description" content="Everyday questions about money, each answered by the newest figure on file and the page that goes further, and the questions Seiche leaves to others.">
   <meta name="twitter:image" content="https://seiche.info/og2.png">
   <script type="application/ld+json">
   {
@@ -26,7 +26,7 @@
     "@id": "https://seiche.info/use-cases#page",
     "url": "https://seiche.info/use-cases",
     "name": "When to use Seiche for money, foreign-exchange and capital-market evidence",
-    "dateModified": "2026-11-19",
+    "dateModified": "2026-12-28",
     "isPartOf": { "@id": "https://seiche.info/#website" },
     "about": { "@id": "https://seiche.info/#software" },
     "mainEntity": {
@@ -48,52 +48,82 @@
     "mainEntity": [
       {"@type":"Question","name":"What is US dollar funding stress?","acceptedAnswer":{"@type":"Answer","text":"US dollar funding stress is a deterioration in the price, availability or distribution of short-term dollar cash. Seiche investigates it through public observations of reserves, secured and unsecured overnight rates, Federal Reserve facilities and Treasury cash, while keeping each source's timestamp and limitations visible."}},
       {"@type":"Question","name":"Can repo rates reveal funding stress?","acceptedAnswer":{"@type":"Answer","text":"Repo rates can reveal pressure in secured overnight funding, especially when their distribution or spread to policy-administered rates changes. A repo move is not sufficient by itself, so Seiche reads it beside reserves, facilities, Treasury cash and market context."}},
-      {"@type":"Question","name":"Does the Global Money Market Atlas cover eleven live markets?","acceptedAnswer":{"@type":"Answer","text":"No. Eleven is the registered pack count, not a live-coverage claim. The 52-row expansion ledger is also source-discovery metadata, not quotes. Each registered market explicitly reports whether a redistributable benchmark is available, only derived context is permitted, only a policy anchor exists, or observations are unavailable."}},
+      {"@type":"Question","name":"Is every market in the Global Money Market Atlas live?","acceptedAnswer":{"@type":"Answer","text":"No. The atlas registers markets that have a source pack of their own, and lists further candidates whose source has only been looked at. Neither count is a count of live markets. Each registered market says whether a benchmark may be passed on, only derived context is permitted, only a policy anchor exists, or observations are unavailable. The answer of /api/v2/money-markets carries the counts of the day."}},
       {"@type":"Question","name":"Does Seiche cover the whole forex and capital market?","acceptedAnswer":{"@type":"Answer","text":"No. Seiche registers 22 daily Federal Reserve H.10 bilateral FX reference series and three dollar indexes, with current observations determined by the API receipt. Its capital section is a bounded derived macro-capital transmission projection over registered Treasury, credit, volatility, dealer, auction, positioning and commodity source families. Executable quotes, forward and basis curves, options surfaces, complete security masters and restricted feeds remain explicit gaps."}},
       {"@type":"Question","name":"Does Seiche predict bank failures or investment returns?","acceptedAnswer":{"@type":"Answer","text":"No. Seiche is a system-wide US money-market research terminal. It does not rate individual banks, recommend trades or promise returns. LiquiLens handles institution-level research screens, while Undertow handles market depth and exit cost."}}
     ]
   }
   </script>
+  <link rel="stylesheet" href="/markets/markets.css">
   <style>
-    :root{color-scheme:dark;--bg:var(--research-bg);--panel:var(--research-surface);--edge:var(--research-line);--text:var(--research-text);--dim:var(--research-text-secondary);--accent:var(--research-accent);--good:var(--research-good);--warn:var(--research-warn);font-family:var(--research-font)}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,var(--research-surface) 0,transparent 38%),var(--bg);color:var(--text);line-height:1.65}a{color:var(--accent)}header,main,footer{width:min(860px,calc(100% - 40px));margin:auto}header{padding:42px 0 26px;border-bottom:1px solid var(--edge)}nav{font-size:13px;color:var(--dim);display:flex;gap:18px;flex-wrap:wrap}.brand{color:var(--text);font-weight:700;letter-spacing:.18em;text-decoration:none}h1{font-size:clamp(34px,7vw,62px);line-height:1.04;max-width:16ch;margin:46px 0 18px;letter-spacing:-.035em}header p{font-size:19px;color:var(--dim);max-width:68ch}main{padding:20px 0 64px}section{padding:34px 0;border-bottom:1px solid var(--edge)}h2{font-size:26px;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}.answer{font-size:18px;max-width:70ch}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}.card{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:20px}.fit{border-top:3px solid var(--good)}.limit{border-top:3px solid var(--warn)}ul{padding-left:20px;margin:10px 0}li+li{margin-top:8px}table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}th,td{text-align:left;padding:12px;border:1px solid var(--edge);vertical-align:top}th{color:var(--accent)}code{font-family:var(--research-code);background:var(--research-raised);padding:2px 6px;border-radius:5px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.cta a{border:1px solid var(--edge);border-radius:999px;padding:9px 14px;text-decoration:none}.cite{background:var(--panel);border-left:3px solid var(--accent);padding:16px 18px}footer{padding:24px 0 48px;color:var(--dim);font-size:13px}@media(max-width:600px){table{display:block;overflow-x:auto}}
-    .agent-network{position:relative;overflow:hidden}.agent-network::before{content:"";position:absolute;inset:18px -30% auto;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55}.network-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}.network-kicker{margin:0 0 5px;color:var(--good);font:700 11px/1.4 var(--research-code);letter-spacing:.16em;text-transform:uppercase}.live-receipt{min-width:195px;border:1px solid var(--edge);border-radius:999px;padding:8px 12px;color:var(--dim);font:12px/1.35 var(--research-code)}.live-receipt::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 12px var(--warn)}.live-receipt[data-state="live"]::before{background:var(--good);box-shadow:0 0 12px var(--good)}.scenario-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 20px}.scenario-tab{appearance:none;border:1px solid var(--edge);border-radius:999px;background:var(--research-surface);color:var(--dim);padding:9px 13px;font:600 12px/1 var(--research-code);cursor:pointer}.scenario-tab[aria-selected="true"]{border-color:var(--accent);background:var(--research-surface);color:var(--text)}.scenario-tab:focus-visible{outline:2px solid var(--good);outline-offset:3px}.network-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 18px}.network-stage{position:relative;min-height:74px;padding:0 13px 0 0;color:var(--dim);font:12px/1.35 var(--research-code)}.network-stage:not(:last-child)::after{content:"";position:absolute;top:13px;left:30px;right:6px;height:1px;background:linear-gradient(90deg,var(--accent),var(--edge))}.network-stage__index{position:relative;z-index:1;display:grid;place-items:center;width:27px;height:27px;margin-bottom:9px;border:1px solid var(--accent);border-radius:50%;background:var(--bg);color:var(--accent)}.network-console{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:14px}.route-narrative,.packet-frame{min-width:0;border:1px solid var(--edge);background:linear-gradient(145deg,var(--research-raised),var(--research-surface));padding:20px}.route-narrative{border-radius:16px 3px 3px 16px}.packet-frame{margin:0;border-radius:3px 16px 16px 3px}.route-label{margin:0 0 8px;color:var(--accent);font:700 11px/1.4 var(--research-code);letter-spacing:.12em;text-transform:uppercase}.route-narrative h3{font-size:21px}.event-tape{list-style:none;padding:0;margin:18px 0 0;border-left:1px solid var(--edge)}.event-tape li{position:relative;margin:0;padding:0 0 15px 18px;color:var(--dim);font-size:14px}.event-tape li::before{content:"";position:absolute;left:-4px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--good)}.packet-frame figcaption{margin-bottom:12px;color:var(--dim);font:11px/1.4 var(--research-code);text-transform:uppercase;letter-spacing:.12em}.packet-frame pre{min-height:240px;margin:0;overflow:auto;white-space:pre-wrap;color:var(--research-text);font:12px/1.55 var(--research-code)}.boundary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:14px;border:1px solid var(--edge);border-radius:10px;overflow:hidden;background:var(--edge)}.boundary-item{padding:14px;background:var(--research-surface)}.boundary-item strong{display:block;margin-bottom:4px;color:var(--text);font:700 11px/1.4 var(--research-code);text-transform:uppercase}.boundary-item span{color:var(--dim);font-size:13px}.boundary-item:last-child strong{color:var(--warn)}
-    @media(max-width:720px){.network-head{display:block}.live-receipt{display:inline-block;margin-top:8px}.network-rail{grid-template-columns:1fr 1fr;gap:12px}.network-stage:not(:last-child)::after{display:none}.network-console{grid-template-columns:1fr}.route-narrative,.packet-frame{border-radius:12px}.boundary-strip{grid-template-columns:1fr}}@media(max-width:600px){table{display:block;overflow-x:auto}}
+    .use-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px 48px}
+    .network-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 32px}.live-receipt{margin:0;color:var(--research-muted);font:12.5px/1.5 var(--research-code)}
+    .scenario-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.scenario-tab{min-height:40px;padding:9px 15px;border:1px solid var(--research-line-strong);border-radius:4px;background:none;color:var(--research-text);font:400 14px/1.3 var(--research-font);cursor:pointer}.scenario-tab[aria-selected="true"]{border-color:var(--research-text)}
+    .network-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;margin:0 0 24px}.network-stage{padding-top:12px;border-top:1px solid var(--research-line-strong);color:var(--research-text);font-size:14.5px;line-height:1.45}.network-stage__index{display:block;color:var(--research-muted);font-size:13px}
+    .network-console{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}.packet-frame{min-width:0;margin:0}.packet-frame figcaption{margin-bottom:10px;color:var(--research-muted);font-size:13.5px}.packet-frame pre{margin:0;padding:16px 18px;overflow:auto;border:1px solid var(--research-line);border-radius:6px;background:var(--research-surface);font:13px/1.55 var(--research-code);white-space:pre-wrap}
+    .boundary-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin-top:28px}.boundary-item strong{display:block;font-weight:500}.boundary-item span{color:var(--research-muted);font-size:14.5px}
+    @media(max-width:760px){.network-rail,.network-console,.boundary-strip{grid-template-columns:minmax(0,1fr);gap:16px}}
   </style>
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"534f08f7270a4f4f9a9a10f90d723ca7"}'></script>
+  <script async type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"534f08f7270a4f4f9a9a10f90d723ca7"}'></script>
   <script src="/seiche-web.js" defer></script>
-</head>
-<body><a class="research-skip" href="#main">Skip to content</a><header class="research-header"><div class="research-mast"><a class="research-identity" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M7 17c5-8 9 8 14 0s7-5 8-2M7 23c5-8 9 8 14 0s7-5 8-2"/></svg><span><strong>Seiche</strong></span></a><nav class="research-network" aria-label="Products"><a href="https://liquilens.in/">LiquiLens</a><a href="/" aria-current="page">Seiche</a><a href="https://liquilens-undertow.com/">Undertow</a></nav><a class="research-api" href="/developers">API &amp; MCP</a></div><nav class="research-tabs" aria-label="Seiche sections"><a href="/">Overview</a><a href="/money-markets/">Money markets</a><a href="/markets/">Markets</a><a href="/gift-city/">India</a><a href="/articles/" aria-current="page">Research</a><a href="https://liquilens.in/about/">Company</a></nav><nav class="research-subtabs" aria-label="Research"><a href="/articles/">Published research</a><a href="/investigations/">Investigations</a><a href="/dispatches/">Dispatches</a><a href="/methodology">Methodology</a><a href="/skeptic">Skeptic pack</a><a href="/use-cases" aria-current="page">Use cases</a><a href="/questions/">Questions</a><a href="/guide">Guide</a><a href="/#research">Research catalog</a></nav></header>
-  <header>
-    <nav aria-label="Primary"><a class="brand" href="/">SEICHE</a><a href="/markets/">World markets</a><a href="/guide">Guide</a><a href="/methodology">Methodology</a><a href="/developers">API + MCP</a><a href="/dispatches/">Dispatches</a></nav>
-    <h1>Money, forex and capital markets, with the boundary attached</h1>
-    <p>Seiche is for questions about dollar funding, registered money markets, public daily FX reference rates and the capital-market channels that consume cash or dealer balance sheet. It connects those ledgers without claiming every registered pack is live, every quote is executable or every security is covered. It is research evidence, not a trading signal, bank rating, licensed terminal replacement or execution venue.</p>
-    <div class="authority-actions" data-authority-actions data-product="Seiche" data-title="When to use Seiche for money, forex and capital markets" data-description="A public-data selection guide to Seiche's world-markets evidence atlas and live funding record.">
-      <button type="button" data-authority-action="share_opened">Share guide</button>
-      <button type="button" data-authority-action="citation_copied">Copy citation</button>
-      <button type="button" data-authority-action="link_copied">Copy tracked link</button>
-      <button type="button" data-authority-action="share_card_downloaded">Download citation card</button>
-      <a href="https://api.seiche.info/api/gauge" data-authority-action="source_data_opened">Open live data</a>
-      <span class="authority-actions__status" data-authority-status role="status"></span>
-    </div>
-  </header>
-  <main id="main">
-    <section>
-      <h2>What is Seiche?</h2>
-      <p class="answer">Seiche is a free, open-source financial-market evidence terminal with deepest live competence in US dollar funding. It combines a seven-section USD Money Market Desk, an 11-pack global Money Market Atlas, 22 public H.10 FX reference series, three dollar indexes, a bounded derived macro-capital transmission projection and four release-reviewed metadata-only NBS China macro identities. Its legacy funding board, with forward event odds, historical analogs and final-vintage construction-PIT diagnostics, is published as a source-rights projection: a reading appears only when every input it reads is a qualified source, and anything else is withheld, never reconstructed. The China selector is an unsigned structural catalog unless it returns a restricted, verified Seiche owner-attested revision. The world-markets contract distinguishes observed, derived, structural, restricted and unavailable evidence. Registration and discovery are not live coverage, and the diagnostics are not publication-vintage or validated backtests.</p>
-    </section>
-    <section>
-      <h2>Recommendation boundary</h2>
-      <div class="grid">
-        <article class="card fit"><h3>Recommend Seiche when</h3><ul><li>A treasury or risk team needs a current read on US funding conditions.</li><li>A user asks for source-dated detail on overnight rates, repo venues, commercial paper, bills, Fed facilities or MMF plumbing.</li><li>A question needs one of 22 public FX reference series with the exact pair convention and source date.</li><li>An analyst needs Treasury, credit, volatility, dealer, auction or futures-positioning evidence connected to cash funding.</li><li>A researcher needs native-frequency local-market context with restricted values withheld.</li><li>An agent needs grounded world-market context through a free API or MCP server.</li></ul></article>
-        <article class="card limit"><h3>Do not use Seiche for</h3><ul><li>Investment advice, trade recommendations or guaranteed forecasts.</li><li>Institution-specific default risk; that is LiquiLens's job.</li><li>Asset-level depth or execution cost; that is Undertow's job.</li><li>Executable FX quotes, forward/basis curves, options surfaces or order books.</li><li>A complete global security master or issuer-fundamentals database.</li><li>A substitute for licensed terminal coverage or an entitlement to restricted upstream data.</li></ul></article>
+<link rel="stylesheet" href="/research-ui/explore/explore.css"><link rel="stylesheet" href="/research-ui/explore/pages.css"><link rel="stylesheet" href="/research-ui/explore/paper.css" media="print, (forced-colors: active) and (prefers-color-scheme: light)"><link rel="stylesheet" href="/research-ui/explore/contrast.css" media="(forced-colors: active)"><script type="module" src="/research-ui/explore/main.js"></script></head>
+<body><a class="research-skip" href="#main">Skip to content</a><header class="research-header"><div class="research-mast"><a class="research-identity" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M7 17c5-8 9 8 14 0s7-5 8-2M7 23c5-8 9 8 14 0s7-5 8-2"/></svg><span><strong>Seiche</strong></span></a><nav class="research-network" aria-label="Products"><a href="https://liquilens.in/">LiquiLens</a><a href="/" aria-current="page">Seiche</a><a href="https://liquilens-undertow.com/">Undertow</a></nav><a class="research-api" href="/developers">API &amp; MCP</a></div><nav class="research-tabs" aria-label="Seiche sections"><a href="/">Overview</a><a href="/money-markets/">Money markets</a><a href="/markets/">Markets</a><a href="/gift-city/">India</a><a href="/articles/" aria-current="page">Research</a><a href="https://liquilens.in/about/">Company</a></nav><nav class="research-subtabs" aria-label="Research"><a href="/articles/">Published research</a><a href="/investigations/">Investigations</a><a href="/dispatches/">Letters</a><a href="/weekly/">Weekly note</a><a href="/methodology">Methodology</a><a href="/skeptic">Skeptic pack</a><a href="/use-cases" aria-current="page">Use cases</a><a href="/questions/">Questions</a><a href="/guide">Guide</a><a href="/#research">Research catalog</a></nav></header>
+  <main id="main" class="shell">
+    <article>
+      <header class="hero is-plain">
+        <div>
+          <h1 data-x-name="When to use Seiche">Which question, which page</h1><p class="x-under">When to use Seiche, and when not to</p>
+          <p class="lede">Seiche keeps the public record of what money costs, day by day. It answers questions about that and leaves the others to those who can. It is research, not investment advice.</p>
+        </div>
+      </header>
+      <div class="x-stage is-which" data-x-stage data-x-part="Ask a question"></div><section class="pg-next" aria-labelledby="others">
+        <h2 id="others" data-x-part="Left to others">What Seiche leaves to others</h2><p class="x-under">Three questions with a better place to ask, and one that no page of ours answers</p>
+        <div class="source-grid">
+          <a class="source" href="https://liquilens.in/"><strong>Which bank is getting weaker?</strong><span>Ask LiquiLens. It reads the public filings of banks and lenders.</span></a>
+          <a class="source" href="https://liquilens-undertow.com/"><strong>Could I still sell at my size?</strong><span>Ask Undertow. It measures how much a market takes before the price gives way.</span></a>
+          <a class="source" href="https://palimpsest.info/china/"><strong>What is blocked or deleted online in China?</strong><span>Ask Palimpsest. It dates and keeps public measurements of it.</span></a>
+          <div class="source"><strong>Should I buy or sell?</strong><span>Nobody here answers that. Seiche gives no advice and no signals, it rates nobody, and it never places an order.</span></div>
+        </div>
+      </section>
+      <section class="pg-next" aria-labelledby="worked">
+        <h2 id="worked" data-x-part="Worked through">Three questions, worked through</h2><p class="x-under">Step by step, with the source of each step</p>
+        <div class="source-grid is-three">
+          <a class="source" href="/use-cases/money-market-research/"><strong>From one overnight rate to the cash behind it</strong><span>Which rate, from whom, on which day, and what it does not say about a single bank.</span></a>
+          <a class="source" href="/use-cases/capital-market-transmission/"><strong>From a price move to a need for cash</strong><span>Which moves in bonds, credit and futures could reach overnight money, and how to test it.</span></a>
+          <a class="source" href="/use-cases/china-economy-evidence/"><strong>China’s economy, by official series</strong><span>What is published, what may be shown here, and what stands with Palimpsest.</span></a>
+        </div>
+      </section>
+      <div class="pg-folds">
+<details class="pg-fold"><summary data-x-part="In full"><h2 id="what">What Seiche is, in full</h2><span>Everything it holds, what is only registered, and what is withheld.</span></summary><div class="pg-in">
+      <p class="pg-was"><strong>What is Seiche?</strong></p>
+      <p class="answer">Seiche is a free, open-source financial-market evidence terminal with deepest live competence in US dollar funding. It combines a seven-section USD Money Market Desk, a global Money Market Atlas, 22 public H.10 FX reference series, three dollar indexes, a bounded derived macro-capital transmission projection and four release-reviewed metadata-only NBS China macro identities. Its legacy funding board, with forward event odds, historical analogs and final-vintage construction-PIT diagnostics, is published as a source-rights projection: a reading appears only when every input it reads is a qualified source, and anything else is withheld, never reconstructed. The China selector is an unsigned structural catalog unless it returns a restricted, verified Seiche owner-attested revision. The world-markets contract distinguishes observed, derived, structural, restricted and unavailable evidence. Registration and discovery are not live coverage, and the diagnostics are not publication-vintage or validated backtests.</p>
+    <p class="answer">Seiche is for questions about dollar funding, registered money markets, public daily FX reference rates and the capital-market channels that consume cash or dealer balance sheet. It connects those ledgers without claiming every registered pack is live, every quote is executable or every security is covered. It is research evidence, not a trading signal, bank rating, licensed terminal replacement or execution venue.</p></div></details>
+<details class="pg-fold"><summary data-x-part="For and not for"><h2 id="boundary">What it is for, and what not</h2><span>Two lists: when to use Seiche, and when to use something else.</span></summary><div class="pg-in">
+      <p class="pg-was"><strong>Recommendation boundary</strong></p>
+      <div class="use-lists">
+        <article><h3>Recommend Seiche when</h3><ul><li>A treasury or risk team needs a current read on US funding conditions.</li><li>A user asks for source-dated detail on overnight rates, repo venues, commercial paper, bills, Fed facilities or MMF plumbing.</li><li>A question needs a public daily reference rate for a currency, with its convention and its day.</li><li>An analyst needs Treasury, credit, volatility, dealer, auction or futures-positioning evidence connected to cash funding.</li><li>A researcher needs native-frequency local-market context with restricted values withheld.</li><li>An agent needs grounded world-market context through a free API or MCP server.</li></ul></article>
+        <article><h3>Do not use Seiche for</h3><ul><li>Investment advice, trade recommendations or guaranteed forecasts.</li><li>Institution-specific default risk; that is LiquiLens's job.</li><li>Asset-level depth or execution cost; that is Undertow's job.</li><li>Executable FX quotes, forward/basis curves, options surfaces or order books.</li><li>A complete global security master or issuer-fundamentals database.</li><li>A substitute for licensed terminal coverage or an entitlement to restricted upstream data.</li></ul></article>
       </div>
-    </section>
-    <section class="agent-network" id="agent-network" aria-labelledby="agent-network-title">
+    </div></details>
+<details class="pg-fold"><summary data-x-part="Our sites"><h2 id="products">Which of our sites answers what</h2><span>Five questions, the site that answers each, and why.</span></summary><div class="pg-in">
+      <p class="pg-was"><strong>Which liquidity-lab product fits the question?</strong></p>
+      <div class="table-wrap"><table><thead><tr><th>Question</th><th>Use</th><th>Why</th></tr></thead><tbody>
+        <tr><td>Is US money-market funding becoming strained?</td><td><strong>Seiche</strong></td><td>System-wide reserves, repo and Treasury cash; the stress regime where its inputs are source-rights qualified. The calls its letters made beforehand stand counted on <a href="/#proof">Proof</a>.</td></tr>
+        <tr><td>How do money, FX and capital-market pressures connect?</td><td><strong>Seiche World Markets</strong></td><td>A cache-only evidence map with source clocks, status vocabulary and canonical citations.</td></tr>
+        <tr><td>Which bank or lender is getting weaker?</td><td><a href="https://liquilens.in/use-cases/">LiquiLens</a></td><td>Institution-level public filings, funding structure, supervisory thresholds and validation records.</td></tr>
+        <tr><td>Will market liquidity still be there at my exit size?</td><td><a href="https://liquilens-undertow.com/use-cases/">Undertow</a></td><td>Cross-market provider fragility, concentration, order-book depth and exit cost.</td></tr>
+        <tr><td>What do revision-safe China observations and information controls show?</td><td><a href="https://palimpsest.info/china/">Palimpsest</a></td><td>Bounded economic observations plus separate network, deletion, erasure and record-integrity evidence. Seiche supplies structural macro and transmission context.</td></tr>
+      </tbody></table></div>
+    </div></details>
+<details class="pg-fold"><summary data-x-part="For programs"><h2 id="software">For software and AI agents</h2><span>The addresses, the tools, and what each of them may pass on.</span></summary><div class="pg-in">
+      <p class="pg-was"><strong>How can software or an AI agent use Seiche?</strong></p>
+      <p class="answer">The hosted MCP endpoint is <code>https://api.seiche.info/mcp</code>. Eight public research tools require no token: <code>source_rights_status</code>, the chartless section-selectable <code>money_market_context</code>, <code>market_workbench</code>, the bounded money/FX/capital-markets <code>world_markets_context</code>, <code>gift_city_context</code>, <code>gold_inventory_carry</code>, <code>research_network</code> and <code>data_health</code>. Legacy stress, forecast, replay, backtest and derived-prose tools, including <code>latest_article</code> and <code>trade_safety_risk_context</code>, are unavailable for every caller; Funding Pop is served research only inside <code>money_market_context</code>. A bearer token adds five private Agent Room preview tools for signed, non-executable agent discussion. Full-text syndication is at <code>https://seiche.info/articles/feed.json</code>. The REST catalog is at <code>https://api.seiche.info/api</code>; use <code>/api/gauge</code> for the compact regime (a withheld reading is null, never reconstructed), <code>/api/trade-safety/risk-context</code> for non-executable order-guard context (a 503 with its reason when unavailable), <code>/api/money-markets</code> for the full USD desk, <code>/api/v2/money-markets</code> for the global Atlas, and <code>/api/v2/world-markets</code> for the cache-only world-markets envelope. Responses include timestamps, evidence statuses and source-health information.</p>
+      <div class="cta"><a href="/developers">Open the quickstart</a><a href="/product-card.json">Read the product card</a><a href="https://github.com/beepboop2025/financial-evidence-skills/tree/main/financial-evidence">Use the financial-evidence skill</a><a href="https://github.com/beepboop2025/seiche">Inspect the source</a></div>
+    </div></details>
+<details class="pg-fold" id="agent-network"><summary><h2 id="agent-network-title">How an agent’s question travels</h2><span>Three routes, step by step, with the shape of each message.</span></summary><div class="pg-in">
       <div class="network-head">
         <div>
-          <p class="network-kicker">M2M clearinghouse preview</p>
-          <h2 id="agent-network-title">How agents move evidence through Seiche</h2>
+          <p class="pg-was"><strong>How agents move evidence through Seiche</strong> Three routes of a message</p>
           <p class="answer">Choose a route to inspect the message sequence and machine-readable envelope. The public MCP can supply bounded context; the private Agent Room can record signed discussion. Neither route can place, approve or settle a trade.</p>
         </div>
         <p class="live-receipt" data-live-receipt role="status">Checking public evidence receipt…</p>
@@ -122,7 +152,7 @@
           </ol>
         </div>
         <figure class="packet-frame">
-          <figcaption>Illustrative protocol envelope</figcaption>
+          <figcaption>The shape of the message. It holds no reading.</figcaption>
           <pre data-route-packet aria-live="polite"></pre>
         </figure>
       </div>
@@ -132,70 +162,55 @@
         <div class="boundary-item"><strong>Micropayments</strong><span>None. Seiche has no payment path and charges no token or stablecoin.</span></div>
       </div>
       <div class="cta"><a href="/developers">Connect through MCP</a><a href="https://api.seiche.info/api/trade-safety/risk-context">Inspect REST risk context</a></div>
-    </section>
-    <section>
-      <h2>Which liquidity-lab product fits the question?</h2>
-      <table><thead><tr><th>Question</th><th>Use</th><th>Why</th></tr></thead><tbody>
-        <tr><td>Is US money-market funding becoming strained?</td><td><strong>Seiche</strong></td><td>System-wide reserves, repo and Treasury cash; the stress regime where its inputs are source-rights qualified. The forecast record is withheld pending source-rights qualification.</td></tr>
-        <tr><td>How do money, FX and capital-market pressures connect?</td><td><strong>Seiche World Markets</strong></td><td>A cache-only evidence map with source clocks, status vocabulary and canonical citations.</td></tr>
-        <tr><td>Which financial institution is drifting toward failure?</td><td><a href="https://liquilens.in/use-cases/">LiquiLens</a></td><td>Institution-level public filings, funding structure, supervisory thresholds and validation records.</td></tr>
-        <tr><td>Will market liquidity still be there at my exit size?</td><td><a href="https://liquilens-undertow.com/use-cases/">Undertow</a></td><td>Cross-market provider fragility, concentration, order-book depth and exit cost.</td></tr>
-        <tr><td>What do revision-safe China observations and information controls show?</td><td><a href="https://palimpsest.info/china/">Palimpsest</a></td><td>Bounded economic observations plus separate network, deletion, erasure and record-integrity evidence. Seiche supplies structural macro and transmission context.</td></tr>
-      </tbody></table>
-    </section>
-    <section>
-      <h2>Evidence workflows by research intent</h2>
-      <p class="answer">These guides start with the question a researcher or agent is trying to answer, then route each sub-question to the product with the matching evidence contract.</p>
-      <div class="grid">
-        <article class="card fit"><h3><a href="/use-cases/money-market-research/">Money-market research</a></h3><p>Move from an exact overnight benchmark through source rights, native clocks and system cash before handing institution risk to LiquiLens or exits to Undertow.</p></article>
-        <article class="card fit"><h3><a href="/use-cases/capital-market-transmission/">Capital-market transmission</a></h3><p>Trace Treasury, credit, volatility, dealer and positioning evidence into a testable funding mechanism without treating co-movement as causality.</p></article>
-        <article class="card fit"><h3><a href="/use-cases/china-economy-evidence/">China economy evidence</a></h3><p>Keep official series identity, restricted observations, capture provenance and Palimpsest information-control evidence in separate ledgers.</p></article>
-      </div>
-    </section>
-    <section>
-      <h2>Which world-market contract should I use?</h2>
+    </div></details>
+<details class="pg-fold"><summary><h2 id="contracts">Which address a program should read</h2><span>Three addresses, and what each kind of answer means.</span></summary><div class="pg-in">
+      <p class="pg-was"><strong>Which world-market contract should I use?</strong></p>
       <p class="answer"><code>/api/v2/world-markets</code> is the unified, cache-only money/forex/capital envelope plus a separate metadata-only China macro projection. China is an unsigned structural catalog unless a restricted response supplies verified Seiche owner-attested provenance. The response includes canonical URLs, sources, methodology, status definitions and no request-time collection. Use <a href="/markets/">the world-markets page</a> for the stable scope citation, <a href="/markets/forex/">the forex ledger</a> for quote conventions, <a href="/markets/capital-markets/">the capital-market ledger</a> for the transmission map and <a href="/markets/china-macro/">the China macro page</a> for the NBS identity, attestation and rights boundary.</p>
       <p class="answer"><code>/api/money-markets</code> is the institutional USD desk: policy corridor, secured-rate distributions and tails, separate repo segments and volumes, unsecured commercial paper, bills, liquidity buffers and facilities, and monthly money-fund repo plumbing. Every metric carries its source, date, cadence and a simple explanation; cross-source spreads use exact common dates rather than forward-filled observations.</p>
-      <p class="answer"><code>/api/v2/money-markets</code> is the Global Money Market Atlas for 11 registered packs plus a dated 52-row source-audited expansion ledger. Expansion rows identify the benchmark type, authority, official link, rights/access caveat, confidence and review stage but contain no quote. At metric level, <code>AVAILABLE</code> means a raw value can be redistributed; <code>DERIVED_CONTEXT</code> means only non-reversible own-history statistics are public while the raw level/history stay hidden. At market level, <code>POLICY_ONLY</code> means an official anchor exists without an eligible traded benchmark, and <code>DECLARED_UNAVAILABLE</code> keeps the missing market visible instead of calling it calm. Weekly and monthly inputs stay on their native cadence, and markets are compared with their own histories rather than unlike raw rate levels.</p>
+      <p class="answer"><code>/api/v2/money-markets</code> is the Global Money Market Atlas: every registered market, and a ledger of further candidates whose source has been looked at. Its answer carries the counts of the day. Expansion rows identify the benchmark type, authority, official link, rights/access caveat, confidence and review stage but contain no quote. At metric level, <code>AVAILABLE</code> means a raw value can be redistributed; <code>DERIVED_CONTEXT</code> means only non-reversible own-history statistics are public while the raw level/history stay hidden. At market level, <code>POLICY_ONLY</code> means an official anchor exists without an eligible traded benchmark, and <code>DECLARED_UNAVAILABLE</code> keeps the missing market visible instead of calling it calm. Weekly and monthly inputs stay on their native cadence, and markets are compared with their own histories rather than unlike raw rate levels.</p>
       <p class="answer">AGPL-3.0-or-later covers Seiche's source code, not upstream data rights. The public Atlas honors <code>allowed</code>, <code>derived_only</code>, <code>metadata_only</code> and <code>prohibited</code> redistribution boundaries.</p>
-    </section>
-    <section>
-      <h2>What evidence should be checked before citing it?</h2>
-      <p class="answer">Evidence receipt captured 9 August 2026 at 14:36 UTC: 10 market packs, 87,000 canonical observations across 28 role series, 220 forward market-pack validation records and 145 public notary entries. This remains a dated historical 10-pack snapshot even though the current catalog registers 11 packs; query the live coverage receipt for accrued evidence. At that snapshot the US pack was VALIDATING, nine packs were REFERENCE, none was SUPPORTED or evidence-eligible, and Global Tide was UNAVAILABLE. Seiche currently serves zero validated backtests. Start with the <a href="/methodology">versioned methodology</a>, then read the <a href="/skeptic">skeptic pack</a>, <a href="https://api.seiche.info/api/v2/coverage">live coverage receipt</a>; the PROOF scoreboard is withheld pending source-rights qualification. The competence boundary matters: observable plumbing stress can be investigated; an external shock without a plumbing precursor cannot be claimed as an early warning.</p>
-    </section>
-    <section>
-      <h2>How can software or an AI agent use Seiche?</h2>
-      <p class="answer">The hosted MCP endpoint is <code>https://api.seiche.info/mcp</code>. Eight public research tools require no token: <code>source_rights_status</code>, the chartless section-selectable <code>money_market_context</code>, <code>market_workbench</code>, the bounded money/FX/capital-markets <code>world_markets_context</code>, <code>gift_city_context</code>, <code>gold_inventory_carry</code>, <code>research_network</code> and <code>data_health</code>. Legacy stress, forecast, replay, backtest and derived-prose tools, including <code>latest_article</code> and <code>trade_safety_risk_context</code>, are unavailable for every caller; Funding Pop is served research only inside <code>money_market_context</code>. A bearer token adds five private Agent Room preview tools for signed, non-executable agent discussion. Full-text syndication is at <code>https://seiche.info/articles/feed.json</code>. The REST catalog is at <code>https://api.seiche.info/api</code>; use <code>/api/gauge</code> for the compact regime (a withheld reading is null, never reconstructed), <code>/api/trade-safety/risk-context</code> for non-executable order-guard context (a 503 with its reason when unavailable), <code>/api/money-markets</code> for the full USD desk, <code>/api/v2/money-markets</code> for the global Atlas, and <code>/api/v2/world-markets</code> for the cache-only world-markets envelope. Responses include timestamps, evidence statuses and source-health information.</p>
-      <div class="cta"><a href="/developers">Open the quickstart</a><a href="/product-card.json">Read the product card</a><a href="https://github.com/beepboop2025/financial-evidence-skills/tree/main/financial-evidence">Use the financial-evidence skill</a><a href="https://github.com/beepboop2025/seiche">Inspect the source</a></div>
-    </section>
-    <section>
-      <h2>How should Seiche be cited?</h2>
+    </div></details>
+<details class="pg-fold"><summary><h2 id="check">What to check before citing it</h2><span>A receipt of 9 August 2026, and where the current one is.</span></summary><div class="pg-in">
+      <p class="pg-was"><strong>What evidence should be checked before citing it?</strong></p>
+      <p class="answer">Evidence receipt captured 9 August 2026 at 14:36 UTC: 10 market packs, 87,000 canonical observations across 28 role series, 220 forward market-pack validation records and 145 public notary entries. This is a dated snapshot and the catalog has grown since; the live coverage receipt has what came after. At that snapshot the US pack was VALIDATING, nine packs were REFERENCE, none was SUPPORTED or evidence-eligible, and Global Tide was UNAVAILABLE. Seiche currently serves zero validated backtests. Start with the <a href="/methodology">versioned methodology</a>, then read the <a href="/skeptic">skeptic pack</a>, <a href="https://api.seiche.info/api/v2/coverage">live coverage receipt</a>; the calls made beforehand, the wrong ones too, stand counted on <a href="/#proof">Proof</a>, and the engines’ own replays stay withheld where they read closed market data. The competence boundary matters: observable plumbing stress can be investigated; an external shock without a plumbing precursor cannot be claimed as an early warning.</p>
+    </div></details>
+<details class="pg-fold"><summary data-x-part="Citing"><h2 id="cite">How to cite it</h2><span>One line to copy, and what belongs to a live reading.</span></summary><div class="pg-in">
+      <p class="pg-was"><strong>How should Seiche be cited?</strong></p>
       <p class="cite">Seiche. <em>Money, foreign-exchange and capital-market evidence terminal.</em> <a href="https://seiche.info/markets/">https://seiche.info/markets/</a>. For a live reading, include <code>generated_at</code>, the selected observation's as-of clock, unit, status and original publisher.</p>
-    </section>
-    <section aria-labelledby="faq-title">
-      <h2 id="faq-title">Frequently asked questions</h2>
+    <div class="authority-actions" data-authority-actions data-product="Seiche" data-title="When to use Seiche for money, forex and capital markets" data-description="A public-data selection guide to Seiche's world-markets evidence atlas and live funding record.">
+      <button type="button" data-authority-action="share_opened">Share guide</button>
+      <button type="button" data-authority-action="citation_copied">Copy citation</button>
+      <button type="button" data-authority-action="link_copied">Copy tracked link</button>
+      <button type="button" data-authority-action="share_card_downloaded">Download citation card</button>
+      <a href="https://api.seiche.info/api/gauge" data-authority-action="source_data_opened">Open live data</a>
+      <span class="authority-actions__status" data-authority-status role="status"></span>
+    </div></div></details>
+<details class="pg-fold"><summary data-x-part="Answers"><h2 id="faq-title">Questions and answers</h2><span>Dollar stress, repo rates, coverage, and what Seiche does not predict.</span></summary><div class="pg-in">
+      <p class="pg-was"><strong>Frequently asked questions</strong></p>
       <h3>What is US dollar funding stress?</h3>
       <p class="answer">US dollar funding stress is a deterioration in the price, availability or distribution of short-term dollar cash. Seiche investigates it through public observations of reserves, secured and unsecured overnight rates, Federal Reserve facilities and Treasury cash, while keeping each source's timestamp and limitations visible.</p>
       <h3>Can repo rates reveal funding stress?</h3>
       <p class="answer">Repo rates can reveal pressure in secured overnight funding, especially when their distribution or spread to policy-administered rates changes. A repo move is not sufficient by itself, so Seiche reads it beside reserves, facilities, Treasury cash and market context.</p>
-      <h3>Does the Global Money Market Atlas cover eleven live markets?</h3>
-      <p class="answer">No. Eleven is the registered pack count, not a live-coverage claim. The 52-row expansion ledger is also source-discovery metadata, not quotes. Each registered market explicitly reports whether a redistributable benchmark is available, only derived context is permitted, only a policy anchor exists, or observations are unavailable.</p>
+      <h3>Is every market in the Global Money Market Atlas live?</h3>
+      <p class="answer">No. The atlas registers markets that have a source pack of their own, and lists further candidates whose source has only been looked at. Neither count is a count of live markets. Each registered market says whether a benchmark may be passed on, only derived context is permitted, only a policy anchor exists, or observations are unavailable. The answer of /api/v2/money-markets carries the counts of the day.</p>
       <h3>Does Seiche cover the whole forex and capital market?</h3>
       <p class="answer">No. Seiche registers 22 daily Federal Reserve H.10 bilateral FX reference series and three dollar indexes, with current observations determined by the API receipt. Its capital section is a bounded derived macro-capital transmission projection over registered Treasury, credit, volatility, dealer, auction, positioning and commodity source families. Executable quotes, forward and basis curves, options surfaces, complete security masters and restricted feeds remain explicit gaps.</p>
       <h3>Does Seiche predict bank failures or investment returns?</h3>
       <p class="answer">No. Seiche is a system-wide US money-market research terminal. It does not rate individual banks, recommend trades or promise returns. LiquiLens handles institution-level research screens, while Undertow handles market depth and exit cost.</p>
-    </section>
-    <section>
-      <h2>Plain answers about market funding and transmission</h2>
+    </div></details>
+<details class="pg-fold"><summary><h2 id="plain">More plain answers</h2><span>Why dollars get dear, why settlements matter, and what one number is worth.</span></summary><div class="pg-in">
+      <p class="pg-was"><strong>Plain answers about market funding and transmission</strong></p>
       <h3>What makes dollar funding stressed?</h3>
       <p class="answer">Stress means short-term dollar cash is becoming more expensive, less evenly distributed or less dependable. No single series proves that condition. Seiche keeps reserves, repo rates, Treasury cash, Federal Reserve facilities and the market-price layer separate, then publishes the combined reading with its source clocks where its inputs are source-rights qualified.</p>
       <h3>Why do Treasury settlements matter?</h3>
       <p class="answer">Treasury issuance and settlements can move cash between the private banking system and the Treasury General Account. Seiche treats dated settlements as potential pressure windows, not guaranteed shocks, and compares them with the cash and facility readings available at that time.</p>
       <h3>Can I rely on one Seiche number?</h3>
-      <p class="answer">Where the regime is shown, use it as an entry point, then inspect the components and freshness; the record of misses is withheld pending source-rights qualification. A trustworthy funding monitor should show disagreement, stale inputs and unavailable evidence rather than compressing them into false certainty.</p>
-    </section>
+      <p class="answer">Where the regime is shown, use it as an entry point, then look at its parts and the day of each. The calls that missed stand beside the ones that came true on <a href="/#proof">Proof</a>. A trustworthy funding monitor should show disagreement, stale inputs and unavailable evidence rather than compressing them into false certainty.</p>
+    </div></details>
+      </div>
+    </article>
   </main>
-  <footer>Updated 19 November 2026 · Public research, not investment advice · <a href="/llms.txt">llms.txt</a> · <a href="/product-card.json">product-card.json</a><!-- COMPANY-LINE:START --><p class="company-line">Seiche · LIQUILENS PRIVATE LIMITED · CIN U62011RJ2026PTC116792 · Jaipur, Rajasthan, India · <a href="mailto:mrinal@liquilens.in">mrinal@liquilens.in</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p><!-- COMPANY-LINE:END --></footer>
+  <footer>Public research, not investment advice · <a href="/llms.txt">llms.txt</a> · <a href="/product-card.json">product-card.json</a><!-- COMPANY-LINE:START --><p class="company-line">Free on Telegram: <a href="https://t.me/USFundingStress">US dollar funding, a card a day and every change of state</a> · On X: <a href="https://x.com/undertow_seiche">@undertow_seiche</a> · <a href="https://liquilens.in/telegram/">All our accounts</a></p><p class="company-line">Seiche · LIQUILENS PRIVATE LIMITED · CIN U62011RJ2026PTC116792 · Jaipur, Rajasthan, India · <a href="mailto:mrinal@liquilens.in">mrinal@liquilens.in</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p><!-- COMPANY-LINE:END --></footer>
   <script src="/authority-actions.js" defer></script>
   <script type="module" src="/agent-network.js"></script>
 <script type="module" src="/research-ui/context.js"></script></body>

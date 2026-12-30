@@ -1,11 +1,22 @@
 <!doctype html>
-<html lang="en" class="research-interface" data-product="seiche">
+<html lang="en" class="research-interface" data-product="seiche" data-explore>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Seiche skeptic pack</title>
-<meta name="description" content="The two questions a skeptical economist asks first, answered with the board's own numbers: the leak audit that prices what look-ahead would have bought, the orthogonal test that reruns event capture with the target's own variables removed, the final-vintage construction-PIT replay, the hash-chained notary, and what would falsify the whole board.">
+<title>Testing the funding stress index: the skeptic pack | Seiche</title>
+<meta name="description" content="What look-ahead would have bought, how to rebuild a past day from the public code, how to check that no reading was edited, and what would falsify the board.">
 <link rel="canonical" href="https://seiche.info/skeptic">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seiche">
+<meta property="og:title" content="Testing the funding stress index: the skeptic pack | Seiche">
+<meta property="og:description" content="What look-ahead would have bought, how to rebuild a past day from the public code, how to check that no reading was edited, and what would falsify the board.">
+<meta property="og:url" content="https://seiche.info/skeptic">
+<meta property="og:image" content="https://seiche.info/og2.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Testing the funding stress index: the skeptic pack | Seiche">
+<meta name="twitter:description" content="What look-ahead would have bought, how to rebuild a past day from the public code, how to check that no reading was edited, and what would falsify the board.">
+<meta name="twitter:image" content="https://seiche.info/og2.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://seiche.info/skeptic#page", "url": "https://seiche.info/skeptic", "name": "Testing the funding stress index: the skeptic pack | Seiche", "description": "What look-ahead would have bought, how to rebuild a past day from the public code, how to check that no reading was edited, and what would falsify the board.", "inLanguage": "en", "isAccessibleForFree": true, "isPartOf": {"@type": "WebSite", "@id": "https://seiche.info/#website", "name": "Seiche", "url": "https://seiche.info/"}, "publisher": {"@type": "Organization", "@id": "https://seiche.info/#organization", "name": "Seiche", "url": "https://seiche.info/"}}</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/research-ui/research.css"><link rel="stylesheet" href="/research-ui/family-tokens.css"><link rel="stylesheet" href="/research-ui/seiche-pages.css"><script src="/seiche-web.js" defer></script><style>
 :root { --bg:var(--research-bg,#000); --panel:var(--research-surface,#0b0d15); --edge:var(--research-line,#1c1f2b); --text:var(--research-text,#edeef4);
@@ -30,7 +41,7 @@ h3 { font-weight:600; font-size:13.5px; margin:18px 0 4px; }
 p { margin:12px 0; }
 .dim { color:var(--dim); }
 .faint { color:var(--faint); font-size:12px; }
-code, .mono { font-family:var(--code); font-size:.9em; }
+code, .mono { font-family:var(--code); font-size:max(12px, .9em); }
 code { background:var(--panel); padding:1px 6px; border-radius:5px;
        color:var(--accent-bright); }
 table { border-collapse:collapse; width:100%; margin:14px 0; font-size:13px; }
@@ -60,71 +71,66 @@ li { margin:6px 0; }
 .limit { border-left:2px solid var(--edge); padding:2px 0 2px 14px;
          margin:14px 0; color:var(--dim); font-size:13px; }
 .limit b { color:var(--faint); font-weight:600; text-transform:uppercase;
-           letter-spacing:.08em; font-size:11px; }
+           letter-spacing:.08em; font-size:12px; }
 .q { color:var(--accent-bright); font-weight:500; }
-</style>
+</style><link rel="stylesheet" href="/research-ui/explore/explore.css"><link rel="stylesheet" href="/research-ui/explore/pages.css"><link rel="stylesheet" href="/research-ui/explore/paper.css" media="print, (forced-colors: active) and (prefers-color-scheme: light)"><link rel="stylesheet" href="/research-ui/explore/contrast.css" media="(forced-colors: active)"><script type="module" src="/research-ui/explore/main.js"></script>
 </head>
-<body><a class="research-skip" href="#main">Skip to content</a><header class="research-header"><div class="research-mast"><a class="research-identity" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M7 17c5-8 9 8 14 0s7-5 8-2M7 23c5-8 9 8 14 0s7-5 8-2"/></svg><span><strong>Seiche</strong></span></a><nav class="research-network" aria-label="Products"><a href="https://liquilens.in/">LiquiLens</a><a href="/" aria-current="page">Seiche</a><a href="https://liquilens-undertow.com/">Undertow</a></nav><a class="research-api" href="/developers">API &amp; MCP</a></div><nav class="research-tabs" aria-label="Seiche sections"><a href="/">Overview</a><a href="/money-markets/">Money markets</a><a href="/markets/">Markets</a><a href="/gift-city/">India</a><a href="/articles/" aria-current="page">Research</a><a href="https://liquilens.in/about/">Company</a></nav><nav class="research-subtabs" aria-label="Research"><a href="/articles/">Published research</a><a href="/investigations/">Investigations</a><a href="/dispatches/">Dispatches</a><a href="/methodology">Methodology</a><a href="/skeptic" aria-current="page">Skeptic pack</a><a href="/use-cases">Use cases</a><a href="/questions/">Questions</a><a href="/guide">Guide</a><a href="/#research">Research catalog</a></nav></header>
+<body><a class="research-skip" href="#main">Skip to content</a><header class="research-header"><div class="research-mast"><a class="research-identity" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M7 17c5-8 9 8 14 0s7-5 8-2M7 23c5-8 9 8 14 0s7-5 8-2"/></svg><span><strong>Seiche</strong></span></a><nav class="research-network" aria-label="Products"><a href="https://liquilens.in/">LiquiLens</a><a href="/" aria-current="page">Seiche</a><a href="https://liquilens-undertow.com/">Undertow</a></nav><a class="research-api" href="/developers">API &amp; MCP</a></div><nav class="research-tabs" aria-label="Seiche sections"><a href="/">Overview</a><a href="/money-markets/">Money markets</a><a href="/markets/">Markets</a><a href="/gift-city/">India</a><a href="/articles/" aria-current="page">Research</a><a href="https://liquilens.in/about/">Company</a></nav><nav class="research-subtabs" aria-label="Research"><a href="/articles/">Published research</a><a href="/investigations/">Investigations</a><a href="/dispatches/">Letters</a><a href="/weekly/">Weekly note</a><a href="/methodology">Methodology</a><a href="/skeptic" aria-current="page">Skeptic pack</a><a href="/use-cases">Use cases</a><a href="/questions/">Questions</a><a href="/guide">Guide</a><a href="/#research">Research catalog</a></nav></header>
 <div class="top">
   <div class="wordmark">SEI<span>CHE</span></div>
-  <div class="faint"><a href="/">back to the board</a> &middot; <a href="/methodology">methodology</a> &middot; <a href="/guide">plain English guide</a></div>
+  <div class="faint"><a href="/">Front page</a> &middot; <a href="/methodology">Methodology</a> &middot; <a href="/guide">Guide</a></div>
 </div>
 
 <h1 id="main">The skeptic pack</h1>
-<p class="faint mono">skeptic pack 2026-07-28 / board 0.16.20 estuary / board snapshot 2026-12-15</p>
+<p class="faint">Edition of 28 December 2026. Read from the board of 30 December 2026, release 0.16.22 estuary.</p>
 <p class="dim">Two questions open every serious conversation about a board like
 this one. <span class="q">Isn't this just autocorrelation?</span> and
 <span class="q">isn't there look-ahead in your backtest?</span> The board has
 computed both answers on every cycle for months and buried them in a payload
-nobody reads. This page brings them to the front, with the numbers, the
-commands to check them yourself, and the limit of each test stated next to the
-result instead of in a footnote.</p>
+nobody reads. This page brings them to the front, with every number we may
+show, the commands to check them yourself, and the limit of each test stated
+next to the result instead of in a footnote.</p>
 <p class="dim">Every section here is assembled from the live board or from the
-source that serves it. A section whose artifact is missing says so rather than
-filling the space with confident prose.</p>
+source that serves it. A section whose figures are missing or withheld says so
+rather than filling the space with confident prose.</p>
 
 <h2>1. The leak audit: what cheating would have bought</h2>
 <p>The one-switch protocol, run against ourselves. The audit rebuilds the same backtestable index with exactly ONE discipline deliberately broken, scores every variant against the SAME events, and publishes the gain that break would have bought. A clean pipeline is one whose published number sits at the bottom of its own audit table: everything above it is skill the board refuses to claim.</p>
-<p>The largest gain on offer today is <code>NORM_GLOBAL</code>: event AUROC 0.798 against the honest 0.776, a leakage gain of +0.022. That is the number a leaky version of this board would print instead, and it is exactly the number this board declines to print.</p>
+<p>The largest gain on offer today is <code>NORM_GLOBAL</code>: event AUROC 0.794 against the honest 0.775, a leakage gain of +0.019. That is the number a leaky version of this board would print instead, and it is exactly the number this board declines to print.</p>
 <div class="leak-audit-scroll" role="region" aria-label="Leakage audit results" tabindex="0"><table>
 <tr><th>toggle</th><th>what breaks</th><th>AUROC</th><th>recall</th><th>run precision</th><th>LG AUROC</th><th>LG recall</th></tr>
-<tr><td><code>clean</code></td><td><span class='dim'>the published pipeline: expanding windows, trailing smoothers</span></td><td class='num'>0.776</td><td class='num'>0.692</td><td class='num'>0.231</td><td class='num'>+0.000</td><td class='num'>+0.000</td></tr>
-<tr><td><code>NORM_GLOBAL</code></td><td><span class='dim'>every z/percentile standardized on the FULL sample</span></td><td class='num'>0.798</td><td class='num'>0.524</td><td class='num'>0.667</td><td class='num'>+0.022</td><td class='num'>-0.168</td></tr>
-<tr><td><code>TEMP_CENTER</code></td><td><span class='dim'>tails smoother centered - peeks 2 days forward</span></td><td class='num'>0.788</td><td class='num'>0.769</td><td class='num'>0.261</td><td class='num'>+0.012</td><td class='num'>+0.077</td></tr>
-<tr><td><code>THRESH_FIT</code></td><td><span class='dim'>alert threshold fitted in-sample (best F1 at pctl 86 vs config-frozen 80)</span></td><td class='num'>0.776</td><td class='num'>0.538</td><td class='num'>0.385</td><td class='num'>+0.000</td><td class='num'>-0.154</td></tr>
+<tr><td><code>clean</code></td><td><span class='dim'>the published pipeline: expanding windows, trailing smoothers</span></td><td class='num'>0.775</td><td class='num'>0.692</td><td class='num'>0.231</td><td class='num'>+0.000</td><td class='num'>+0.000</td></tr>
+<tr><td><code>NORM_GLOBAL</code></td><td><span class='dim'>every z/percentile standardized on the FULL sample</span></td><td class='num'>0.794</td><td class='num'>0.524</td><td class='num'>0.647</td><td class='num'>+0.019</td><td class='num'>-0.168</td></tr>
+<tr><td><code>TEMP_CENTER</code></td><td><span class='dim'>tails smoother centered - peeks 2 days forward</span></td><td class='num'>0.787</td><td class='num'>0.769</td><td class='num'>0.250</td><td class='num'>+0.012</td><td class='num'>+0.077</td></tr>
+<tr><td><code>THRESH_FIT</code></td><td><span class='dim'>alert threshold fitted in-sample (best F1 at pctl 50 vs config-frozen 80)</span></td><td class='num'>0.775</td><td class='num'>0.846</td><td class='num'>0.286</td><td class='num'>+0.000</td><td class='num'>+0.154</td></tr>
 </table></div>
-<p>leak selectivity, measured on ourselves: the forward-peeking smoother would buy +0.012 AUROC - refused; full-sample standardization would buy +0.022 AUROC - refused; a self-fitted threshold would print run-precision 0.39 instead of the honest 0.23.</p>
-<p>Determinism check: the clean build ran twice on the same inputs and hashed identically both times (sha256 prefix <code>340cde16fee44784</code>, over the dated index values). Pin that hash and you can tell whether tomorrow's audit scored the same index you read about today.</p>
-<p class='faint mono'>audit as of 2026-12-14</p>
+<p>leak selectivity, measured on ourselves: the forward-peeking smoother would buy +0.012 AUROC - refused; full-sample standardization would buy +0.019 AUROC - refused; a self-fitted threshold would print run-precision 0.29 instead of the honest 0.23.</p>
+<p>Determinism check: the clean build ran twice on the same inputs and hashed identically both times (sha256 prefix <code>84c756b236d2e3c1</code>, over the dated index values). Pin that hash and you can tell whether tomorrow's audit scored the same index you read about today.</p>
+<p class='faint'>The audit reads data up to 29 December 2026.</p>
 <p class='dim'>The audit's own caveats, verbatim from the engine that computed the table:</p><ul class='dim'><li>the leaky variants exist ONLY inside this audit - they are never published as signals and never feed any other engine</li><li>all variants score against the identical declustered event list and warmup slice as PROOF - one switch flips per row, everything else held fixed</li><li>Leakage Gain is measured on final-vintage data like PROOF itself; the audit measures pipeline discipline, not vendor revisions</li><li>a near-zero gain on one toggle does not certify the pipeline leak-free - it certifies immunity to THAT leak class only</li></ul>
 <p class='limit'><b>Limit</b><br>A near zero gain on one toggle certifies immunity to that leak class and nothing wider. The audit is run on final-vintage data, so it measures pipeline discipline, not vendor revisions. And note the awkward direction: if the real pipeline were already peeking forward, the forward-peeking toggle would buy almost nothing, so read this table next to the forward as-published record in section 3, not instead of it.</p>
 
 <h2>2. The orthogonal test: the board without its own headline input</h2>
-<div class='gap'><strong>Not yet published.</strong> The orthogonal run is not on this snapshot. It needs the PROOF backtest live, because it is the same capture test rerun on an index rebuilt without the target&#x27;s own variable family; when that runs, this section prints both scores side by side.</div>
+<div class='gap'><strong>Withheld.</strong> The test rebuilds the index without the target&#x27;s own family of variables and scores both against the same past squeezes. It reads open records alone, but it is stored in one block with a table of how the extra yield on risky company bonds, the extra yield on sound company bonds, a share index, a volatility index and crypto prices moved after its signals. The terms of those sources do not clearly allow a public copy, nor of what is made from them, so the block stays closed as a whole. <a href="/#proof">Proof</a> counts every call our letters named beforehand, misses included.</div>
 
 <h2>3. The construction-PIT reconstruction: rerun a past date yourself</h2>
 <p>Every engine on this board is a pure function of its input series. No engine fetches, no engine remembers. That is not a style preference, it is what makes the next paragraph possible: truncate every series to observations dated on or before a past date and rerun the same code. What comes out is a construction-PIT reconstruction, not the publication vintage that was visible on screens that day. Nothing dated later is carried back.</p>
 <p>So do not take the sections above on trust. Rebuild the board yourself for 2025-09-15, a dated funding squeeze, and read the composite reconstructed for that date:</p>
-<div class='cmd'># 1. from the hosted board: run a construction-PIT reconstruction
-# (a date nobody has replayed lately is rebuilt from scratch, so give it room)
-curl -s --max-time 600 https://api.seiche.info/api/asof/2025-09-15 \
-  | python3 -c &#x27;import json,sys; d=json.load(sys.stdin); \
-print(d[&quot;asof&quot;], d[&quot;engines&quot;][&quot;composite&quot;][&quot;value&quot;], d[&quot;engines&quot;][&quot;composite&quot;][&quot;regime&quot;])&#x27;
-
-# 2. or trust nothing of ours: run the same replay from the public source
+<div class='cmd'># trust nothing of ours: run the replay from the public source
 git clone https://github.com/beepboop2025/seiche &amp;&amp; cd seiche
 pip install -e ./backend
 python3 -c &#x27;import asyncio, json; from seiche import assemble; \
 print(json.dumps(asyncio.run(assemble.snapshot_asof(&quot;2025-09-15&quot;))[&quot;engines&quot;][&quot;composite&quot;]))&#x27;</div>
-<p>The whole payload comes back, every engine, so any claim about any past day is checkable against the same code that made it. Coverage starts around June 2018, which is where the free public series start. Be patient with the hosted route: a date nobody has asked for lately is rebuilt from the sources on demand, so the first call can run for minutes on a busy box before the replay is cached per date and served with a day-long cache header. The second route needs nothing from us but the code, which is the version a skeptic should prefer anyway.</p>
+<p>The whole payload comes back, every engine, so any claim about any past day is checkable against the same code that made it. Coverage starts around June 2018, which is where the free public series start. The first run reads every source anew, so give it several minutes; after that the replay is kept per date.</p>
+<p>Our own server refuses this address, <code>/api/asof/</code> and a date. A replay reads every input at once, and the terms of some of them do not clearly allow a public copy. The code reads them from their publishers on your own machine, which is the version a skeptic should prefer anyway. Past squeezes from open records alone, each with the two weeks before it, stand on <a href="/#time%20machine">the desk</a>.</p>
 <p>The stronger artifact sits next to it. From the day it was switched on, every published reading is appended to a forward-accruing as-published notary at <code>/api/notary</code>, whose hash-linked entries and proofs can be checked without a private route. A replay is honest reconstruction; the as-published record is not reconstruction at all.</p>
-<p class='limit'><b>Limit</b><br>Replays run on final/current-vintage data and are not validated-backtest evidence. Daily market prints are effectively unrevised, but weekly H.4.1 aggregates are lightly revised against what was on screens that day, and the payload says so in its own vintage note. The deep analytics layer is excluded from replays on purpose, because its percentile bases are defined against the live sample and replaying them would be the look-ahead this page exists to refuse. Replays are cached per date, and the operator can put the route behind sign-in with SEICHE_ASOF_AUTH=1, so a 401 means gated, not missing.</p>
+<p class='limit'><b>Limit</b><br>Replays run on final/current-vintage data and are not validated-backtest evidence. Daily market prints are effectively unrevised, but weekly H.4.1 aggregates are lightly revised against what was on screens that day, and the payload says so in its own vintage note. The deep analytics layer is excluded from replays on purpose, because its percentile bases are defined against the live sample and replaying them would be the look-ahead this page exists to refuse.</p>
 
 <h2>4. The notary: proof a past reading was not edited later</h2>
 <p>A record that can be quietly improved is not a record. Every as-published reading is canonicalised to JSON with fixed key order, hashed with SHA-256, and chained to the one before it as <code>sha256(prev_hash|digest|utc|pit_date)</code>, from a fixed published root, <code>seiche-notary-genesis-v1</code>. Change any earlier reading, reorder two links, delete one, and every later link stops reproducing.</p>
 <p>The chain is served with no authentication on purpose, and the check runs on your machine, not ours:</p>
 <div class='cmd'># 1. pull the ledger and recompute every link yourself
-curl -s &#x27;https://api.seiche.info/api/notary?n=500&#x27; &gt; notary.json
+curl -s &#x27;https://api.seiche.info/api/notary?n=20000&#x27; &gt; notary.json
 python3 -c &#x27;
 import hashlib, json
 d = json.load(open(&quot;notary.json&quot;))
@@ -140,18 +146,19 @@ print(&quot;chain intact through&quot;, len(rows), &quot;links, head&quot;, prev
 
 # 2. prove a reading was not backdated (Bitcoin, via OpenTimestamps)
 curl -s https://api.seiche.info/api/notary/proof/RECORD_SHA256 -o reading.ots
+ots upgrade reading.ots
 ots verify -d RECORD_SHA256 reading.ots
 
-# 3. the signed record: the operator&#x27;s key, then the per-day commitments
+# 3. the operator&#x27;s public key, for whatever carries a signature
 curl -s https://api.seiche.info/api/attest/pubkey</div>
-<p>Step one proves internal consistency: the server cannot hand you a ledger with an edited past that still recomputes. Step two is the part that does not depend on trusting the operator at all: each digest is submitted to the OpenTimestamps calendars and settles into the Bitcoin chain, so a reading can be shown to have existed by a given block time and cannot be backdated. Step three is the signature layer, an Ed25519 key over <code>domain:stream:day:record_hash</code>, with per-day commitments at <code>/api/attest/stream/{stream}</code>. The digest in step two is the <code>record_sha256</code> of the ledger entry you are checking, and what comes back is a standard detached OpenTimestamps proof that any OTS verifier will take. A digest whose anchor has not settled yet answers 404 saying exactly that, which is better than a proof that proves nothing.</p>
-<p>The board's own as-published composite history, hash chained the same way and versioned in a public git repository, is a plain file: <code>https://seiche.info/data/book_history.json</code>. Keep a copy today and you hold a copy of the past nobody can edit out from under you.</p>
-<p class='limit'><b>Limit</b><br>The chain proves integrity and ordering, and the Bitcoin anchor proves a reading is not backdated. Neither proves the reading was computed from honest inputs; that is what sections 1 to 3 are for. Anchoring is a separate step from committing, so a very recent digest can still be pending, in which case it is only as good as the operator&#x27;s word until it settles. And the ledger stores commitments, not payloads, so pinning a specific past number means keeping the record you were shown, or reading it out of the published history file above.</p>
+<p>Step one proves internal consistency: the server cannot hand you a ledger with an edited past that still recomputes. Step two is the part that does not depend on trusting the operator at all: a digest that was handed to the OpenTimestamps calendars settles into the Bitcoin chain, so that reading can be shown to have existed by a given block time and cannot be backdated. Not every reading was handed over; each entry of the ledger says whether it was. Step three fetches the Ed25519 key that signed records are checked with, and the message each signature covers, <code>domain:stream:day:record_hash</code>. The digest in step two is the <code>record_sha256</code> of the ledger entry you are checking, and what comes back is a standard detached OpenTimestamps proof that any OTS verifier will take. A digest without one answers 404 saying exactly that, which is better than a proof that proves nothing.</p>
+<p>Keep a copy of the ledger today, and you hold a copy of the past nobody can edit out from under you.</p>
+<p class='limit'><b>Limit</b><br>The chain proves integrity and ordering, and an outside proof shows that a reading is not backdated. Neither proves the reading was computed from honest inputs; that is what sections 1 to 3 are for. Handing a digest over is a separate step from committing it, so the date of a reading without an outside proof is only as good as the operator&#x27;s word. And the ledger stores commitments, not payloads, so pinning a specific past number means keeping the record you were shown.</p>
 
 <h2>5. What would falsify the whole board</h2>
 <p>Not marketing. These are the conditions under which the honest thing to do is take the board down, or at least stop quoting it. They are listed here because a tool that cannot say what would refute it is not a measurement, it is a mood.</p>
-<ul><li><strong>The endogenous claim dies on its own sample.</strong> The competence claim rests on a handful of dated endogenous episodes. If the next two arrive with the composite below its alert threshold, the claim is dead.</li><li><strong>The permutation test never improves.</strong> If alert placement stays indistinguishable from chance as the sample grows, this board is decoration with good typography.</li><li><strong>Run precision stays where it is.</strong> Most alert runs are not followed by an event. If that does not improve with sample, the board is a smoke alarm that rings at toast.</li><li><strong>The orthogonal run collapses.</strong> If capture without the tails family falls to the base rate, the board is one series wearing a costume and this page will print that instead of the current table.</li><li><strong>The leak audit inverts.</strong> If the forward-peeking toggle stops buying anything while published skill rises, the honest reading is not that we got better; it is that the real pipeline started peeking.</li><li><strong>The as-published record diverges from the reconstruction.</strong> The forward-accruing record and historical diagnostic cover the same dates from different directions. If the reconstruction is systematically kinder to the board than the record it accrued live, the reconstruction is flattering and the diagnostic number should be retired.</li><li><strong>A replay cannot be reproduced.</strong> The code is AGPL and public. If someone runs it against the same free public series and cannot reproduce the same construction-PIT result within revision noise, the reconstruction claim is false and everything above it is worth less.</li></ul>
-<p class='limit'><b>Limit</b><br>This list is written by the same desk that built the board, which is a conflict of interest and not a small one. The mitigation is that every item is checkable against a published artifact rather than against our opinion: the audit table, the rigor block, the ledger, the replay endpoint and the source. Bring your own falsifier if this list is missing one.</p>
+<ul><li><strong>The endogenous claim dies on its own sample.</strong> The competence claim rests on a handful of dated endogenous episodes. If the next two arrive with the composite below its alert threshold, the claim is dead.</li><li><strong>The permutation test never improves.</strong> If alert placement stays indistinguishable from chance as the sample grows, this board is decoration with good typography.</li><li><strong>Run precision stays where it is.</strong> Most alert runs are not followed by an event. If that does not improve with sample, the board is a smoke alarm that rings at toast.</li><li><strong>The orthogonal run collapses.</strong> If capture without the tails family falls to the base rate, the board is one series wearing a costume and this page will say so in these words.</li><li><strong>The leak audit inverts.</strong> If the forward-peeking toggle stops buying anything while published skill rises, the honest reading is not that we got better; it is that the real pipeline started peeking.</li><li><strong>The as-published record diverges from the reconstruction.</strong> The forward-accruing record and historical diagnostic cover the same dates from different directions. If the reconstruction is systematically kinder to the board than the record it accrued live, the reconstruction is flattering and the diagnostic number should be retired.</li><li><strong>A replay cannot be reproduced.</strong> The code is AGPL and public. If someone runs it against the same free public series and cannot reproduce the same construction-PIT result within revision noise, the reconstruction claim is false and everything above it is worth less.</li></ul>
+<p class='limit'><b>Limit</b><br>This list is written by the same desk that built the board, which is a conflict of interest and not a small one. The mitigation is that every item can be checked against something other than our opinion: the audit table, the ledger, the calls counted on Proof and the public source. Bring your own falsifier if this list is missing one.</p>
 
 <h2>Where to go next</h2>
 <p>The method behind every number is on the versioned
@@ -163,7 +170,8 @@ the two engines behind it.</p>
 
 <h2>Changelog</h2>
 <ul>
-<li><span class='mono'>2026-07-28</span>: first publication; the leak audit and the orthogonal run were computed on the board for months before this page surfaced them.</li>
+<li><time datetime="2026-12-28">28 December 2026</time>: two addresses came off this page because the server refuses them: the hosted replay of a past day, and the file with the composite&#x27;s history. Both rest on inputs whose terms do not clearly allow a public copy. The orthogonal test now says why it is withheld, where it said not yet published.</li>
+<li><time datetime="2026-07-28">28 July 2026</time>: first publication; the leak audit and the orthogonal run were computed on the board for months before this page surfaced them.</li>
 </ul>
 
 <p class="faint">Free public data with native lags. Not investment advice.

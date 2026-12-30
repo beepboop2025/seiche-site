@@ -18,7 +18,7 @@
       "tables": [
         {
           "title": "A paired observation, not a same-day quote",
-          "clock": "Source observation: 2026-10-02 · retained 2026-10-06 · daily rates marked aging by Seiche at retrieval",
+          "clock": "Figures of 2 October 2026, read on 6 October 2026",
           "columns": [
             "Measure",
             "Reading",
@@ -125,7 +125,7 @@
       "tables": [
         {
           "title": "A paired observation, not a same-day quote",
-          "clock": "Source observation: 2026-10-02 · retained 2026-10-06 · daily rates marked aging by Seiche at retrieval",
+          "clock": "Figures of 2 October 2026, read on 6 October 2026",
           "columns": [
             "Measure",
             "Reading",
@@ -237,7 +237,7 @@
       "tables": [
         {
           "title": "The stock and the market signals",
-          "clock": "Retained 2026-10-06 · observation dates shown separately",
+          "clock": "Read on 6 October 2026. Each figure stands with its own day",
           "columns": [
             "Measure",
             "Reading",
@@ -285,7 +285,7 @@
           "title": "How to read this particular example",
           "paragraphs": [
             "The retained weekly reserve stock increased, while the later matched repo spread was negative and reported SRF use was zero. These are observations from different clocks. Together they provide context, not a contemporaneous causal test or a safety verdict.",
-            "A useful follow-up is to watch persistence: several observations of wider funding spreads, changing rate distributions and facility use carry a different research question from a one-day movement. Seiche keeps missing or aging evidence visible rather than treating it as reassurance."
+            "A useful follow-up is to watch persistence: several observations of wider funding spreads, changing rate distributions and facility use carry a different research question from a one-day movement. Seiche says what is missing and gives every figure its day, rather than treating a gap as reassurance."
           ]
         }
       ],
@@ -340,6 +340,13 @@
         "url": "https://seiche.info/articles/2026-09-24-auction-settlements-put-dollar-funding-capacity-on-watch-but-spot-market/",
         "date": "2026-09-24",
         "note": "Latest letter retained at this page’s review. It has its own publication date and subject; the numeric examples here come from the separately cited data capture. The letter archive continues to update."
+      },
+      "beside": {
+        "text": "Ten measures of it, each read against its own threshold and counted:",
+        "link": [
+          "the ampleness check",
+          "/ampleness"
+        ]
       }
     }
   ],

@@ -1,0 +1,84 @@
+/* The water of Seiche (water.js): the published record of overnight dollars behind the page, and on the front page the
+   instrument that reads it. Family tokens only. Colour says a second time what height and words already say. */
+.w-water { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: min(100vh, 1100px); pointer-events: none; }
+/* behind a page it stands at the right and is gone where the words are */
+.w-water.is-behind { height: min(100vh, 860px); -webkit-mask-image: linear-gradient(90deg, transparent 14%, rgba(0, 0, 0, .35) 46%, #000 74%), linear-gradient(#000 52%, transparent 92%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 14%, rgba(0, 0, 0, .35) 46%, #000 74%), linear-gradient(#000 52%, transparent 92%); mask-composite: intersect; }
+.w-water.is-behind.is-desk { -webkit-mask-image: linear-gradient(90deg, transparent 24%, rgba(0, 0, 0, .3) 50%, #000 76%), linear-gradient(#000 34%, transparent 62%); mask-image: linear-gradient(90deg, transparent 24%, rgba(0, 0, 0, .3) 50%, #000 76%), linear-gradient(#000 34%, transparent 62%); }
+@media (max-width: 1000px) { .w-water.is-behind { opacity: .6; } }
+/* on the front page it fades out under its own controls, and ends before the page goes on */
+.w-water:not(.is-behind) { -webkit-mask-image: linear-gradient(#000 calc(100% - var(--w-panel, 340px)), rgba(0, 0, 0, .34) calc(100% - var(--w-panel, 340px) * .62), transparent calc(100% - 40px)); mask-image: linear-gradient(#000 calc(100% - var(--w-panel, 340px)), rgba(0, 0, 0, .34) calc(100% - var(--w-panel, 340px) * .62), transparent calc(100% - 40px)); }
+html[data-water].research-interface body::before { content: none; }
+
+/* what the water is, on every page it runs behind: at the free end of the header's row of links, and above the header, whose
+   empty part would take the click */
+html.research-interface .w-note { position: absolute; z-index: 61; top: 82px; right: 40px; display: flex; gap: 14px; align-items: center; margin: 0; color: var(--research-muted); font: 400 12px/1.4 var(--research-font); }
+.w-note a { color: inherit; text-decoration: none; }
+.w-note a:hover { color: var(--research-text); text-decoration: underline; text-underline-offset: 3px; }
+.w-hold { min-width: 60px; min-height: 28px; padding: 4px 11px; border: 1px solid var(--research-line-strong); border-radius: var(--research-radius-panel); background: rgba(0, 0, 0, .5); color: var(--research-text-secondary); font: inherit; cursor: pointer; }
+@media (max-width: 1100px) { .w-note a { display: none; } }
+/* a window drawn narrow after the page has loaded: no room beside the words, as on a phone */
+@media (max-width: 760px) { .w-water.is-behind, html.research-interface .w-note { display: none; } }
+.w-hold:hover { border-color: var(--research-text); color: var(--research-text); }
+
+/* the front page */
+.w-deck { color: var(--research-text); }
+.w-deck, .w-deck *, .w-deck *::before { box-sizing: border-box; }
+.w-deck button { font: inherit; color: inherit; cursor: pointer; }
+.w-deck :focus-visible { outline: var(--research-focus-width) solid var(--research-focus); outline-offset: var(--research-focus-offset); }
+.w-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 28px; align-items: start; min-height: 126px; }
+.w-date { display: block; font: 300 clamp(30px, 3vw, 44px)/1.12 var(--research-display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+html.research-interface .w-deck .w-title { max-width: 74ch; margin: 7px 0 0; color: var(--research-text); font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
+html.research-interface .w-deck .w-text { max-width: none; margin: 3px 0 0; color: var(--research-text-secondary); font-size: 14.5px; line-height: 1.5; }
+.w-side { display: grid; gap: 9px; justify-items: end; margin-top: 4px; }
+.w-around { padding: 4px 0; color: var(--research-text-secondary); font-size: 13.5px; line-height: 1.4; text-underline-offset: 4px; }
+.w-around:hover { color: var(--research-text); }
+.w-around.is-away { visibility: hidden; }
+.w-deck .w-play { min-width: 132px; min-height: 42px; padding: 9px 18px; border: 1px solid var(--research-text); border-radius: var(--research-radius-panel); background: rgba(0, 0, 0, .55); font-size: 14px; font-weight: 600; transition: background 160ms ease, color 160ms ease; }
+.w-deck .w-play:hover { background: var(--research-text); color: #000; }
+.w-map { position: relative; height: 78px; margin-top: 10px; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.w-line { position: absolute; inset: 0 0 20px; display: block; width: 100%; height: 58px; }
+.w-cursor { position: absolute; top: -4px; bottom: 16px; width: 1px; margin-left: -.5px; background: var(--research-text); pointer-events: none; }
+.w-cursor::before { content: ""; position: absolute; top: -4px; left: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--research-text); }
+.w-years { position: absolute; inset: auto 0 0; height: 16px; pointer-events: none; }
+.w-years span { position: absolute; bottom: 0; padding-left: 6px; border-left: 1px solid var(--research-line-strong); color: var(--research-muted); font-size: 12px; line-height: 14px; font-variant-numeric: tabular-nums; }
+.w-stops { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 0; }
+.w-deck .w-stops button { min-height: 36px; padding: 7px 11px; border: 1px solid var(--research-line-strong); border-radius: var(--research-radius-panel); background: rgba(0, 0, 0, .5); color: var(--research-text-secondary); font-size: 12.5px; line-height: 1.35; text-align: left; transition: border-color 160ms ease, color 160ms ease; }
+.w-stops b { color: var(--research-accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.w-deck .w-stops button:is(:hover, [aria-pressed="true"]) { border-color: var(--research-text); color: var(--research-text); }
+html.research-interface .w-deck .w-key { display: flex; flex-wrap: wrap; gap: 5px 22px; max-width: none; margin: 14px 0 0; color: var(--research-muted); font-size: 12px; line-height: 1.5; }
+.w-key span { display: inline-flex; gap: 8px; align-items: center; }
+.w-key i { flex: none; width: 14px; height: 3px; background: var(--research-warn); }
+.w-key i.is-under { background: var(--research-accent); }
+.w-key i.is-level { background: var(--research-text); height: 2px; }
+.w-table { margin: 12px 0 0; font-size: 13px; }
+.w-table > summary { width: max-content; max-width: 100%; color: var(--research-accent); cursor: pointer; }
+.w-years-table { max-width: 860px; margin: 12px 0 14px; overflow-x: auto; border: 1px solid var(--research-line); border-radius: var(--research-radius-panel); background: var(--research-surface); }
+.w-years-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.w-years-table :is(th, td) { padding: 8px 14px; border-bottom: 1px solid var(--research-line); font-weight: 400; text-align: right; }
+.w-years-table :is(th, td):first-child { text-align: left; }
+.w-years-table thead th { color: var(--research-muted); font-size: 12px; line-height: 1.35; vertical-align: bottom; }
+.w-years-table tr:last-child > * { border-bottom: 0; }
+.w-deck.is-flat .w-window, .w-deck.is-silent { display: none; }
+@media (max-width: 760px) {
+  .w-top { grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 190px; }
+  .w-side { order: 3; display: flex; gap: 20px; align-items: center; margin-top: 8px; }
+  .w-map { height: 66px; }
+  .w-line { height: 46px; }
+  .w-years span:nth-child(even) { display: none; }
+  .w-years-table :is(th, td) { padding: 8px 10px; }
+  /* here the reading stands over the water and the line of days under it: the newest day is read before anything is moved */
+  .w-deck { display: flex; flex-direction: column; }
+  .w-panel { display: contents; }
+  .w-top { order: -1; }
+  .w-water:not(.is-behind) { -webkit-mask-image: linear-gradient(#000 calc(100% - var(--w-panel, 420px) - 24px), transparent calc(100% - var(--w-panel, 420px) + 56px)); mask-image: linear-gradient(#000 calc(100% - var(--w-panel, 420px) - 24px), transparent calc(100% - var(--w-panel, 420px) + 56px)); }
+}
+/* on a phone two dates stand beside each other, each over its own words */
+@media (max-width: 479px) {
+  .w-top { min-height: 236px; }
+  .w-stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .w-stops b { display: block; }
+}
+@media (max-width: 359px) { .w-top { min-height: 270px; } }
+@media (prefers-reduced-motion: reduce) { .w-deck button { transition: none !important; } }
+@media (forced-colors: active) { .w-key i { forced-color-adjust: none; } .w-cursor, .w-cursor::before { background: Highlight; } }
+@media print { .w-water, .w-note { display: none; } }

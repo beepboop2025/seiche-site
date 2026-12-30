@@ -35,7 +35,8 @@ https://api.seiche.info/api/overview carries its walk-forward skill whatever its
 sign, the share of resolved pops that stuck and receipts for the latest pops,
 the ones that did not stick included. Read those first. The PROOF scoreboard,
 which counts the replay's hits and misses against past stress episodes, is withheld
-until its sources may be republished. The sibling boards: LiquiLens at https://liquilens.in and Undertow at
+until its sources may be republished. The calls our letters made beforehand stand
+counted, misses included, at https://seiche.info/#proof. The sibling boards: LiquiLens at https://liquilens.in and Undertow at
 https://liquilens-undertow.com.
 
 Key facts: the live board is at https://seiche.info (no sign-in). The plain English guide is
@@ -73,14 +74,16 @@ The unified world-markets evidence atlas is at https://seiche.info/markets/. It 
 money-market funding, 22 registered Federal Reserve H.10 bilateral FX reference series,
 three trade-weighted dollar indexes, and a bounded derived macro-capital
 transmission projection without claiming every tradable quote or security. Forex coverage and
-pair conventions are at https://seiche.info/markets/forex/. Treasury rates and supply, credit,
+pair conventions are at https://seiche.info/markets/forex/. Its drawings use the European Central
+Bank's reference rates; any pair of them, day by day, is open at
+https://api.seiche.info/api/v2/market-workbench?provider=ecb&base=USD&quote=INR&days=365. Treasury rates and supply, credit,
 volatility, dealer balance sheet, official custody, futures positioning and
 commodity cash-demand context are at https://seiche.info/markets/capital-markets/. Executable
 quotes, order books, forward/basis curves, options surfaces, complete security
 masters and redistribution-restricted feeds remain explicit gaps. The cache-only
 machine twin is https://api.seiche.info/api/v2/world-markets.
 
-The live Market Atlas is at https://seiche.info/#corpus. It drills from each canonical
+All rates (formerly the Market Atlas) are at https://seiche.info/#corpus. The view drills from each canonical
 market and instrument into exact observations, source/publication/knowledge
 clocks, revisions, quality, staleness and redistribution state. The same view
 opens the independently operated Hetzner evidence lake at
@@ -92,7 +95,10 @@ Discovery never grants model, training, scoring, execution or redistribution
 permission, and corpus rows do not enter Seiche analytics merely because they
 are inspectable.
 
-China macro evidence is at https://seiche.info/markets/china-macro/. It binds four official
+China is at https://seiche.info/markets/china-macro/. From open records the page draws the yuan
+against the dollar, the euro and the Indian rupee over ten years, the one-year
+loan prime rate and a monthly three-month rate between banks. It also carries the
+China macro evidence catalog, which binds four official
 NBS monthly-series identities to exact labels, semantics, release references and
 source semantics. Its structural catalog is unsigned; only a restricted response
 adds verified Seiche owner-attested capture provenance, which is not an NBS
@@ -103,8 +109,8 @@ https://seiche.info/markets/china-macro/.
 
 Evidence receipt captured 2026-08-09 at 14:36 UTC: the v2 data plane had 10 market packs,
 87,000 canonical observations across 28 role series, and 220 forward market-pack
-validation records. This remains a dated 10-pack receipt even though the current
-catalog registers 11 packs. At that snapshot the US pack was VALIDATING, nine packs
+validation records. This is a dated receipt and the
+catalog has grown since. At that snapshot the US pack was VALIDATING, nine packs
 were REFERENCE, no pack was SUPPORTED or evidence-eligible, and Global Tide was
 UNAVAILABLE. The public notary has 145 entries. Query the live coverage receipt at
 https://api.seiche.info/api/v2/coverage because forward records continue to accrue.
@@ -129,12 +135,12 @@ same product; the callable contract remains the MCP server above.
 
 ## Current packages and agent integrations
 
-Seiche Python/MCP 0.16.20 is the release version of the source this page was built from.
+Seiche Python/MCP 0.16.22 is the release version of the source this page was built from.
 Python 3.12 or later is required. Package publication, hosted deployment
 identity and source observation freshness remain separate evidence states.
 
 - [Seiche on PyPI](https://pypi.org/project/seiche/): the published packages, by version
-- [Release source](https://github.com/beepboop2025/seiche/tree/v0.16.20): the signed tag for that release
+- [Release source](https://github.com/beepboop2025/seiche/tree/v0.16.22): the signed tag for that release
 - [Current release and discovery hub](https://beepboop2025.github.io/financial-evidence-skills/distribution/): the Financial Evidence Python package, the npm AI SDK, NoiseFloor, MCP/API setup and existing marketplace listings. The hub states each current package version.
 - [Seiche Glama repository listing](https://glama.ai/mcp/servers/beepboop2025/seiche) and [separate hosted connector](https://glama.ai/mcp/connectors/io.github.beepboop2025/seiche)
 - [Dated technical usage](https://liquilens.in/usage/2026-10-17/): application windows end 17 October 2026 at 23:18 UTC. Unclassified calls can include operator checks and monitoring; customer adoption and revenue remain unverified.
@@ -156,27 +162,27 @@ identity and source observation freshness remain separate evidence states.
 - [Money-market research workflow](https://seiche.info/use-cases/money-market-research/): move from an exact benchmark through rights, native clocks and system cash before routing institution and exit questions
 - [Capital-market transmission workflow](https://seiche.info/use-cases/capital-market-transmission/): trace price, position, intermediary and funding links without treating co-movement as causality
 - [China economy evidence workflow](https://seiche.info/use-cases/china-economy-evidence/): use Palimpsest for revision-safe public observations and Seiche for structural macro identity, rights and transmission context
-- [Structured market workbench](https://seiche.info/#WORKBENCH): official FX providers, same-date currency crosses, dated histories and accepted Palimpsest China economic evidence; MCP `market_workbench`, REST `https://api.seiche.info/api/v2/market-workbench`
+- [Currency history](https://seiche.info/#WORKBENCH): official FX providers, same-date currency crosses, dated histories and accepted Palimpsest China economic evidence; MCP `market_workbench`, REST `https://api.seiche.info/api/v2/market-workbench`
 - [Connected research desk](https://seiche.info/#RESEARCH): browse the complete Palimpsest source registry beside Seiche funding context, with explicit routes into LiquiLens, Undertow and NarcoScope; MCP `research_network`, REST `https://api.seiche.info/api/v2/research-network`
 - [Financial-evidence Agent Skill](https://github.com/beepboop2025/financial-evidence-skills/tree/main/financial-evidence): route research across Seiche, LiquiLens, Undertow and Palimpsest and fetch bounded no-auth JSON with explicit source errors
 - [World markets evidence atlas](https://seiche.info/markets/): money, forex and capital markets joined by one provenance, clock, rights and evidence-status contract
-- [Market Atlas](https://seiche.info/#corpus): canonical instruments and observations joined to the rights-aware Hetzner dataset and BIS corpus, with bounded record pagination and explicit clocks
+- [All rates](https://seiche.info/#corpus): canonical instruments and observations joined to the rights-aware Hetzner dataset and BIS corpus, with bounded record pagination and explicit clocks
 - [Market corpus API](https://api.seiche.info/api/v2/corpus): dataset receipts, BIS flows and full normalized records, revision runs, Seiche lake partitions, exports and a separate MCP transport
 - [Forex reference ledger](https://seiche.info/markets/forex/): 22 public H.10 bilateral reference series, three dollar indexes, exact quote conventions and explicit missing instruments
 - [Capital-markets transmission projection](https://seiche.info/markets/capital-markets/): a bounded derived macro-capital projection over registered Treasury, credit, volatility, dealer, positioning and commodity source families
-- [China macro evidence catalog](https://seiche.info/markets/china-macro/): four exact NBS series identities; the structural catalog is unsigned, while only a restricted response adds verified Seiche owner-attested provenance; no values are redistributed
+- [China macro evidence catalog](https://seiche.info/markets/china-macro/): four exact NBS series identities; the structural catalog is unsigned, while only a restricted response adds verified Seiche owner-attested provenance; no values are redistributed; above it ten years of the yuan and what money costs in China, from open records
 - [World-markets JSON context](https://api.seiche.info/api/v2/world-markets): cache-only schema v1 projection with summary, money, forex, capital, China metadata, source and methodology sections
-- [Global money-market evidence map](https://seiche.info/money-markets/): a crawlable coverage and rights receipt for 11 registered packs and the 52-market discovery ledger, with no universal score
+- [Global money-market evidence map](https://seiche.info/money-markets/): every place with an official rate on file, on one map, and a crawlable coverage and rights receipt of 21 August 2026, with no universal score
 - [Money-market evidence catalog](https://seiche.info/money-markets/catalog.json): stable market IDs, availability states, official sources, data-rights boundaries, API links and citation guidance
 - [Audited direct-OFR research dataset](https://seiche.info/datasets/direct-ofr/): 11,163 source-pinned observations across ten repo and money-market-fund series, with explicit exclusions and no DOI claim
 - [Direct-OFR DCAT 3 catalog](https://seiche.info/datasets/direct-ofr/catalog.jsonld): machine-readable distributions, hashes, native clocks, source revision, publication status and upstream rights
 - [Machine-readable product card](https://seiche.info/product-card.json): stable identity, use cases, limitations, evidence and public endpoints for retrieval systems and agents
 - [Agentic Resource Discovery catalog](https://seiche.info/.well-known/ai-catalog.json): runtime-discoverable MCP and OpenAPI contracts, indexed with representative intent queries
 - [Methodology](https://seiche.info/methodology): versioned methods page with citations, changelog and cite-as block
-- [Skeptic pack](https://seiche.info/skeptic): the leakage audit, the orthogonal event-capture test, the construction-PIT replay and the notary, with the commands to check each one
+- [Skeptic pack](https://seiche.info/skeptic): the leakage audit, how to rebuild a past day from the public code, and the notary with the commands to check it
 - [Ampleness check](https://seiche.info/ampleness): are reserves still ample, walked indicator by indicator with the threshold behind every verdict
 - [Live board](https://seiche.info/): the current funding stress reading where its inputs are source-rights qualified; otherwise withheld
-- [Reviewed investigations](https://seiche.info/investigations/): long-form reporting with reproducible charts, explicit counter-cases and falsifiers
+- [Reviewed investigations](https://seiche.info/investigations/): long reports with the strongest case against them, and what came of the day the first one named beforehand
 - [The $282 billion settlement test](https://seiche.info/investigations/the-282-billion-settlement-test/): calm overnight cash versus a dated reserve-capacity test
 - [Article archive](https://seiche.info/articles/): dated evidence-led arguments, with historical replays when the tape was quiet
 - [Article feeds](https://seiche.info/articles/feed.json): JSON Feed 1.1 with exact Markdown, publication receipt and provenance; Atom is at https://seiche.info/articles/feed.xml

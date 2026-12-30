@@ -7,8 +7,11 @@
 // reconstructed: a withheld, missing or unreadable reading says so and is never shown as calm.
 // The page reads no Telegram user data and sends nothing to Telegram.
 //
-// The pure functions are exported for frontend/tests/telegramMiniApp.test.mjs; the page wires
-// itself only when a document exists.
+// The sentences about Funding Pop and about a source at fault are the desk's own: both print
+// src/spoken.ts, and this page reads the copy that scripts/explore-days.mjs makes of it. The pure
+// functions are exported for frontend/tests/telegramMiniApp.test.mjs; the page wires itself only
+// when a document exists.
+import { faultLine, popsOf, share } from "../research-ui/explore/spoken.js";
 
 export const API_URL = "https://api.seiche.info/api/overview";
 export const STATIC_URL = "/data/overview.json";
@@ -22,57 +25,29 @@ export const SECTIONS = Object.freeze({
 
 // The website's words (src/boardRequest.ts, src/FundingPreview.tsx, src/tabs/Forecast.tsx and
 // src/tabs/Today.tsx) and the MCP's (backend/seiche/mcp_server.py).
-export const WITHHELD_BOARD = "The legacy funding board, its composite reading, deep layer and derived "
-  + "narratives are withheld pending source-rights qualification. Values are not reconstructed, and a withheld "
-  + "reading is not a calm, zero or last-known reading. Money markets, Market workbench and Research remain available.";
+export const WITHHELD_BOARD = "The funding board, its composite reading and everything worked out from them are "
+  + "withheld while the rights to their sources are checked. Nothing is filled in meanwhile, and a withheld reading "
+  + "is not a calm, zero or last-known reading.";
 export const UNREADABLE = "The snapshot could not be loaded. Try again or open the funding desk.";
 export const NO_POP = "This completed snapshot carries no Funding Pop block. Nothing is filled in.";
 export const POP_WITHHELD = "Funding Pop is withheld in this snapshot pending source-rights qualification. "
   + "A withheld reading is not a calm, zero or last-known reading.";
-export const FLAT_WATER = "Flat water: no live pop in the last 5 business days; that IS the reading.";
-export const NO_LIVE = "This snapshot carries no live pop reading. Nothing is filled in.";
+export const POP_RULE = "A pop is a rise of four basis points or more. It stayed if giving back half of it took three weekdays or longer.";
+export const NO_PROOF = "Worked out from the record as it stands today, not as it stood on each past day. It is no tested forecast and no reason to trade.";
 export const NO_CLOCKS = "Source clocks are not in this snapshot. Nothing is filled in.";
-const STATE_ORDER = ["fresh", "aging", "stale", "dead", "unknown"];
+const HEADLINES = { sofr_pct: "SOFR", effr_pct: "Effective federal funds rate", iorb_pct: "IORB", reserves_b: "Reserve balances",
+  rrp_b: "ON RRP take-up", tga_b: "Treasury cash", srf_accepted_b: "Standing repo facility", dw_b: "Discount window" };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const isObject = (value) => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 const isNumber = (value) => typeof value === "number" && Number.isFinite(value);
 const isDate = (value) => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
 const isClock = (value) => typeof value === "string"
   && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value);
+const dayWords = (date) => `${Number(date.slice(8))} ${MONTHS[Number(date.slice(5, 7)) - 1]} ${date.slice(0, 4)}`;
+const clockWords = (moment) => `${dayWords(moment.slice(0, 10))}, ${moment.slice(11, 16)} UTC`;
 const words = (value, limit = 400) => (typeof value === "string" && value.trim()
   ? value.trim().slice(0, limit) : null);
-
-/** The desk's number format (src/lib.tsx fmt), with "Unavailable" for anything not a finite number. */
-export function fmt(value, digits = 1) {
-  if (!isNumber(value)) return "Unavailable";
-  return value.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: digits });
-}
-
-const percent = (value) => (isNumber(value) ? `${fmt(value * 100, 0)}%` : "Unavailable");
-const plain = (value) => (isNumber(value) ? String(value) : "Unavailable");
-
-// Python's f"{skill:+.3f}". The engine publishes skill rounded to three decimals, so toFixed(3)
-// never meets a tie that Python would round differently.
-function signed(value) {
-  return (value < 0 || Object.is(value, -0) ? "-" : "+") + Math.abs(value).toFixed(3);
-}
-
-/**
- * The label quoted beside Funding Pop's probabilities on every surface: a port of
- * backend/seiche/engines/funding_pop.py research_label, built from the block's own walk-forward
- * validation and never typed by hand, so it stays true whatever the skill's sign.
- */
-export function researchLabel(block) {
-  const validation = isObject(block) ? block.validation : null;
-  const parts = [];
-  for (const target of ["sticky", "escalates"]) {
-    const row = isObject(validation) ? validation[target] : null;
-    const skill = isObject(row) ? row.skill : null;
-    if (isNumber(skill)) parts.push(`${target} skill ${signed(skill)}`);
-  }
-  const scored = parts.length ? `${parts.join(", ")} vs the base rate` : "skill not yet scored";
-  return `research only, not validated: ${scored}`;
-}
 
 /** Funding Pop's canonical key first, then the riptide alias the board still publishes. */
 export function fundingPopBlock(snapshot) {
@@ -88,18 +63,6 @@ function rightsStatus(snapshot, key) {
     && isObject(snapshot.rights_projection.deep) ? snapshot.rights_projection.deep : null;
   const entry = projection && isObject(projection[key]) ? projection[key] : null;
   return entry && typeof entry.status === "string" ? entry.status : null;
-}
-
-function receiptRow(receipt) {
-  if (!isObject(receipt) || !isDate(receipt.date)) return null;
-  const outcome = (value) => (value === true ? "yes" : value === false ? "no" : "Unavailable");
-  return {
-    date: receipt.date,
-    size: isNumber(receipt.pop_bp) ? `${fmt(receipt.pop_bp, 1)}bp` : "Unavailable",
-    bucket: words(receipt.bucket, 40)?.replace("_", "-") ?? "Unavailable",
-    stuck: outcome(receipt.stuck),
-    escalated: outcome(receipt.escalated),
-  };
 }
 
 /** What the Funding Pop card shows for one snapshot, in the desk's words. */
@@ -120,41 +83,19 @@ export function fundingPopView(snapshot) {
         : "Funding Pop is unavailable in this snapshot. Nothing is filled in."],
     };
   }
-  const live = isObject(block.live) ? block.live : null;
-  let reading;
-  if (live) {
-    const bucket = words(live.bucket, 40)?.replace("_", "-") ?? "Unavailable";
-    const date = isDate(live.date) ? live.date : "Unavailable";
-    const cosign = live.rrp_cosigned === true ? "present (choreography)"
-      : live.rrp_cosigned === false ? "ABSENT (scarcity)" : "Unavailable";
-    reading = {
-      figure: percent(live.p_sticky),
-      verdict: words(live.verdict, 200) ?? "Unavailable",
-      coverage: `${plain(live.pop_bp)}bp pop on ${date} (${bucket}, ${plain(live.age_bd)}bd ago) · `
-        + `P(escalates to ≥10bp) ${percent(live.p_escalates)} · RRP co-sign ${cosign}`,
-    };
-  }
-  const base = isObject(block.sticky_base) ? block.sticky_base : {};
-  const ci = Array.isArray(base.ci95) && base.ci95.length === 2 && base.ci95.every(isNumber)
-    ? ` (CI ${fmt(base.ci95[0] * 100, 0)} to ${fmt(base.ci95[1] * 100, 0)}%)` : "";
-  const sticky = isObject(block.validation) && isObject(block.validation.sticky) ? block.validation.sticky : {};
-  const evidence = isObject(block.historical_evidence) ? block.historical_evidence : {};
-  const evidenceStatus = words(evidence.status, 80);
-  const evidenceReason = words(evidence.reason, 300);
+  const made = popsOf(block);
+  if (!made) return { state: "unavailable", lines: ["Funding Pop is unavailable in this snapshot. Nothing is filled in."] };
   return {
     state: "research",
-    label: researchLabel(block),
-    asof: isDate(block.asof) ? block.asof : null,
-    reading: reading ?? null,
-    quiet: reading ? null : block.flat_water === true ? FLAT_WATER : NO_LIVE,
-    skill: `sticky base rate ${percent(base.rate)}${ci} over ${plain(block.n_resolved)} resolved pops · `
-      + `walk-forward: AUROC ${fmt(sticky.auroc, 2)} · Brier ${fmt(sticky.brier, 4)} vs base ${fmt(sticky.brier_base, 4)}`,
-    receipts: (Array.isArray(block.receipts) ? block.receipts : []).map(receiptRow).filter(Boolean).slice(-24),
-    evidence: [
-      evidenceStatus ? `Historical evidence: ${evidenceStatus}${evidenceReason ? ` (${evidenceReason})` : ""}.` : null,
-      `Validated backtest: ${block.validated_backtest === true ? "yes" : "no"}. `
-        + `Real-money eligible: ${block.real_money_eligible === true ? "yes" : "no"}.`,
-    ].filter(Boolean),
+    label: "Research only",
+    figure: share(made.stayed, 0),
+    of: ` of ${made.all} pops stayed`,
+    rule: `${POP_RULE}${made.low !== null && made.high !== null ? ` 19 times in 20 the true share lies between ${share(made.low, 0)} and ${share(made.high, 0)}.` : ""}`,
+    now: made.now,
+    test: made.test,
+    proof: block.validated_backtest === true ? null : NO_PROOF,
+    list: made.list.map((one) => ({ day: dayWords(one.day), kind: one.kind, rise: `${one.size.toFixed(1).replace(/\.0$/, "")} bp`,
+      stayed: one.stayed ? "yes" : "no", grew: one.grew === null ? "not known yet" : one.grew ? "yes" : "no" })),
   };
 }
 
@@ -162,59 +103,39 @@ export function fundingPopView(snapshot) {
 export function healthView(snapshot) {
   const faults = isObject(snapshot) && Array.isArray(snapshot.faults) ? snapshot.faults : null;
   const view = {
-    assembled: isObject(snapshot) && isClock(snapshot.generated_at) ? snapshot.generated_at : "time unavailable",
+    assembled: isObject(snapshot) && isClock(snapshot.generated_at) ? clockWords(snapshot.generated_at) : "time unavailable",
     release: isObject(snapshot) ? words(snapshot.version, 64) : null,
     faultLine: faults === null ? "Source-health status unavailable."
-      : faults.length ? `${faults.length} source issue${faults.length === 1 ? "" : "s"} reported in this snapshot.`
+      : faults.length ? faultLine(faults.slice(0, 20).map((fault) => (isObject(fault) ? fault : { source: String(fault).split(/[\s:]/)[0] })))
         : "No source faults reported in this snapshot.",
-    faults: (faults ?? []).slice(0, 20).map((fault) => (typeof fault === "string" ? fault : JSON.stringify(fault)))
-      .map((fault) => String(fault).slice(0, 300)),
     contract: null,
   };
   const quality = isObject(snapshot) && isObject(snapshot.data_quality) ? snapshot.data_quality : null;
   if (!quality) return view;
-  const counts = isObject(quality.status_counts) ? quality.status_counts : {};
-  const states = [...STATE_ORDER, ...Object.keys(counts).filter((state) => !STATE_ORDER.includes(state)).sort()]
-    .filter((state) => isNumber(counts[state]))
-    .map((state) => `${state} ${counts[state]}`);
   view.contract = {
     facts: [
       isNumber(quality.source_count) ? `${quality.source_count} source series` : null,
-      isNumber(quality.fresh_share_pct) ? `${fmt(quality.fresh_share_pct, 1)}% of dated active sources fresh`
-        : "native lags shown",
       isNumber(quality.unclassified_source_count) && quality.unclassified_source_count > 0
-        ? `${quality.unclassified_source_count} table feeds carry fetch clocks only` : null,
+        ? `${quality.unclassified_source_count} of them are tables that state when they were read, not a day of their own` : null,
     ].filter(Boolean),
-    states: states.length ? `Source clocks by state: ${states.join(" · ")}` : null,
     clocks: (Array.isArray(quality.headline_ages) ? quality.headline_ages : [])
       .filter((row) => isObject(row) && words(row.series, 64))
       .slice(0, 24)
       .map((row) => ({
-        series: words(row.series, 64),
-        observed: isDate(row.asof) ? row.asof : "Unavailable",
-        age: isNumber(row.age_days) ? `${row.age_days} day${row.age_days === 1 ? "" : "s"}` : "Unavailable",
+        series: Object.hasOwn(HEADLINES, row.series) ? HEADLINES[row.series] : words(row.series, 64),
+        observed: isDate(row.asof) ? dayWords(row.asof) : "Unavailable",
       })),
-    note: words(quality.publication_note, 400)
-      ?? "Official series retain their native publication lags; absence is never imputed as calm.",
+    note: "Each figure carries the day its publisher gives it, not the day it was read. What is missing stays missing.",
     fetches: isClock(quality.oldest_fetch_at) && isClock(quality.last_fetch_at)
-      ? `Oldest source fetch ${quality.oldest_fetch_at}; latest ${quality.last_fetch_at}.` : null,
+      ? `The sources were read between ${dayWords(quality.oldest_fetch_at.slice(0, 10))} and ${clockWords(quality.last_fetch_at)}.` : null,
   };
   return view;
 }
 
-/** The snapshot's own source-rights statement: its policy, rule and withheld sections. */
+/** The rule the snapshot states for what it withholds, in its own words. */
 export function rightsView(snapshot) {
-  const projection = isObject(snapshot) && isObject(snapshot.rights_projection) ? snapshot.rights_projection : null;
-  if (!projection) return [];
-  const policy = words(projection.policy, 120);
-  const rule = words(projection.rule, 600);
-  const withheld = Array.isArray(projection.withheld_sections)
-    ? projection.withheld_sections.map((name) => words(name, 64)).filter(Boolean) : [];
-  return [
-    policy ? { kind: "policy", text: `Policy ${policy}.` } : null,
-    rule ? { kind: "rule", text: rule } : null,
-    withheld.length ? { kind: "withheld", text: `Withheld sections: ${withheld.join(", ")}.` } : null,
-  ].filter(Boolean);
+  const rule = isObject(snapshot) && isObject(snapshot.rights_projection) ? words(snapshot.rights_projection.rule, 600) : null;
+  return rule ? [{ kind: "rule", text: rule }] : [];
 }
 
 /** The publisher served its source-rights restriction instead of a snapshot. */
@@ -248,7 +169,7 @@ export async function loadSnapshot(fetchImpl = globalThis.fetch, options = {}) {
     try {
       const result = await readSnapshot(fetchImpl, url, controller.signal);
       if (result.withheld) { withheld = true; continue; }
-      return { state: "ready", origin, snapshot: result.snapshot, retrievedAt: new Date().toISOString() };
+      return { state: "ready", origin, snapshot: result.snapshot };
     } catch {
       // The next source is tried; a failed read never fills anything in.
     } finally {
@@ -334,7 +255,12 @@ function table(caption, headings, rows) {
   grid.tHead.append(head);
   for (const row of rows) {
     const line = el("tr");
-    for (const value of row) line.append(el("td", "", value));
+    for (const value of row) {
+      // A cell of two is a figure and, on its own line below, what goes with it.
+      const [text, below] = Array.isArray(value) ? value : [value], cell = el("td", "", text);
+      if (below) cell.append(el("small", "", below));
+      line.append(cell);
+    }
     grid.tBodies[0].append(line);
   }
   wrap.append(grid);
@@ -351,24 +277,17 @@ function renderPop(root, result) {
     root.replaceChildren(el("p", "tg-state", view.lines[0]));
     return;
   }
-  const nodes = [el("p", "tg-label", view.label)];
-  if (view.reading) {
-    const figure = el("p", "tg-figure");
-    figure.append(el("strong", "", view.reading.figure), el("span", "", " P(sticky)"));
-    nodes.push(figure, el("p", "tg-reading", view.reading.verdict), el("p", "tg-meta", view.reading.coverage));
-  } else {
-    nodes.push(el("p", "tg-reading", view.quiet));
-  }
-  nodes.push(el("p", "tg-meta", view.skill));
-  if (view.asof) nodes.push(el("p", "tg-meta", `Funding Pop as of ${view.asof}.`));
-  if (view.receipts.length) {
+  const figure = el("p", "tg-figure");
+  figure.append(el("strong", "", view.figure), el("span", "", view.of));
+  const nodes = [el("p", "tg-label", view.label), figure, el("p", "tg-meta", view.rule), el("p", "tg-reading", view.now), el("p", "tg-meta", view.test)];
+  if (view.list.length) {
     const details = el("details", "tg-details");
-    details.append(el("summary", "", `Receipts: ${view.receipts.length} pops`));
-    details.append(table("Each pop and what followed it", ["pop", "size", "bucket", "stuck", "escalated"],
-      view.receipts.map((row) => [row.date, row.size, row.bucket, row.stuck, row.escalated])));
+    details.append(el("summary", "", `The last ${view.list.length} pops on file`));
+    details.append(table("Each pop and what came of it", ["Day", "Rise", "Stayed", "Grew to ten"],
+      view.list.map((row) => [[row.day, row.kind], row.rise, row.stayed, row.grew])));
     nodes.push(details);
   }
-  for (const line of view.evidence) nodes.push(el("p", "tg-note", line));
+  if (view.proof) nodes.push(el("p", "tg-note", view.proof));
   root.replaceChildren(...nodes);
 }
 
@@ -380,26 +299,20 @@ function renderHealth(root, result) {
   }
   const view = healthView(result.snapshot);
   const nodes = [
-    el("p", "tg-meta", `Snapshot assembled: ${view.assembled}${view.release ? ` · Release ${view.release}` : ""}`),
-    el("p", "tg-meta", `Retrieved: ${result.retrievedAt} from ${result.origin === "api"
-      ? "api.seiche.info" : "this site's published static copy, because the API could not be read"}`),
+    el("p", "tg-meta", `Board assembled ${view.assembled}${view.release ? `, release ${view.release}` : ""}. `
+      + (result.origin === "api" ? "Just read from api.seiche.info."
+        : "Read from this site's published copy, because the API could not be read.")),
     el("p", "tg-reading", view.faultLine),
   ];
-  if (view.faults.length) {
-    const list = el("ul", "tg-list");
-    for (const fault of view.faults) list.append(el("li", "", fault));
-    nodes.push(list);
-  }
   if (!view.contract) {
     nodes.push(el("p", "tg-state", NO_CLOCKS));
   } else {
     const facts = el("ul", "tg-facts");
     for (const fact of view.contract.facts) facts.append(el("li", "", fact));
     nodes.push(facts);
-    if (view.contract.states) nodes.push(el("p", "tg-meta", view.contract.states));
     if (view.contract.clocks.length) {
-      nodes.push(table("Headline series and their source clocks", ["series", "observed", "age"],
-        view.contract.clocks.map((row) => [row.series, row.observed, row.age])));
+      nodes.push(table("Headline series and the day each figure is for", ["Series", "Day"],
+        view.contract.clocks.map((row) => [row.series, row.observed])));
     }
     nodes.push(el("p", "tg-note", view.contract.note));
     if (view.contract.fetches) nodes.push(el("p", "tg-meta", view.contract.fetches));
@@ -424,16 +337,37 @@ function unframeLinks(win) {
   }
 }
 
+/**
+ * Joins the page to Telegram as soon as Telegram's script is there. The page does not wait for it: telegram.org can be
+ * out of reach where Telegram itself works, and the figures come from seiche.info either way.
+ */
+export function joinTelegram(win, joined) {
+  const webApp = wireTelegram(win);
+  if (webApp) { joined(webApp); return; }
+  unframeLinks(win);
+  win.document.querySelector('script[src^="https://telegram.org/"]')?.addEventListener("load", () => {
+    const late = wireTelegram(win);
+    if (late) joined(late);
+  }, { once: true });
+}
+
 if (typeof document !== "undefined" && typeof window !== "undefined") {
   const boot = () => {
-    const webApp = wireTelegram(window);
-    if (!webApp) unframeLinks(window);
+    let webApp = null;
     const pop = document.querySelector("[data-pop-body]");
     const health = document.querySelector("[data-health-body]");
     const rights = document.querySelector("[data-rights-body]");
     const retry = document.querySelector("[data-retry]");
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
     let opened = false;
+    let shown = false;
+    // The section a launch names is opened once, when both the figures and Telegram's word for it are there.
+    const open = () => {
+      if (opened || !shown || !webApp) return;
+      opened = true;
+      const section = startSection(webApp);
+      if (section) document.getElementById(section)?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+    };
     const run = () => {
       for (const root of [pop, health]) root?.setAttribute("aria-busy", "true");
       if (retry) retry.hidden = true;
@@ -443,12 +377,12 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
         if (rights) renderRights(rights, result);
         for (const root of [pop, health]) root?.removeAttribute("aria-busy");
         if (retry) retry.hidden = result.state === "ready";
-        const section = opened ? null : startSection(webApp);
-        opened = true;
-        if (section) document.getElementById(section)?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+        shown = true;
+        open();
       });
     };
     retry?.addEventListener("click", run);
+    joinTelegram(window, (joined) => { webApp = joined; open(); });
     run();
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });

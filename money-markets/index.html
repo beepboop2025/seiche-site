@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" class="research-interface" data-product="seiche">
+<html lang="en" class="research-interface" data-product="seiche" data-explore>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- SITE-ICONS:START --><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><!-- SITE-ICONS:END -->
-  <title>Global money-market evidence map | Seiche</title>
-  <meta name="description" content="A citable map of Seiche's 11 registered money markets, public benchmark coverage, source rights, freshness, and evidence limits.">
+  <title>Global money markets, place by place: rates, sources and gaps | Seiche</title>
+  <meta name="description" content="Overnight rates, central bank rates and ten-year yields place by place, each with its publisher, its date and the day its record begins. What is missing is named.">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
   <link rel="canonical" href="https://seiche.info/money-markets/">
   <link rel="alternate" type="application/json" href="https://seiche.info/money-markets/catalog.json" title="Seiche money-market evidence catalog">
@@ -108,148 +108,68 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/research-ui/research.css"><link rel="stylesheet" href="/research-ui/family-tokens.css"><link rel="stylesheet" href="/research-ui/seiche-pages.css"><style>
-    :root {
-      --bg: var(--research-bg);
-      --panel: var(--research-surface);
-      --panel-2: var(--research-raised);
-      --edge: var(--research-line);
-      --edge-2: var(--research-line-strong);
-      --text: var(--research-text);
-      --dim: var(--research-text-secondary);
-      --faint: var(--research-muted);
-      --accent: var(--research-accent);
-      --calm: var(--research-good);
-      --watch: var(--research-warn);
-      --gap: var(--research-bad);
-      --mono: var(--research-code);
-      --sans: var(--research-font);
-      color-scheme: dark;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
-    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    a:hover { color: var(--research-text); }
-    .shell { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
-    .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 24px 0 18px; border-bottom: 1px solid var(--edge); }
-    .wordmark { color: var(--text); font-size: 17px; font-weight: 650; letter-spacing: .28em; text-decoration: none; }
-    .wordmark span { color: var(--accent); }
-    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px; font: 11px/1.4 var(--mono); }
-    nav a { color: var(--dim); }
-    main { padding-bottom: 72px; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr); gap: 54px; padding: 78px 0 48px; }
-    .eyebrow, .label { color: var(--accent); font: 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-    h1 { max-width: 800px; margin: 10px 0 20px; font-size: clamp(40px, 7vw, 78px); font-weight: 480; letter-spacing: -.055em; line-height: .98; }
-    .answer { max-width: 760px; margin: 0; color: var(--dim); font-size: clamp(17px, 2vw, 21px); line-height: 1.55; }
-    .receipt { align-self: end; padding: 24px; border: 1px solid var(--edge); border-radius: 14px; background: linear-gradient(145deg, color-mix(in srgb, var(--research-accent) 8%, transparent), transparent 58%), var(--panel); }
-    .receipt strong { display: block; margin: 8px 0; font: 500 clamp(28px, 4vw, 43px)/1 var(--mono); }
-    .receipt p { margin: 0; color: var(--dim); font-size: 12px; }
-    .metrics { display: grid; grid-template-columns: repeat(7, 1fr); margin: 0 0 58px; border: solid var(--edge); border-width: 1px 0 0 1px; }
-    .metrics div { min-height: 126px; padding: 20px 16px; border: solid var(--edge); border-width: 0 1px 1px 0; }
-    .metrics dt { color: var(--faint); font: 10px/1.45 var(--mono); text-transform: uppercase; }
-    .metrics dd { margin: 18px 0 0; font: 500 31px/1 var(--mono); }
-    section { padding: 44px 0; border-top: 1px solid var(--edge); }
-    .section-head { display: grid; grid-template-columns: minmax(210px, .36fr) minmax(0, .64fr); gap: 38px; margin-bottom: 28px; }
-    h2 { margin: 7px 0 0; font-size: clamp(28px, 4vw, 45px); font-weight: 480; letter-spacing: -.035em; line-height: 1.08; }
-    .section-head p { max-width: 720px; margin: 4px 0 0; color: var(--dim); font-size: 16px; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--edge); border-radius: 12px; }
-    table { width: 100%; min-width: 880px; border-collapse: collapse; }
-    th, td { padding: 15px 16px; border-bottom: 1px solid var(--edge); text-align: left; vertical-align: top; }
-    th { color: var(--faint); background: var(--panel); font: 10px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-    td { color: var(--dim); font-size: 13px; }
-    tbody tr:last-child td { border-bottom: 0; }
-    td:first-child, td:nth-child(3), td:nth-child(4) { font-family: var(--mono); }
-    td:first-child strong { display: block; color: var(--text); font-family: var(--sans); font-size: 14px; }
-    td:first-child span { color: var(--faint); font-size: 10px; }
-    .status { display: inline-block; padding: 4px 7px; border: 1px solid currentColor; border-radius: 999px; font: 9px/1 var(--mono); letter-spacing: .05em; white-space: nowrap; }
-    .live { color: var(--calm); }
-    .derived { color: var(--accent); }
-    .policy { color: var(--watch); }
-    .unavailable { color: var(--gap); }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .card { min-height: 215px; padding: 24px; border: 1px solid var(--edge); border-radius: 12px; background: var(--panel); }
-    .card h3 { margin: 12px 0 10px; font-size: 19px; font-weight: 500; }
-    .card p, .card li { color: var(--dim); font-size: 13px; }
-    .card ul, .steps { padding-left: 20px; }
-    .card li + li, .steps li + li { margin-top: 8px; }
-    .steps { max-width: 850px; margin: 0; }
-    .steps li { padding-left: 6px; color: var(--dim); }
-    .steps strong { color: var(--text); }
-    .api-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .api { display: block; padding: 20px; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); text-decoration: none; }
-    .api strong { display: block; color: var(--text); font-size: 15px; }
-    .api code { display: block; margin-top: 8px; overflow-wrap: anywhere; color: var(--accent); font: 11px/1.5 var(--mono); }
-    .api span { display: block; margin-top: 10px; color: var(--dim); font-size: 12px; }
-    .citation { padding: 24px; border-left: 3px solid var(--accent); background: var(--panel); }
-    .citation p { margin: 8px 0 0; color: var(--dim); }
-    .citation code { color: var(--text); font: 12px/1.7 var(--mono); }
-    footer { padding: 28px 0 48px; border-top: 1px solid var(--edge); color: var(--faint); font: 11px/1.8 var(--mono); }
-    footer div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
-    @media (max-width: 900px) {
-      .hero, .section-head { grid-template-columns: 1fr; }
-      .hero { gap: 28px; padding-top: 54px; }
-      .receipt { max-width: 470px; }
-      .metrics { grid-template-columns: repeat(4, 1fr); }
-      .cards { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 620px) {
-      .shell { width: min(100% - 24px, 1180px); }
-      .topbar { align-items: flex-start; }
-      nav { max-width: 210px; }
-      .metrics { grid-template-columns: repeat(2, 1fr); }
-      .metrics div:last-child { grid-column: span 2; }
-      .api-grid { grid-template-columns: 1fr; }
-    }
-  </style>
-
+  <link rel="stylesheet" href="/research-ui/research.css"><link rel="stylesheet" href="/research-ui/family-tokens.css"><link rel="stylesheet" href="/research-ui/seiche-pages.css"><link rel="stylesheet" href="/markets/markets.css">
+  <script src="/seiche-web.js" defer></script>
+<link rel="stylesheet" href="/research-ui/explore/explore.css"><link rel="stylesheet" href="/research-ui/explore/pages.css"><link rel="stylesheet" href="/research-ui/explore/paper.css" media="print, (forced-colors: active) and (prefers-color-scheme: light)"><link rel="stylesheet" href="/research-ui/explore/contrast.css" media="(forced-colors: active)"><script type="module" src="/research-ui/explore/main.js"></script>
 <!--social-cards:meta-->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Seiche">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://seiche.info/money-markets/">
-<meta property="og:title" content="Cash conditions across local clearing systems">
-<meta property="og:description" content="A bounded 21 August 2026 discovery receipt for Seiche&#x27;s registered money-market packs, public benchmark availability, source rights, and evidence limits. It is not a world-economy score or a claim of validated global coverage.">
-<meta property="og:image" content="https://seiche.info/share/cards/money-markets/overview.861a50efc318aa90.png">
-<meta property="og:image:secure_url" content="https://seiche.info/share/cards/money-markets/overview.861a50efc318aa90.png">
+<meta property="og:title" content="Global money markets, place by place: rates, sources and gaps">
+<meta property="og:description" content="Overnight rates, central bank rates and ten-year yields place by place, each with its publisher, its date and the day its record begins. What is missing is named.">
+<meta property="og:image" content="https://seiche.info/share/cards/world-markets/money-markets.fd6bd625938dacb0.png">
+<meta property="og:image:secure_url" content="https://seiche.info/share/cards/world-markets/money-markets.fd6bd625938dacb0.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Seiche global money-market atlas: Cash conditions across local clearing systems. 11 markets local conventions · never one universal score. status PARTIAL. evidence as of 2026-08-21">
+<meta property="og:image:alt" content="Seiche, World markets: Global money markets, place by place: rates, sources and gaps. Below, a line: what a night of dollars cost on every day since April 2018.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cash conditions across local clearing systems">
-<meta name="twitter:description" content="A bounded 21 August 2026 discovery receipt for Seiche&#x27;s registered money-market packs, public benchmark availability, source rights, and evidence limits. It is not a world-economy score or a claim of validated global coverage.">
-<meta name="twitter:image" content="https://seiche.info/share/cards/money-markets/overview.861a50efc318aa90.png">
-<meta name="twitter:image:alt" content="Seiche global money-market atlas: Cash conditions across local clearing systems. 11 markets local conventions · never one universal score. status PARTIAL. evidence as of 2026-08-21">
+<meta name="twitter:title" content="Global money markets, place by place: rates, sources and gaps">
+<meta name="twitter:description" content="Overnight rates, central bank rates and ten-year yields place by place, each with its publisher, its date and the day its record begins. What is missing is named.">
+<meta name="twitter:image" content="https://seiche.info/share/cards/world-markets/money-markets.fd6bd625938dacb0.png">
+<meta name="twitter:image:alt" content="Seiche, World markets: Global money markets, place by place: rates, sources and gaps. Below, a line: what a night of dollars cost on every day since April 2018.">
 <!--/social-cards:meta-->
 </head>
-<body><a class="research-skip" href="#main">Skip to content</a><header class="research-header"><div class="research-mast"><a class="research-identity" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M7 17c5-8 9 8 14 0s7-5 8-2M7 23c5-8 9 8 14 0s7-5 8-2"/></svg><span><strong>Seiche</strong></span></a><nav class="research-network" aria-label="Products"><a href="https://liquilens.in/">LiquiLens</a><a href="/" aria-current="page">Seiche</a><a href="https://liquilens-undertow.com/">Undertow</a></nav><a class="research-api" href="/developers">API &amp; MCP</a></div><nav class="research-tabs" aria-label="Seiche sections"><a href="/">Overview</a><a href="/money-markets/" aria-current="page">Money markets</a><a href="/markets/">Markets</a><a href="/gift-city/">India</a><a href="/articles/">Research</a><a href="https://liquilens.in/about/">Company</a></nav><nav class="research-subtabs" aria-label="Money markets"><a href="/money-markets/" aria-current="page">Evidence map</a><a href="/#today">Funding desk</a><a href="/#money%20markets">Money-market desk</a><a href="/#board">Funding board</a></nav></header>
-  <header class="shell topbar">
-    <a class="wordmark" href="/">SEI<span>CHE</span></a>
-    <nav aria-label="Primary">
-      <a href="/">Live board</a>
-      <a href="/methodology">Methodology</a>
-      <a href="/developers">API + MCP</a>
-      <a href="/articles/">Articles</a>
-    </nav>
-  </header>
-
-  <main id="main" class="shell">
+<body><a class="research-skip" href="#main">Skip to content</a><header class="research-header"><div class="research-mast"><a class="research-identity" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M7 17c5-8 9 8 14 0s7-5 8-2M7 23c5-8 9 8 14 0s7-5 8-2"/></svg><span><strong>Seiche</strong></span></a><nav class="research-network" aria-label="Products"><a href="https://liquilens.in/">LiquiLens</a><a href="/" aria-current="page">Seiche</a><a href="https://liquilens-undertow.com/">Undertow</a></nav><a class="research-api" href="/developers">API &amp; MCP</a></div><nav class="research-tabs" aria-label="Seiche sections"><a href="/">Overview</a><a href="/money-markets/" aria-current="page">Money markets</a><a href="/markets/">Markets</a><a href="/gift-city/">India</a><a href="/articles/">Research</a><a href="https://liquilens.in/about/">Company</a></nav><nav class="research-subtabs" aria-label="Money markets"><a href="/money-markets/" aria-current="page">World map</a><a href="/#today">Funding desk</a><a href="/#money%20markets">Money-market desk</a><a href="/#board">Funding board</a></nav></header>
+<main id="main" class="shell">
     <article>
-      <header class="hero">
+      <header class="hero is-plain">
         <div>
-          <p class="eyebrow">Global money-market evidence map · 21 August 2026</p>
-          <h1>What Seiche can see across money markets</h1>
-          <p class="answer"><strong>Seiche does not publish a universal world-economy score.</strong> It publishes a bounded evidence map: 11 registered monetary-area packs, six redistributable public benchmarks, one derived-only benchmark, one policy-only market, three explicit data gaps, and 52 source-audited discovery candidates. Registration, availability, validation, and evidence eligibility remain separate claims.</p>
+          <h1 data-x-name="The price of money">The price of money, place by place</h1>
+          <p class="lede">What a government pays for ten years, what a central bank set, what one night of cash costs: every tile is a place with an official record on this site. Press one to see it from its first day. Rates in different currencies stand side by side and are never ranked: <strong>Seiche does not publish a universal world-economy score.</strong></p>
         </div>
-        <aside class="receipt" aria-label="Snapshot status">
+      </header>
+      
+      <div class="x-stage is-places" data-x-stage data-x-part="The map"></div><section class="pg-next" aria-labelledby="next">
+        <h2 id="next" data-x-part="Go on">Where to go on</h2>
+        <div class="source-grid">
+          <a class="source" href="/#money%20markets"><strong>The money-market desk</strong><span>One place at a time: the overnight rate, the rates around it, the amounts and the yields, on one clock.</span></a>
+          <a class="source" href="/#corpus"><strong>All rates</strong><span>Any records of any places, laid under each other day by day.</span></a>
+          <a class="source" href="/markets/"><strong>World markets</strong><span>Ten overnight rates beside their central banks, and six currencies since the turn of the century.</span></a>
+          <a class="source" href="/use-cases/money-market-research/"><strong>A worked example</strong><span>From one morning’s fixing to the cash in the system, step by step, with the public addresses it uses.</span></a>
+        </div>
+      </section>
+      <div class="pg-folds">
+<details class="pg-fold" id="meaning"><summary data-x-part="Limits"><h2 id="limits">What a reading here can tell you, and what it can’t</h2><span>Which figures exist, which may be shown, and what none of them proves</span></summary><div class="pg-in">
+        <div class="section-head">
+          <div><p class="pg-was"><strong>Coverage is not a score</strong> How to interpret it</p></div>
+          <p>Each market is compared only with compatible local anchors and its own native-frequency history. Seiche does not rank unlike raw interest-rate levels across currencies, and it does not turn missing data into a calm reading.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><span class="label">What it can answer</span><h3>Where public benchmark evidence exists</h3><p>The receipt identifies the benchmark, observation date, official source, redistribution state, and current market-pack support boundary for each registered monetary area.</p></article>
+          <article class="card"><span class="label">What it cannot answer</span><h3>Whether the whole world is stressed</h3><p>There is no universal score. Global Tide is unavailable because the required cross-basin FX swap basis evidence is absent. Six public benchmarks cannot stand in for the world economy.</p></article>
+          <article class="card"><span class="label">Validation boundary</span><h3>Reference is not evidence eligibility</h3><p>The US pack is validating and the other registered packs are reference context. Zero of 11 packs in this receipt is supported or evidence-eligible for validated historical claims.</p></article>
+          <article class="card"><span class="label">Rights boundary</span><h3>Upstream rights travel with the data</h3><p>AGPL-3.0-or-later covers Seiche code, not upstream data. Allowed values may be public. Derived-only raw levels remain withheld. Metadata-only inputs cannot enter public calculations.</p></article>
+          <article class="card"><span class="label">Freshness boundary</span><h3>Every series keeps its own clock</h3><p>Daily, weekly, and event-driven releases are not upsampled into fake simultaneity. Use each observation's <code>asof</code>, publication time, knowledge time, expected cadence, and freshness status.</p></article>
+          <article class="card"><span class="label">Discovery boundary</span><h3>Candidates are not live coverage</h3><p>The nine-region expansion ledger records source research. Promotion requires methodology, point-in-time behavior, calendars, reliability, legal rights, and production operations to pass review.</p></article>
+        </div>
+      </div></details>
+<details class="pg-fold" id="coverage"><summary data-x-part="Receipt"><h2 id="receipt">The coverage receipt of 21 August 2026</h2><span>Eleven markets as they stood on that day, kept as a fixed record to cite</span></summary><div class="pg-in"><p class="pg-first">It publishes a bounded evidence map: 11 registered monetary-area packs, six redistributable public benchmarks, one derived-only benchmark, one policy-only market, three explicit data gaps, and 52 source-audited discovery candidates. Registration, availability, validation, and evidence eligibility remain separate claims.</p><aside class="receipt" aria-label="Snapshot status">
           <span class="label">Published receipt</span>
           <strong>PARTIAL</strong>
           <p>Fixed coverage snapshot from the live <code>seiche.global-money-markets.v1</code> payload. Use the linked APIs for the newest observations and source clocks.</p>
-        </aside>
-      </header>
-
-      <dl class="metrics" aria-label="Coverage summary">
+        </aside><dl class="pulse" aria-label="Coverage summary">
         <div><dt>Registered packs</dt><dd>11</dd></div>
         <div><dt>Raw live benchmarks</dt><dd>6</dd></div>
         <div><dt>Derived context</dt><dd>1</dd></div>
@@ -258,10 +178,8 @@
         <div><dt>Discovery candidates</dt><dd>52</dd></div>
         <div><dt>Discovery universe</dt><dd>63</dd></div>
       </dl>
-
-      <section id="coverage">
         <div class="section-head">
-          <div><span class="label">Registered coverage</span><h2>Eleven markets, four evidence states</h2></div>
+          <div><p class="pg-was"><strong>Eleven markets, four evidence states</strong> Registered coverage</p></div>
           <p>Six packs had a redistributable benchmark observation in this receipt. Sterling exposes only non-reversible derived context. Hong Kong exposes a policy anchor, not a traded overnight substitute. China, Korea, and New Zealand remain declared gaps. None of the 11 packs is evidence-eligible.</p>
         </div>
         <div class="table-wrap">
@@ -284,26 +202,10 @@
             </tbody>
           </table>
         </div>
-      </section>
-
-      <section id="meaning">
+      </div></details>
+<details class="pg-fold" id="access"><summary data-x-part="For programs"><h2 id="programs">The same record for programs</h2><span>The catalogue, the open addresses and the tool server</span></summary><div class="pg-in">
         <div class="section-head">
-          <div><span class="label">How to interpret it</span><h2>Coverage is not a score</h2></div>
-          <p>Each market is compared only with compatible local anchors and its own native-frequency history. Seiche does not rank unlike raw interest-rate levels across currencies, and it does not turn missing data into a calm reading.</p>
-        </div>
-        <div class="cards">
-          <article class="card"><span class="label">What it can answer</span><h3>Where public benchmark evidence exists</h3><p>The receipt identifies the benchmark, observation date, official source, redistribution state, and current market-pack support boundary for each registered monetary area.</p></article>
-          <article class="card"><span class="label">What it cannot answer</span><h3>Whether the whole world is stressed</h3><p>There is no universal score. Global Tide is unavailable because the required cross-basin FX swap basis evidence is absent. Six public benchmarks cannot stand in for the world economy.</p></article>
-          <article class="card"><span class="label">Validation boundary</span><h3>Reference is not evidence eligibility</h3><p>The US pack is validating and the other registered packs are reference context. Zero of 11 packs in this receipt is supported or evidence-eligible for validated historical claims.</p></article>
-          <article class="card"><span class="label">Rights boundary</span><h3>Upstream rights travel with the data</h3><p>AGPL-3.0-or-later covers Seiche code, not upstream data. Allowed values may be public. Derived-only raw levels remain withheld. Metadata-only inputs cannot enter public calculations.</p></article>
-          <article class="card"><span class="label">Freshness boundary</span><h3>Every series keeps its own clock</h3><p>Daily, weekly, and event-driven releases are not upsampled into fake simultaneity. Use each observation's <code>asof</code>, publication time, knowledge time, expected cadence, and freshness status.</p></article>
-          <article class="card"><span class="label">Discovery boundary</span><h3>Fifty-two candidates are not live coverage</h3><p>The nine-region expansion ledger records source research. Promotion requires methodology, point-in-time behavior, calendars, reliability, legal rights, and production operations to pass review.</p></article>
-        </div>
-      </section>
-
-      <section id="access">
-        <div class="section-head">
-          <div><span class="label">Public retrieval</span><h2>Use the page for meaning and the API for now</h2></div>
+          <div><p class="pg-was"><strong>Use the page for meaning and the API for now</strong> Public retrieval</p></div>
           <p>This page and its JSON twin preserve a fixed, citable 21 August receipt. The REST endpoints expose the current board and per-series clocks. The MCP endpoint exposes Seiche's public read-only tools; inspect <code>tools/list</code> for its current inventory.</p>
         </div>
         <div class="api-grid">
@@ -315,11 +217,10 @@
           <a class="api" href="https://api.seiche.info/api/openapi.json"><strong>OpenAPI 3.1 contract</strong><code>api.seiche.info/api/openapi.json</code><span>Machine-readable contract for the intentionally public REST surface.</span></a>
           <a class="api" href="https://api.seiche.info/mcp"><strong>Public MCP server</strong><code>api.seiche.info/mcp</code><span>Streamable HTTP access for grounded AI clients and research workflows.</span></a>
         </div>
-      </section>
-
-      <section id="agents">
+      </div></details>
+<details class="pg-fold" id="agents"><summary><h2 id="steps">How a program should use it</h2><span>Which address answers which question, and which clock to keep</span></summary><div class="pg-in">
         <div class="section-head">
-          <div><span class="label">For researchers and retrieval systems</span><h2>Attach the evidence clock</h2></div>
+          <div><p class="pg-was"><strong>Attach the evidence clock</strong> For researchers and retrieval systems</p></div>
           <ol class="steps">
             <li><strong>Use the catalog for identity and scope.</strong> Resolve stable market IDs, availability definitions, source rights, and the fixed coverage receipt.</li>
             <li><strong>Use the live Atlas for current facts.</strong> Read its <code>generated_at</code>, then retain the selected observation's <code>asof</code>, source URL, cadence, and freshness state.</li>
@@ -328,22 +229,21 @@
           </ol>
           <p><a href="/use-cases/money-market-research/">Open the money-market research workflow</a> for the full fixing-to-system-cash sequence and the explicit LiquiLens, Undertow and Palimpsest handoffs.</p>
         </div>
-      </section>
-
-      <section id="citation">
+      </div></details>
+<details class="pg-fold" id="citation"><summary><h2 id="cite">How to cite this page</h2><span>One address for the receipt, and what to add for a live reading</span></summary><div class="pg-in">
         <div class="section-head">
-          <div><span class="label">Cite this receipt</span><h2>One scope claim, one canonical URL</h2></div>
+          <div><p class="pg-was"><strong>One scope claim, one canonical URL</strong> Cite this receipt</p></div>
           <div class="citation">
             <code>Seiche. “Global money-market evidence map.” 21 August 2026. https://seiche.info/money-markets/.</code>
             <p>For a live market reading, also include the Atlas <code>generated_at</code> timestamp, the benchmark <code>asof</code> date, and its official <code>source_url</code>. Research and market data, not investment advice.</p>
           </div>
         </div>
-      </section>
+      </div></details>
+      </div>
     </article>
   </main>
-
-  <footer>
-    <div class="shell"><span>Seiche · free public funding-liquidity research</span><span><a href="/product-card.json">Product card</a> · <a href="/.well-known/ai-catalog.json">AI catalog</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/beepboop2025/seiche">Source</a></span></div>
-  <!-- COMPANY-LINE:START --><p class="company-line">Seiche · LIQUILENS PRIVATE LIMITED · CIN U62011RJ2026PTC116792 · Jaipur, Rajasthan, India · <a href="mailto:mrinal@liquilens.in">mrinal@liquilens.in</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p><!-- COMPANY-LINE:END --></footer>
-</body>
+<footer>
+    <div class="shell"><span>Public research from dated official records, not investment advice.</span><span><a href="/product-card.json">Product card</a> · <a href="/.well-known/ai-catalog.json">AI catalog</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/beepboop2025/seiche">Source</a></span></div>
+  <!-- COMPANY-LINE:START --><p class="company-line">Free on Telegram: <a href="https://t.me/USFundingStress">US dollar funding, a card a day and every change of state</a> · On X: <a href="https://x.com/undertow_seiche">@undertow_seiche</a> · <a href="https://liquilens.in/telegram/">All our accounts</a></p><p class="company-line">Seiche · LIQUILENS PRIVATE LIMITED · CIN U62011RJ2026PTC116792 · Jaipur, Rajasthan, India · <a href="mailto:mrinal@liquilens.in">mrinal@liquilens.in</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p><!-- COMPANY-LINE:END --></footer>
+<script type="module" src="/research-ui/context.js"></script></body>
 </html>

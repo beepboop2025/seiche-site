@@ -89,20 +89,24 @@ export const AGENT_SCENARIOS = Object.freeze({
   },
 });
 
+const MONTHS = "January February March April May June July August September October November December".split(" ");
 const formatTimestamp = (value) => {
-  if (!value) return "clock unavailable";
+  if (!value) return "an unknown day";
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? String(value) : date.toISOString();
+  if (Number.isNaN(date.getTime())) return String(value);
+  const iso = date.toISOString();
+  return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}, ${iso.slice(11, 16)} UTC`;
 };
 
 export const formatHealthReceipt = (health) => {
-  const provenance = Array.isArray(health?.provenance)
-    ? health.provenance.length
-    : "unknown";
-  const faults = Array.isArray(health?.faults) ? health.faults.length : "unknown";
-  return `${health?.version || "version unavailable"} · ${formatTimestamp(
-    health?.generated_at,
-  )} · ${provenance} provenance · ${faults} faults`;
+  const read = Array.isArray(health?.provenance) ? health.provenance.length : null;
+  const faults = Array.isArray(health?.faults) ? health.faults.length : null;
+  return [
+    `Version ${health?.version?.split(" ")[0] || "unknown"}`,
+    `board of ${formatTimestamp(health?.generated_at)}`,
+    read === null ? "number of sources unknown" : `${read} source${read === 1 ? "" : "s"} read`,
+    faults === null ? "faults unknown" : faults ? `${faults} with a fault` : "none with a fault",
+  ].join(", ");
 };
 
 export const initialiseAgentNetwork = (root = document) => {

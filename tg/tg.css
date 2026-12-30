@@ -29,7 +29,7 @@ html.research-interface body.tg-app main.tg {
   line-height: var(--research-leading-body);
 }
 
-html.research-interface body.tg-app main.tg p { margin: 0 0 8px; }
+html.research-interface body.tg-app main.tg p { margin: 0 0 8px; overflow-wrap: anywhere; }
 html.research-interface body.tg-app main.tg a { color: var(--mini-link); text-decoration: underline; text-underline-offset: 3px; }
 
 html.research-interface body.tg-app .tg-head { margin: 4px 0 16px; }
@@ -92,6 +92,7 @@ html.research-interface body.tg-app .tg-table :is(th, td) {
   white-space: nowrap;
 }
 html.research-interface body.tg-app .tg-table th { color: var(--mini-hint); font-weight: var(--research-weight-medium); }
+html.research-interface body.tg-app .tg-table td small { display: block; color: var(--mini-hint); font-size: inherit; }
 
 html.research-interface body.tg-app main.tg a.tg-button,
 html.research-interface body.tg-app .tg-retry {

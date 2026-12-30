@@ -1,234 +1,202 @@
 <!doctype html>
-<html lang="en" class="research-interface" data-product="seiche">
+<html lang="en" class="research-interface" data-product="seiche" data-explore>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- SITE-ICONS:START --><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><!-- SITE-ICONS:END -->
 <title>How to read Seiche · the plain-English guide</title>
-<meta name="description" content="A no-jargon guide to Seiche, the free open source funding stress terminal. What the regime word means, how to use the board in three steps, and every engine name translated into plain English.">
+<meta name="description" content="A plain-English guide to Seiche, the free research desk for overnight dollar funding: read the record in six steps, what every page holds, and what the engines’ names mean.">
 <link rel="canonical" href="https://seiche.info/guide">
 <link rel="stylesheet" href="/research-ui/research.css"><link rel="stylesheet" href="/research-ui/family-tokens.css"><link rel="stylesheet" href="/research-ui/seiche-pages.css"><style>
-  /* NOCTURNE — same material as the terminal: near-neutral blue-grey ground,
-     Inter at medium weight, one blurple accent used as line not flood, rules
-     that fade to transparent at their ends. */
-  :root {
-    --bg:var(--research-bg); --panel:var(--research-surface); --panel-2:var(--research-raised); --edge:var(--research-line); --edge-2:var(--research-line-strong);
-    --text:var(--research-text); --dim:var(--research-muted); --faint:var(--research-muted); --ghost:var(--research-line-strong);
-    --accent:var(--research-accent); --accent-bright:var(--research-text); --accent-soft:var(--research-accent); --accent-dim:var(--research-accent); --accent-deep:var(--research-accent);
-    --accent-glow:color-mix(in srgb, var(--research-accent) 45%, transparent);
-    --calm:var(--research-good); --erosion:var(--research-warn); --strain:var(--research-bad); --stress:var(--research-bad);
-    --mono:var(--research-code);
-    --display:var(--research-font);
-    --rule:linear-gradient(to right,transparent,color-mix(in srgb, var(--research-text) 16%, transparent) 48px,color-mix(in srgb, var(--research-text) 16%, transparent) calc(100% - 48px),transparent);
-    color-scheme:dark;
+  .gd-top { padding: clamp(40px, 5vw, 76px) 0 clamp(34px, 4vw, 60px); }
+  .gd-top .lede { max-width: 66ch; }
+  .gd-top p + p { max-width: 66ch; margin-top: 14px; color: var(--research-muted); }
+  .gd-part { padding: clamp(38px, 4.6vw, 70px) 0; border-top: 1px solid var(--research-line); }
+  html[data-explore] body > main.gd .gd-part > h2 { max-width: 24ch; margin: 0; color: var(--research-text); font: 300 clamp(27px, 3vw, 44px)/1.08 var(--research-display); letter-spacing: -.03em; text-wrap: balance; }
+  html[data-explore] body > main.gd .gd-part > .x-under { max-width: 72ch; margin: 12px 0 0; font-size: 15.5px; line-height: 1.6; }
+  .gd h3 { margin: 0 0 8px; color: var(--research-text); font: 400 21px/1.3 var(--research-font); letter-spacing: -.015em; }
+  .gd-part p { margin: 0; color: var(--research-muted); font-size: 15.5px; line-height: 1.6; }
+  .gd a { color: var(--research-accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .gd-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 0 clamp(28px, 3.4vw, 56px); margin: 30px 0 0; padding: 0; list-style: none; }
+  .gd-row > * { margin: 0; padding: 20px 0 26px; border-top: 1px solid var(--research-line); }
+  .gd-row .gd-go { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; font-size: 15px; }
+  html[data-explore] body > main.gd .gd-row dt { color: var(--research-text); font: 500 15.5px/1.4 var(--research-font); }
+  .gd-row.is-three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .gd-row dd { margin: 6px 0 0; color: var(--research-muted); font-size: 14.5px; line-height: 1.6; }
+  .gd kbd { padding: 1px 7px; border: 1px solid var(--research-line-strong); border-radius: 4px; color: var(--research-text); font: 13px/1.5 var(--research-code); }
+  .gd-scale { display: flex; gap: 3px; max-width: 980px; margin: 32px 0 24px; padding: 0; list-style: none; }
+  .gd-scale li { min-width: 0; padding-top: 12px; border-top: 6px solid var(--research-warn); color: var(--research-muted); font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+  .gd-scale b { display: block; color: var(--research-text); font-size: clamp(16px, 1.7vw, 22px); font-weight: 400; letter-spacing: -.015em; }
+  .gd-scale .is-calm { border-color: var(--research-good); }
+  .gd-scale .is-erosion { border-color: rgba(235, 197, 141, .5); }
+  .gd-scale .is-stress { border-color: var(--research-bad); }
+  .gd-pages { margin-top: 30px; }
+  .gd-pages > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 clamp(28px, 3.4vw, 56px); padding: 22px 0 10px; border-top: 1px solid var(--research-line); }
+  .gd-pages ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px 32px; margin: 0; padding: 0 0 18px; list-style: none; }
+  .gd-pages li { margin: 0; color: var(--research-muted); font-size: 14px; line-height: 1.55; }
+  .gd-pages li a { display: block; width: fit-content; margin-bottom: 3px; font-size: 16px; }
+  @media (min-width: 900px) { .gd-pages > section { grid-template-columns: 200px minmax(0, 1fr); } }
+  .gd-names { margin-top: 26px; overflow-x: auto; }
+  .gd-names table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+  .gd-names :is(th, td) { padding: 11px 24px 11px 0; border-bottom: 1px solid var(--research-line); text-align: left; vertical-align: top; }
+  .gd-names td:first-child { min-width: 170px; color: var(--research-text); font-weight: 500; }
+  .gd-names td:nth-child(2) { min-width: 250px; color: var(--research-muted); }
+  .gd-names td:last-child { white-space: nowrap; }
+  @media (max-width: 760px) {
+    .gd-names :is(table, tbody, tr, td) { display: block; }
+    .gd-names thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .gd-names tr { padding: 13px 0 14px; border-bottom: 1px solid var(--research-line); }
+    .gd-names td { min-width: 0 !important; padding: 0; border: 0; }
+    .gd-names td:last-child { white-space: normal; }
+    .gd-names td:last-child a { display: inline-block; padding: 5px 0; }
   }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body {
-    background:var(--bg); color:var(--text); font-family:var(--display);
-    font-size:13.5px; line-height:1.72; -webkit-font-smoothing:antialiased;
-    max-width:820px; margin:0 auto; padding:40px 24px 90px;
-  }
-  a { color:var(--accent-soft); text-decoration:none; }
-  a:hover { color:var(--accent-bright); text-decoration:underline; }
-  ::selection { background:color-mix(in srgb, var(--research-accent) 30%, transparent); }
-  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
-
-  .top { display:flex; align-items:baseline; justify-content:space-between; gap:14px; flex-wrap:wrap;
-         padding-bottom:16px; background:var(--rule) no-repeat bottom / 100% 1px; }
-  .wordmark { font-family:var(--display); font-weight:500; letter-spacing:.30em; font-size:19px; color:var(--text); }
-  .wordmark span { color:var(--accent); text-shadow:0 0 16px var(--accent-glow); }
-  .back { font-size:12px; color:var(--faint); }
-
-  h1 { font-family:var(--display); font-weight:500; font-size:clamp(26px,4.6vw,36px); letter-spacing:-.02em;
-       color:var(--text); line-height:1.12; margin:30px 0 10px; }
-  .lede { color:var(--dim); font-size:15px; line-height:1.7; max-width:64ch; margin-bottom:8px; }
-  h2 { font-family:var(--display); font-weight:500; font-size:11.5px; letter-spacing:.15em; text-transform:uppercase;
-       color:var(--accent); margin:44px 0 14px; padding-top:20px; background:var(--rule) no-repeat top / 100% 1px; }
-  p { margin:12px 0; color:var(--text); }
-  p.sub { color:var(--dim); }
-  strong { color:var(--text); font-weight:600; }
-  em { color:var(--dim); font-style:italic; }
-  code { font-family:var(--mono); font-size:.88em; background:var(--panel-2); padding:1px 6px; border-radius:5px; color:var(--accent-bright); }
-
-  .regimes { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:6px 0 4px; }
-  .rg { border:1px solid var(--edge); border-radius:12px; padding:14px 15px; background:var(--panel); }
-  /* outlined tints, as on the board — the word carries the state, colour supports */
-  .rg .tag { font-family:var(--display); font-weight:500; font-size:11px; letter-spacing:.09em; padding:3px 10px;
-             border-radius:6px; display:inline-block; text-transform:uppercase; border:1px solid transparent; }
-  .rg.calm .tag { color:var(--calm); border-color:color-mix(in srgb, var(--research-good) 45%, transparent); background:color-mix(in srgb, var(--research-good) 10%, transparent); }
-  .rg.erosion .tag { color:var(--erosion); border-color:color-mix(in srgb, var(--research-warn) 45%, transparent); background:color-mix(in srgb, var(--research-warn) 10%, transparent); }
-  .rg.strain .tag { color:var(--strain); border-color:color-mix(in srgb, var(--research-bad) 50%, transparent); background:color-mix(in srgb, var(--research-bad) 10%, transparent); }
-  .rg.stress .tag { color:var(--stress); border-color:color-mix(in srgb, var(--research-bad) 55%, transparent); background:color-mix(in srgb, var(--research-bad) 12%, transparent); }
-  .rg p { font-size:12.5px; color:var(--dim); margin:10px 0 0; }
-
-  ol.steps { list-style:none; counter-reset:s; display:grid; gap:12px; margin:8px 0; }
-  ol.steps li { counter-increment:s; display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:baseline;
-                background:var(--panel); border:1px solid var(--edge); border-radius:10px; padding:13px 15px; }
-  ol.steps li::before { content:counter(s); font-family:var(--display); font-weight:500; font-size:15px; color:var(--accent-soft);
-                        border:1px solid var(--accent-deep); border-radius:8px; width:30px; height:30px; display:grid; place-items:center;
-                        background:color-mix(in srgb, var(--research-accent) 6%, transparent); }
-  ol.steps b { color:var(--text); font-weight:600; }
-
-  dl.tabs { display:grid; gap:1px; background:var(--edge); border:1px solid var(--edge); border-radius:10px; overflow:hidden; }
-  dl.tabs > div { background:var(--panel); padding:11px 15px; display:grid; grid-template-columns:130px 1fr; gap:14px; align-items:baseline; }
-  dl.tabs dt { font-family:var(--display); font-weight:500; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-soft); }
-  dl.tabs dd { color:var(--dim); font-size:13px; }
-  @media (max-width:560px){ dl.tabs > div { grid-template-columns:1fr; gap:4px; } }
-
-  table { width:100%; border-collapse:collapse; margin:6px 0; font-size:13px; }
-  th { text-align:left; font-family:var(--display); font-weight:500; font-size:10px; letter-spacing:.08em; text-transform:uppercase;
-       color:var(--faint); padding:6px 10px 8px 0; border-bottom:1px solid var(--edge-2); }
-  td { padding:9px 10px 9px 0; border-bottom:1px solid var(--edge); vertical-align:top; }
-  td.n { font-family:var(--display); font-weight:500; color:var(--accent-soft); white-space:nowrap; }
-  .wrap { overflow-x:auto; }
-
-  ul.plain { list-style:none; display:grid; gap:9px; margin:8px 0; }
-  ul.plain li { display:grid; grid-template-columns:auto 1fr; gap:11px; align-items:baseline; color:var(--text); font-size:13.5px; }
-  ul.plain li::before { content:"→"; color:var(--accent); }
-  ul.plain b { color:var(--text); font-weight:600; }
-
-  .foot { margin-top:44px; padding-top:18px; background:var(--rule) no-repeat top / 100% 1px; color:var(--faint); font-size:12px; }
-  .foot a { color:var(--dim); }
+  .gd-names + p { max-width: 92ch; margin-top: 20px; font-size: 14px; }
 </style>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "534f08f7270a4f4f9a9a10f90d723ca7"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics --><script async type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "534f08f7270a4f4f9a9a10f90d723ca7"}'></script><!-- End Cloudflare Web Analytics -->
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Seiche">
 <meta property="og:url" content="https://seiche.info/guide">
 <meta property="og:title" content="How to read Seiche · the plain-English guide">
-<meta property="og:description" content="A no-jargon guide to Seiche, the free open source funding stress terminal. What the regime word means, how to use the board in three steps, and every engine name translated into plain English.">
+<meta property="og:description" content="A plain-English guide to Seiche, the free research desk for overnight dollar funding: read the record in six steps, what every page holds, and what the engines’ names mean.">
 <meta property="og:image" content="https://seiche.info/og2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to read Seiche · the plain-English guide">
-<meta name="twitter:description" content="A no-jargon guide to Seiche, the free open source funding stress terminal. What the regime word means, how to use the board in three steps, and every engine name translated into plain English.">
+<meta name="twitter:description" content="A plain-English guide to Seiche, the free research desk for overnight dollar funding: read the record in six steps, what every page holds, and what the engines’ names mean.">
 <meta name="twitter:image" content="https://seiche.info/og2.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "How to read Seiche · the plain-English guide", "url": "https://seiche.info/guide", "description": "A no-jargon guide to Seiche, the free open source funding stress terminal. What the regime word means, how to use the board in three steps, and every engine name translated into plain English.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Seiche", "url": "https://seiche.info/"}, "publisher": {"@type": "Organization", "name": "Seiche", "url": "https://seiche.info/", "parentOrganization": {"@type": "Organization", "name": "LiquiLens", "legalName": "LIQUILENS PRIVATE LIMITED", "url": "https://liquilens.in/"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "How to read Seiche · the plain-English guide", "url": "https://seiche.info/guide", "description": "A plain-English guide to Seiche, the free research desk for overnight dollar funding: read the record in six steps, what every page holds, and what the engines’ names mean.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Seiche", "url": "https://seiche.info/"}, "publisher": {"@type": "Organization", "name": "Seiche", "url": "https://seiche.info/", "parentOrganization": {"@type": "Organization", "@id": "https://liquilens.in/#org", "name": "LiquiLens", "legalName": "LIQUILENS PRIVATE LIMITED", "url": "https://liquilens.in/"}}}</script>
 <script src="/seiche-web.js" defer></script>
-</head>
-<body><a class="research-skip" href="#main">Skip to content</a><header class="research-header"><div class="research-mast"><a class="research-identity" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M7 17c5-8 9 8 14 0s7-5 8-2M7 23c5-8 9 8 14 0s7-5 8-2"/></svg><span><strong>Seiche</strong></span></a><nav class="research-network" aria-label="Products"><a href="https://liquilens.in/">LiquiLens</a><a href="/" aria-current="page">Seiche</a><a href="https://liquilens-undertow.com/">Undertow</a></nav><a class="research-api" href="/developers">API &amp; MCP</a></div><nav class="research-tabs" aria-label="Seiche sections"><a href="/">Overview</a><a href="/money-markets/">Money markets</a><a href="/markets/">Markets</a><a href="/gift-city/">India</a><a href="/articles/" aria-current="page">Research</a><a href="https://liquilens.in/about/">Company</a></nav><nav class="research-subtabs" aria-label="Research"><a href="/articles/">Published research</a><a href="/investigations/">Investigations</a><a href="/dispatches/">Dispatches</a><a href="/methodology">Methodology</a><a href="/skeptic">Skeptic pack</a><a href="/use-cases">Use cases</a><a href="/questions/">Questions</a><a href="/guide" aria-current="page">Guide</a><a href="/#research">Research catalog</a></nav></header>
+<link rel="stylesheet" href="/research-ui/explore/explore.css"><link rel="stylesheet" href="/research-ui/explore/pages.css"><link rel="stylesheet" href="/research-ui/explore/paper.css" media="print, (forced-colors: active) and (prefers-color-scheme: light)"><link rel="stylesheet" href="/research-ui/explore/contrast.css" media="(forced-colors: active)"><script type="module" src="/research-ui/explore/main.js"></script></head>
+<body><a class="research-skip" href="#main">Skip to content</a><header class="research-header"><div class="research-mast"><a class="research-identity" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M7 17c5-8 9 8 14 0s7-5 8-2M7 23c5-8 9 8 14 0s7-5 8-2"/></svg><span><strong>Seiche</strong></span></a><nav class="research-network" aria-label="Products"><a href="https://liquilens.in/">LiquiLens</a><a href="/" aria-current="page">Seiche</a><a href="https://liquilens-undertow.com/">Undertow</a></nav><a class="research-api" href="/developers">API &amp; MCP</a></div><nav class="research-tabs" aria-label="Seiche sections"><a href="/">Overview</a><a href="/money-markets/">Money markets</a><a href="/markets/">Markets</a><a href="/gift-city/">India</a><a href="/articles/" aria-current="page">Research</a><a href="https://liquilens.in/about/">Company</a></nav><nav class="research-subtabs" aria-label="Research"><a href="/articles/">Published research</a><a href="/investigations/">Investigations</a><a href="/dispatches/">Letters</a><a href="/weekly/">Weekly note</a><a href="/methodology">Methodology</a><a href="/skeptic">Skeptic pack</a><a href="/use-cases">Use cases</a><a href="/questions/">Questions</a><a href="/guide" aria-current="page">Guide</a><a href="/#research">Research catalog</a></nav></header>
 
-<div class="top">
-  <div class="wordmark">SEI<span>CHE</span></div>
-  <a class="back" href="/">← back to the terminal</a>
+<main id="main" class="gd">
+<header class="gd-top">
+<h1>How to read Seiche</h1>
+<p class="lede">Every night banks and funds borrow trillions of dollars and pay them back in the morning. What that costs and how much changes hands is published on the next working day. What stands behind it, such as the cash banks hold and the bonds dealers carry, appears elsewhere and on other days. Seiche puts these records on one clock, so you can see what changed, since when, and how unusual it is.</p>
+<p>It reads what has happened. Where a page looks ahead, it also shows how such forecasts have done.</p>
+</header>
+
+<div class="x-stage is-tour" data-x-stage></div><div class="x-stage is-dollars" data-x-more></div><section class="gd-part" aria-labelledby="begin">
+<h2 id="begin">Three questions to begin with</h2>
+<div class="gd-row">
+<article><h3>What did last night cost?</h3><p>The funding desk opens with the price of a night of dollars, how much was lent, and nine other currencies beside it.</p><p class="gd-go"><a href="/#today">Funding desk</a></p></article>
+<article><h3>Is that unusual?</h3><p>The funding board sets eleven measures against their own past, and shows the rates, reserves and positions they are made of.</p><p class="gd-go"><a href="/#board">Funding board</a></p></article>
+<article><h3>Which dates are ahead?</h3><p>The calendar lays the next thirteen weeks beside the same dates in earlier years. Supply shows what the Treasury settles on them, as far as it is announced.</p><p class="gd-go"><a href="/#calendar">Calendar</a><a href="/#supply">Supply</a></p></article>
 </div>
+</section>
 
-<h1 id="main">How to read Seiche</h1>
-<p class="lede">Seiche watches the plumbing of the dollar. When banks and funds start to run short of cash, that stress shows up in a few boring public numbers days or weeks before it reaches the news. Seiche reads those numbers every day and turns them into one plain reading: how much stress is building, and how close it is.</p>
-<p class="sub">This is the no-jargon guide. If a word on the board looks like a shipping term, it probably is, on purpose, and this page tells you what each one actually means.</p>
-
-<h2>Why this exists</h2>
-<p>There are two shelves in liquidity intelligence. On one sit the official dashboards: FRED, the NY Fed, OFR, the FDIC. Raw series, no synthesis. On the other sits a Bloomberg terminal at roughly $32k a year for one seat. Between the shelves, nothing we've found that states a view and grades it in public. That gap is why this lab exists.</p>
-<p>The gap matters more now. With the ON RRP buffer drained, Treasury settlement lands on bank reserves directly. In the week of 29 July 2026, reserves fell $80.6B and the TGA rebuild took $73.4B of it; the ledger summed six legs to the dollar. That is not a forecast. It is the mechanism, on tape.</p>
-<p>One lab, three altitudes. Seiche reads the plumbing: reserves against a fitted demand curve, repo, the month end turn, a dated letter archive that called the regime. <a href="https://liquilens.in">LiquiLens</a> ranks the institutions standing on that plumbing: 532,073 US bank quarters of free FDIC call report data, with a current-amended construction-PIT diagnostic reporting 73.1% recall on 554 failures since 2008 and a 21.6-month median lead, as published on 19 November 2026; the current record is at <a href="https://liquilens.in/us/">liquilens.in/us</a>. <a href="https://liquilens-undertow.com">Undertow</a> maps the markets those institutions make, who provides depth in each segment and what an exit at position size costs today.</p>
-<p>Every layer grades itself where you can read it. As served on 19 November 2026, Seiche's clean leak-audit variant reports 61.5% event recall and 20.0% run precision, but the API marks the historical evidence <code>FINAL_VINTAGE_CONSTRUCTION_PIT</code> and <code>validated_backtest=false</code>. Treat those figures as a historical diagnostic, not a validated backtest. On the same date the reserve-demand nowcast ran 37 days ahead of the latest NY Fed print; across 18 releases, 8 landed inside the official 68% band and 12 agreed on direction, so the site grades it "directionally useful, not yet precise". The current figures are served as <code>deep.leakaudit</code> and <code>engines.rdenowcast</code> on <a href="https://api.seiche.info/api/overview">/api/overview</a>.</p>
-<p>Data receipt captured 9 August 2026 at 14:36 UTC: ten market packs contain 87,000 canonical observations across 28 role series and 220 forward market-pack validation records. This remains a dated ten-pack snapshot even though the current catalog registers 11 packs; the live endpoint carries the accrued count. At that snapshot the US pack was VALIDATING, nine were REFERENCE, none was SUPPORTED or evidence-eligible, and Global Tide was UNAVAILABLE. The public notary has 145 entries. The independent LiquiLens Lab receipt is a different scope: one sealed ten-product replay pass contains 421,620 evaluations across 5,273 canonical events with 82,556 robustness audit records; Seiche has 31 genuine prospective forward score records, while 0 of 7 requested products is eligible for retrospective backtesting.</p>
-<p>Everything runs on free public data: the Fed's H.4.1, NY Fed operations, OFR repo, Treasury cash, FDIC call reports. Pull the same series and check our arithmetic. Seiche stays free, a public good on voluntary support. The hits-and-misses scoreboard is withheld pending source-rights qualification; until it returns, weight any letter by its own stated caveats.</p>
-
-<h2>The one thing to look at first</h2>
-<p><b>What is served today.</b> The board is published as a source-rights projection. A reading appears only when every input it reads is a qualified source in that snapshot; anything else is withheld pending source-rights qualification, is never reconstructed, and is not a calm, zero or last-known reading. That can include the number and the regime word below. Some readings are withheld in every snapshot of this release; this page marks them. Over MCP, legacy forecasts, backtests and derived narratives are unavailable to every caller. Funding Pop (the Riptide card on FORECAST) is the one exception, shown research only with its skill.</p>
-<p>The tabs in the site header are the ones to use now: <b>Today</b> (the official rates desk, with the board's reading under "Editorial context and its countercase" when it is served), <b>Money markets</b> (the USD funding desk and the global money-market atlas; the site opens here), <b>GIFT City</b> (India-UAE funding, reference FX and gold research), <b>India geography</b> (district evidence with its sources and dates), <b>Workbench</b> (official reference FX, same-date currency crosses and dated histories), <b>Market atlas</b> (registered markets down to exact observations), <b>Research</b> (the connected Palimpsest source registry beside Seiche funding context), <b>World markets</b>, <b>Published research</b> and <b>Use cases</b>. The board tabs described further down are under All tools in the header of seiche.info, or reachable by direct link, for example <a href="/#board">seiche.info/#board</a>.</p>
-<p>The board boils down to a single number and a one word regime, shown on Today and on BOARD when its inputs are qualified. If you read nothing else, read the regime word. If it is withheld, there is no reading; never treat that as calm.</p>
-<div class="regimes">
-  <div class="rg calm"><span class="tag">CALM</span><p>The water is flat. Nothing is building.</p></div>
-  <div class="rg erosion"><span class="tag">EROSION</span><p>Small cracks. Worth watching, not acting.</p></div>
-  <div class="rg strain"><span class="tag">STRAIN</span><p>Real pressure is building in the funding system.</p></div>
-  <div class="rg stress"><span class="tag">STRESS</span><p>The kind of conditions that came before past squeezes.</p></div>
-</div>
-<p class="sub">Everything else on the site is there to show you <em>why</em> it says what it says, so you never have to take it on faith.</p>
-
-<h2>How to use it, in three steps</h2>
-<ol class="steps">
-  <li><span><b>Read the regime</b> on Today or BOARD, when it is served. That is the headline.</span></li>
-  <li><span>Open <b>BOARD</b> to see which parts of the plumbing are driving it. Each row is one signal, with a bar showing how loud it is right now. A signal whose inputs are not qualified is withheld.</span></li>
-  <li><span>Open <b>FORECAST</b> to see the odds of a stress spike on each of the next few weeks, lined up against the calendar days that usually cause trouble. Each panel appears only where its inputs are qualified, and none of it is a validated forecast.</span></li>
+<section class="gd-part" aria-labelledby="number">
+<h2 id="number">One number, four words</h2>
+<p class="x-under">The board weighs its measures into one number from 0 to 100 and gives four ranges a name. It describes. It is not a probability and not a forecast.</p>
+<ol class="gd-scale" aria-label="The four ranges of the number">
+<li class="is-calm" style="flex:25"><b>Calm</b>below 25</li><li class="is-erosion" style="flex:20"><b>Erosion</b>25 to 45</li><li class="is-strain" style="flex:25"><b>Strain</b>45 to 70</li><li class="is-stress" style="flex:30"><b>Stress</b>70 and more</li>
 </ol>
-<p class="sub">That is enough to use Seiche well. The rest is depth for when you want it.</p>
+<p>A measure without a figure that may be shown is left out, and the board says how much of the weight is covered.</p>
+</section>
 
-<h2>Pick your depth</h2>
-<p>The board has three depths: <b>GLANCE · DESK · DEEP</b>. It is the same board at each depth. <b>Glance</b> shows only the verdict and the one chart that matters, for a ten-second read. <b>Desk</b> is the working view. <b>Deep</b> adds the fine print: how every number is computed, under each panel. Your choice is remembered, and the <code>[</code> and <code>]</code> keys step shallower and deeper; you can also type GLANCE, DESK or DEEP in the command line (<code>/</code>). On any chart, drag to zoom into a period, hold <code>ctrl</code> (or pinch on a trackpad or phone) and scroll to zoom around the cursor, and double-click to reset.</p>
+<section class="gd-part" aria-labelledby="pages">
+<h2 id="pages">Every page, and what it holds</h2>
+<p class="x-under">In the order of the menu. Press <kbd>/</kbd> anywhere to find a page, a market, a currency or an article.</p>
+<div class="gd-pages">
+<section><h3>Money markets</h3><ul><li><a href="/money-markets/">World map</a>What ten years, the central bank and one night cost, for every place with an official record on file.</li><li><a href="/#today">Funding desk</a>What a night of dollars costs, where the cash sits, and nine other currencies beside it.</li><li><a href="/#money%20markets">Money-market desk</a>What a night of cash costs, place by place, beside the rate each central bank sets.</li><li><a href="/#board">Funding board</a>One number for how strained overnight dollar funding looks, and the rates, reserves and positions it is made of.</li></ul></section>
+<section><h3>Markets</h3><ul><li><a href="/markets/">World markets</a>Ten overnight rates beside their central banks, and six currencies since 2000.</li><li><a href="/markets/forex/">Forex</a>How far every currency moved against any other, and one pair day by day.</li><li><a href="/markets/capital-markets/">Capital markets</a>What governments pay to borrow, for a few months and for decades, and how much more the longer loan pays.</li><li><a href="/markets/china-macro/">China</a>What the yuan is worth, what money costs there, and which statistics this site may not show.</li><li><a href="/#corpus">All rates</a>Every rate on file on one clock, any of them beside any other.</li><li><a href="/#workbench">Currency history</a>What became of 100 US dollars kept in another currency.</li></ul></section>
+<section><h3>India</h3><ul><li><a href="/gift-city/">GIFT City guide</a>India’s offshore financial centre: what overnight rupees and dollars cost beside each other.</li><li><a href="/#gift%20city">GIFT City desk</a>Gold and three currencies between Dubai and Gujarat, with a reckoner for your own figures.</li><li><a href="/#money%20markets/in-inr">Rupee money market</a>What a night of rupees costs, day by day, beside the Reserve Bank’s own rates, the bills and the banks’ cash.</li><li><a href="/#geography">India geography</a>Rain and green fields, district by district, and where the monsoon fell short.</li></ul></section>
+<section><h3>Research</h3><ul><li><a href="/articles/">Published research</a>Dated articles, each with its sources.</li><li><a href="/investigations/">Investigations</a>One question at a time, worked all the way through.</li><li><a href="/dispatches/">Letters</a>Each letter as it was written, and what followed.</li><li><a href="/weekly/">Weekly note</a>What the official figures did in one week, each with its own day.</li><li><a href="/methodology">Methodology</a>How every figure on the board is made.</li><li><a href="/skeptic">Skeptic pack</a>What a skeptic asks first, and what would prove the board wrong.</li><li><a href="/use-cases">Use cases</a>Ten everyday questions, each answered by the newest figure on file.</li><li><a href="/questions/">Questions</a>Short answers to the questions people ask about dollar funding.</li><li><a href="/#research">Research catalog</a>What our sister site Palimpsest watches beyond money, dataset by dataset.</li></ul></section>
+<section><h3>Funding and markets</h3><ul><li><a href="/#global">Global</a>What the rest of the world owes in dollars, New York beside Mumbai, and a night of money place by place.</li><li><a href="/#fx%C3%97materials">Currencies and cash</a>The largest weekly jumps of each currency, and what overnight cash did in the same weeks.</li><li><a href="/#oil%C3%97funding">Oil and cash</a>What the money in a cargo costs on the way, and where the oil lies.</li><li><a href="/#scarcity">Scarcity</a>How near bank reserves are to the level where overnight cash turns dear.</li><li><a href="/#supply">Supply</a>What the Treasury settles and what matures, date by date, and how each auction was taken.</li><li><a href="/#market">Market</a>Overnight cash beside Treasury yields, the dollar and the price of three months’ money.</li><li><a href="/#calendar">Calendar</a>The dates that move dollars in the next thirteen weeks, beside the same dates in every year since 2018.</li><li><a href="/#positioning">Positioning</a>Who holds leveraged Treasury positions, how crowded they are, and what dealers carry.</li></ul></section>
+<section><h3>Research and history</h3><ul><li><a href="/#forecast">Forecast</a>Dated odds for funding events, each beside the record such odds have earned.</li><li><a href="/#physics">Physics</a>How the price of a night moves: how large its jumps get, how long they last, and whether the days before give any sign.</li><li><a href="/#helm">What the Fed says</a>The phrases in every statement of the Federal Reserve since February 2023, and what its rate did next.</li><li><a href="/#resonance">Resonance</a>Whether the same calendar dates move overnight rates more than they used to.</li><li><a href="/#time%20machine">Past squeezes</a>Every night since April 2018 on which cash jumped, and the weeks around any date you pick.</li></ul></section>
+<section><h3>Evidence and settings</h3><ul><li><a href="/#proof">Proof</a>What we said beforehand, what came of it, and a sealed ledger you can check yourself.</li><li><a href="/#referee">Central bank money</a>What three of the largest central banks hold, and two well-known claims about it, tested on data anyone can check.</li><li><a href="/#system">System</a>The day each publisher’s newest figure describes, and the moment Seiche last read it.</li><li><a href="/#account">Account</a>The research needs no account. Signing in is for alerts by email.</li></ul></section>
+</div>
+</section>
 
-<h2>What each tab shows you</h2>
-<dl class="tabs">
-  <div><dt>Dispatches</dt><dd>The archive of plain-English write ups, the latest dated 24 September 2026. Derived narratives are withheld pending source-rights qualification.</dd></div>
-  <div><dt>Board</dt><dd>The main screen. The overall reading, broken into the signals behind it. Signals whose inputs are not qualified are withheld.</dd></div>
-  <div><dt>Forecast</dt><dd>The odds of a funding stress spike over the next six weeks, day by day, where the inputs are qualified. Panels that are not, such as Sea Room, are withheld.</dd></div>
-  <div><dt>Physics</dt><dd>The deep version. It treats the funding system like a body of water and measures how much self-calming ability it has left.</dd></div>
-  <div><dt>Helm</dt><dd>Withheld pending source-rights qualification. It reads the Book and the forecast ensemble, both withheld. When served, it gives plain-language positions this reading would imply, with an honest running score, including the times it was wrong.</dd></div>
-  <div><dt>Market</dt><dd>The Tell, Scuttlebutt and the Playbook are withheld pending source-rights qualification; the tab still shows the Undertow markets card and the Riptide paper book note. When served, the three set the plumbing against what markets and the press are saying: The Tell (the gap between the plumbing reading and market-priced stress), Scuttlebutt (which pipe the press is watching) and the Playbook (what followed the last times the board read this way). For the source rates and spreads, open Today or Money markets.</dd></div>
-  <div><dt>Global</dt><dd>Whether the US, Europe, the UK, India and the crypto dollar are all moving together. Most of its readings, including Global Basin, Stablecoin Moorings and Far Basin, are withheld pending source-rights qualification.</dd></div>
-  <div><dt>FX×Materials</dt><dd>Withheld pending source-rights qualification. The Estuary: whether currency weakness, FX settlement and physical inventory are asking for cash before SOFR and commercial paper show it. The Passage map only earns a lead/lag link if it survives history that was not used to choose it; daily and monthly clocks, observed data and scenarios stay separate.</dd></div>
-  <div><dt>Oil×Funding</dt><dd>Withheld pending source-rights qualification. The barrel's balance sheet in both directions: rates into the oil curve; oil into cargo credit, margin cash, rupee liquidity and OMC commercial paper; then the slower inflation, policy and dollar-recycling channels. Observed evidence is kept separate from editable scenarios.</dd></div>
-  <div><dt>Calendar</dt><dd>The upcoming dates that historically strain funding: tax days, quarter ends, big auction settlements.</dd></div>
-  <div><dt>Positioning</dt><dd>Where large leveraged traders are crowded, from public futures data.</dd></div>
-  <div><dt>Resonance</dt><dd>Whether the same routine calendar pressure is producing a bigger wave than it used to. A bigger wave from the same push means rising fragility.</dd></div>
-  <div><dt>Time Machine</dt><dd>Withheld pending source-rights qualification. When served, it runs a construction-PIT reconstruction for a past date using final/current-vintage observations dated on or before it. This is not the publication vintage visible then.</dd></div>
-  <div><dt>Proof</dt><dd>Withheld pending source-rights qualification. When served, it shows the historical diagnostic: hits, misses and eligibility flags together. It is not validated-backtest evidence.</dd></div>
-  <div><dt>Referee</dt><dd>Withheld pending source-rights qualification. When served, it shows someone else's famous claims about global liquidity, tested on the part of their data anyone can rebuild, with the answer published whichever way it comes out.</dd></div>
-  <div><dt>System</dt><dd>Data health. Which feeds are fresh, stale or down right now.</dd></div>
+<section class="gd-part" aria-labelledby="hands">
+<h2 id="hands">Working with a drawing</h2>
+<dl class="gd-row">
+<div><dt>Point at it, or tap it</dt><dd>It answers with the day and the figure.</dd></div>
+<div><dt>Arrow keys</dt><dd>Move from day to day, once the drawing has the focus. The Tab key takes you there. Home and End lead to the first and the last day.</dd></div>
+<div><dt>How far back</dt><dd>The buttons above a group of lines choose the years. The choice holds for every line below them.</dd></div>
+<div><dt>Larger</dt><dd>Opens a chart in full. Drag across it to zoom. <kbd>+</kbd> and <kbd>-</kbd> work too, and <kbd>0</kbd> brings the whole record back.</dd></div>
+<div><dt>Save or share</dt><dd>Stands below the drawings of the front page and the desk. A picture with its title, its day and its publisher, a link that opens the page right on that drawing, and where it holds a row of figures those as a file. The picture is made on your own device.</dd></div>
+<div><dt>Less or more detail</dt><dd><kbd>[</kbd> and <kbd>]</kbd> step between Glance, Desk and Deep: the answer, what it rests on, and the method as well.</dd></div>
+<div><dt>Go anywhere</dt><dd><kbd>/</kbd> takes a question in your own words, such as &ldquo;is money tight&rdquo;, and finds a page, a market or an article. <kbd>&#8984;K</kbd> or <kbd>Ctrl K</kbd> does the same on the desk, and opens a view by its name.</dd></div>
+<div><dt>Every key</dt><dd><kbd>?</kbd> shows the whole list on any page of the desk.</dd></div>
 </dl>
+</section>
 
-<h2>The engine names, translated</h2>
-<div class="wrap">
-<table>
-  <thead><tr><th>Name on the board</th><th>What it is really telling you</th></tr></thead>
-  <tbody>
-    <tr><td class="n">Composite / regime</td><td>The overall stress reading, one number, one word. Shown only when every input it reads is qualified; otherwise withheld.</td></tr>
-    <tr><td class="n">Kink</td><td>How close we are to the point where bank cash gets scarce, and how many days away at the current drain rate.</td></tr>
-    <tr><td class="n">Liquidity Weather</td><td>A six week forecast of how much cash is in the banking system, and which days land on thin ice.</td></tr>
-    <tr><td class="n">Tail Seismograph</td><td>An early tremor detector: are the worst overnight lending rates starting to detach from the normal ones.</td></tr>
-    <tr><td class="n">Echo</td><td>Does today's path rhyme with the run up to a past stress episode.</td></tr>
-    <tr><td class="n">Tide Tables</td><td>What happened next, every previous time the board looked like it does today.</td></tr>
-    <tr><td class="n">Resonance</td><td>Is the same calendar pressure making a bigger wave than before. Bigger wave, same push, means rising fragility.</td></tr>
-    <tr><td class="n">Undertow</td><td>Is the system slowly losing its ability to calm itself down after everyday bumps.</td></tr>
-    <tr><td class="n">Swell Forecast</td><td>The odds of a funding stress spike on each of the next 42 business days.</td></tr>
-    <tr><td class="n">Hydrophone Array</td><td>How tightly connected the plumbing is right now, and which pipe moves first.</td></tr>
-    <tr><td class="n">Global Basin</td><td>Are the world's funding systems moving as one tide. Withheld pending source-rights qualification.</td></tr>
-    <tr><td class="n">The Estuary / Passage</td><td>Are FX settlement and physical-market cash demands running ahead of the funding stress already priced, and did that historical route survive an untouched holdout sample. Withheld pending source-rights qualification.</td></tr>
-    <tr><td class="n">Oil × Funding</td><td>How a barrel's price, time in transit, hedge and financing rate become cash demand, and how the money-market rate runs backward into the oil curve. Withheld pending source-rights qualification.</td></tr>
-    <tr><td class="n">Stablecoin Moorings</td><td>The crypto dollar's tie line to the US Treasury bill market, and the 24/7 canary when normal markets are closed. Withheld pending source-rights qualification.</td></tr>
-    <tr><td class="n">ML Lab</td><td>A learned probability of a stress event, kept honest by being scored against a dumb baseline and told when it loses. Withheld pending source-rights qualification.</td></tr>
-    <tr><td class="n">Station-Keeping</td><td>Watches for moves in the system's cash that the normal seasonal model cannot explain, and flags them early.</td></tr>
-    <tr><td class="n">Riptide</td><td>When a spike happens, is it just harmless calendar noise or the start of a real squeeze. Served as Funding Pop, research only, with its skill.</td></tr>
-    <tr><td class="n">Breakwater</td><td>How close the Fed is to stepping in, read from its own track record of when it acted before.</td></tr>
-    <tr><td class="n">Bathymetry</td><td>Maps the shape of the basin floor from the water's motion. The full physics read, for the deep dive.</td></tr>
-    <tr><td class="n">Microseism</td><td>Faint pre quake tremors clustering ahead of stress.</td></tr>
-    <tr><td class="n">Thermohaline</td><td>The deep, slow current of dollars held offshore, over 14 trillion of it.</td></tr>
-    <tr><td class="n">Far Basin</td><td>A policy fear signal from public censorship data, kept quarantined and out of the main reading until it earns a place. Withheld pending source-rights qualification.</td></tr>
-  </tbody>
-</table>
+<section class="gd-part" aria-labelledby="trust">
+<h2 id="trust">How far to trust it</h2>
+<div class="gd-row is-three">
+<article><h3>Its calls are on file, misses included</h3><p>Proof shows every numbered call of the Monday letters, and every dated forecast for a month’s end, beside what came of it.</p><p class="gd-go"><a href="/#proof">Proof</a></p></article>
+<article><h3>A quiet board is no all-clear</h3><p>Most squeezes since 2018 gave no sign in the week before. Past squeezes shows each of them beside that week.</p><p class="gd-go"><a href="/#time%20machine">Past squeezes</a></p></article>
+<article><h3>An empty place is not a nought</h3><p>A figure nobody published stays empty. Where a publisher’s terms do not clearly allow a public copy, the page says so and shows what is open instead.</p><p class="gd-go"><a href="/#system">System</a></p></article>
+<article><h3>The readings are chained</h3><p>Each reading of the board is sealed together with the one before it, and you can check the chain in your own browser. That shows a later change. It cannot prevent one.</p><p class="gd-go"><a href="/#proof">Proof</a></p></article>
+<article><h3>The past is rebuilt from today’s copies</h3><p>Publishers revise their figures. Tests on past days use the versions on file now, final/current-vintage data in a construction-PIT replay. That is not validated-backtest evidence.</p><p class="gd-go"><a href="/methodology">Methodology</a></p></article>
+<article><h3>You can check the arithmetic</h3><p>The figures come from public sources, the code is open and the API is free.</p><p class="gd-go"><a href="/developers">API and MCP</a><a href="https://github.com/beepboop2025/seiche">The code</a></p></article>
 </div>
+</section>
 
-<h2>Why you can trust it</h2>
-<ul class="plain">
-  <li><span><b>It shows its work.</b> Every signal comes with the method and the source. Time Machine, which reruns a dated construction-PIT reconstruction with its vintage limit attached, is withheld pending source-rights qualification.</span></li>
-  <li><span><b>It cannot quietly rewrite history.</b> Every daily reading is sealed the day it is made into a tamper proof record. A bad call stays on the record.</span></li>
-  <li><span><b>It forbids cheating.</b> A test in the code mechanically blocks the common trick of letting future data leak into a backtest, which is what makes most impressive looking track records fake.</span></li>
-  <li><span><b>It fails loud.</b> If a data feed goes stale or dies, the board says so and lowers its own confidence, rather than pretending everything is fine.</span></li>
-</ul>
+<section class="gd-part" aria-labelledby="names">
+<h2 id="names">The names in the code</h2>
+<p class="x-under">The pages speak plain English. The API, the method notes and the code keep the engines’ own names, many of them from the sea.</p>
+<div class="gd-names"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">What it reads</th><th scope="col">Where it is drawn</th></tr></thead>
+<tbody>
+<tr><td>Seiche Index</td><td>The one number of the board, weighed from eleven measures.</td><td><a href="/#board">Funding board</a></td></tr>
+<tr><td>Kink</td><td>The level of bank reserves below which a night of cash has cost more.</td><td><a href="/#scarcity">Scarcity</a></td></tr>
+<tr><td>Liquidity Weather</td><td>Where bank reserves are heading over the next weeks, and which days drain them.</td><td><a href="/#board">Funding board</a></td></tr>
+<tr><td>Confession</td><td>Cash that banks borrow from the Federal Reserve itself.</td><td><a href="/#board">Funding board</a></td></tr>
+<tr><td>Tail Seismograph</td><td>How far the dearest overnight loans stand from the middle one.</td><td><a href="/#board">Funding board</a></td></tr>
+<tr><td>Runway, Ledger, RDE Nowcast</td><td>What moves bank reserves, how long the cushion lasts, and our estimate beside the New York Fed’s.</td><td><a href="/#scarcity">Scarcity</a></td></tr>
+<tr><td>RV X-Ray, Crowding</td><td>How large the positions of leveraged funds in Treasury futures are, against their own past.</td><td><a href="/#positioning">Positioning</a></td></tr>
+<tr><td>Warehouse</td><td>What dealers carry on their own books.</td><td><a href="/#positioning">Positioning</a></td></tr>
+<tr><td>Supply Desk</td><td>What the Treasury takes in and pays back, date by date.</td><td><a href="/#supply">Supply</a></td></tr>
+<tr><td>Auction Digestion, Report Card</td><td>How each Treasury auction was taken.</td><td><a href="/#supply">Supply</a></td></tr>
+<tr><td>Official Bid, Stigma</td><td>What foreign central banks keep in New York, and what borrowers pay rather than go to the Fed.</td><td><a href="/#supply">Supply</a></td></tr>
+<tr><td>Turn</td><td>What the next month’s end may cost.</td><td><a href="/#calendar">Calendar</a>, <a href="/#proof">Proof</a></td></tr>
+<tr><td>Resonance</td><td>Whether the same dates of the calendar move rates more than they used to.</td><td><a href="/#resonance">Resonance</a></td></tr>
+<tr><td>Undertow</td><td>How slowly rates settle after a jolt. The engine only shares its name with our sister site.</td><td><a href="/#resonance">Resonance</a></td></tr>
+<tr><td>Hydrophone, Spillover</td><td>How tightly the money markets move together.</td><td><a href="/#resonance">Resonance</a></td></tr>
+<tr><td>Station-Keeping, E-detector</td><td>Moves in the system’s cash that the usual calendar does not explain.</td><td><a href="/#resonance">Resonance</a></td></tr>
+<tr><td>Swell</td><td>The chance of a jump on each day of the next weeks.</td><td><a href="/#forecast">Forecast</a></td></tr>
+<tr><td>Tide Tables</td><td>What followed on past days that looked like today.</td><td><a href="/#forecast">Forecast</a></td></tr>
+<tr><td>Riptide, now Funding Pop</td><td>When a spike happens, is it just harmless calendar noise or the start of a real squeeze. Served as Funding Pop, research only, with its skill.</td><td><a href="/#forecast">Forecast</a></td></tr>
+<tr><td>CAESar, Monte Carlo, Markov, Sea State</td><td>How the spread usually moves: its bounds, its quiet spells and its restless ones.</td><td><a href="/#forecast">Forecast</a></td></tr>
+<tr><td>Breakwater</td><td>When the Federal Reserve stepped in before, and how today compares with those days.</td><td><a href="/#forecast">Forecast</a></td></tr>
+<tr><td>Rogue Wave</td><td>How large a jump comes once in a year, in five or in ten.</td><td><a href="/#physics">Physics</a></td></tr>
+<tr><td>Microseism</td><td>Whether one jump brings the next.</td><td><a href="/#physics">Physics</a></td></tr>
+<tr><td>Merian Modes</td><td>Which rhythms the rates follow.</td><td><a href="/#physics">Physics</a></td></tr>
+<tr><td>Gyre</td><td>How many days ahead anything can be seen at all.</td><td><a href="/#physics">Physics</a></td></tr>
+<tr><td>Bathymetry</td><td>Where the spread comes to rest, and how strongly it is pulled back.</td><td><a href="/#physics">Physics</a></td></tr>
+<tr><td>Thermohaline</td><td>What borrowers outside the United States owe in dollars.</td><td><a href="/#global">Global</a></td></tr>
+<tr><td>Communique</td><td>Which phrases stood in the statements of the Federal Reserve.</td><td><a href="/#helm">What the Fed says</a></td></tr>
+</tbody></table></div>
+<p>These engines read sources whose terms do not clearly allow a public copy, so the public board leaves them out: Global Basin, Harbors, Stablecoin Moorings, Far Basin, Windfetch, Sonar, Scuttlebutt, CP Sentinel, The Estuary, Oil &times; Funding, Ballast, The Tell, the Playbook, ML Lab, The Stack, The Regatta, Sea Room, the Model Court, The Book, the Navigator, the Wrecks, the backtest, and the part of the Referee that needs share prices. Echo and the Phase Map are served by the API and have no drawing yet.</p>
+</section>
 
-<h2>A few finance words, in plain English</h2>
-<div class="wrap">
-<table>
-  <tbody>
-    <tr><td class="n">Funding / the plumbing</td><td>The day to day market where banks and funds borrow cash overnight against safe collateral. When it seizes, everything else does.</td></tr>
-    <tr><td class="n">Repo</td><td>A loan of cash overnight secured by a Treasury bond. The core pipe.</td></tr>
-    <tr><td class="n">SOFR</td><td>The main interest rate on those overnight loans. When it spikes above where the Fed wants it, cash is getting scarce.</td></tr>
-    <tr><td class="n">Reserves</td><td>The cash banks keep at the Fed. The buffer for the whole system.</td></tr>
-    <tr><td class="n">TGA</td><td>The government's checking account at the Fed. When it fills up, it pulls cash out of the banking system.</td></tr>
-    <tr><td class="n">Basis trade</td><td>A heavily leveraged bet linking the cash and futures Treasury markets. Large and fragile, so Seiche watches it.</td></tr>
-    <tr><td class="n">Basis point (bp)</td><td>One hundredth of one percent. Small moves here matter.</td></tr>
-  </tbody>
-</table>
-</div>
+<section class="gd-part" aria-labelledby="words">
+<h2 id="words">Words of the money market</h2>
+<dl class="gd-row">
+<div><dt>Seiche</dt><dd>A standing wave in a lake or a harbour. It goes on long after the wind that started it, as a jolt goes on through the money markets.</dd></div>
+<div><dt>Repo</dt><dd>A loan of cash until the next morning, with Treasury bonds as the pledge.</dd></div>
+<div><dt>SOFR</dt><dd>What the middle dollar in that market cost, published every working day by the Federal Reserve Bank of New York.</dd></div>
+<div><dt>IORB</dt><dd>The interest the Federal Reserve pays banks for the cash they leave with it. Most drawings here are read against it.</dd></div>
+<div><dt>Basis point</dt><dd>A hundredth of a percentage point.</dd></div>
+<div><dt>Squeeze</dt><dd>Our word for a night that costs at least ten basis points more than the middle one of the five before.</dd></div>
+<div><dt>Bank reserves</dt><dd>The cash banks keep at the Federal Reserve.</dd></div>
+<div><dt>The Treasury’s account</dt><dd>What the government keeps at the Federal Reserve, called the TGA. When it fills, cash leaves the banks.</dd></div>
+<div><dt>Reverse repo</dt><dd>Cash that money funds park at the Federal Reserve for a night.</dd></div>
+<div><dt>Standing repo facility</dt><dd>Where banks and dealers can borrow from the Federal Reserve overnight against Treasuries, at a set price.</dd></div>
+<div><dt>Basis trade</dt><dd>Buying Treasury bonds with borrowed cash and selling futures on them. It needs that cash again every night.</dd></div>
+<div><dt>Percentile</dt><dd>Of a hundred past days, how many stood lower.</dd></div>
+</dl>
+</section>
 
-<div class="foot">
-  Questions or something unclear? Write to <a href="mailto:desk@seiche.info">desk@seiche.info</a>.
-  The live board is at <a href="/">seiche.info</a>, and the code is open at
-  <a href="https://github.com/beepboop2025/seiche">github.com/beepboop2025/seiche</a>.
-  <br>Not investment advice.
-</div>
+<section class="gd-part" aria-labelledby="who">
+<h2 id="who">Who makes it</h2>
+<p class="x-under">Seiche is free, and its code is open. It is made by LiquiLens, one lab that watches money in three places: Seiche the plumbing, <a href="https://liquilens.in/">LiquiLens</a> the institutions, <a href="https://liquilens-undertow.com/">Undertow</a> the markets. Write to <a href="mailto:desk@seiche.info">desk@seiche.info</a> when something is unclear. This is research, not investment advice.</p>
+</section>
+</main>
 
-<script type="module" src="/research-ui/context.js"></script><footer class="company-footer"><!-- COMPANY-LINE:START --><p class="company-line">Seiche · LIQUILENS PRIVATE LIMITED · CIN U62011RJ2026PTC116792 · Jaipur, Rajasthan, India · <a href="mailto:mrinal@liquilens.in">mrinal@liquilens.in</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p><!-- COMPANY-LINE:END --></footer>
+<script type="module" src="/research-ui/context.js"></script><footer class="company-footer"><!-- COMPANY-LINE:START --><p class="company-line">Free on Telegram: <a href="https://t.me/USFundingStress">US dollar funding, a card a day and every change of state</a> · On X: <a href="https://x.com/undertow_seiche">@undertow_seiche</a> · <a href="https://liquilens.in/telegram/">All our accounts</a></p><p class="company-line">Seiche · LIQUILENS PRIVATE LIMITED · CIN U62011RJ2026PTC116792 · Jaipur, Rajasthan, India · <a href="mailto:mrinal@liquilens.in">mrinal@liquilens.in</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p><!-- COMPANY-LINE:END --></footer>
 </body>
 </html>

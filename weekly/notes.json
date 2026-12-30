@@ -665,6 +665,227 @@
    "headline": "Interest on reserve balances up 25 basis points to 4.15% in the week to 2026-12-11",
    "prev_sha256": "e932b104fbf001411e43b5b65b1ba5d475ad077b105f474e27732d6f9691ac06",
    "sha256": "5bbb92b2ec3f6e8ee7de8f2e88a5f24c6d9ce93a0cef84ac862f918f31f23031"
+  },
+  {
+   "issue": "2026-12-28",
+   "window": {
+    "start": "2026-12-21",
+    "end": "2026-12-25"
+   },
+   "published_at": "2026-12-30T15:15:55+00:00",
+   "facts": [
+    {
+     "series": "sofr",
+     "label": "SOFR",
+     "unit": "pct",
+     "dp": 2,
+     "source": "nyfed_original",
+     "start": {
+      "date": "2026-12-18",
+      "value": 4.18
+     },
+     "end": {
+      "date": "2026-12-24",
+      "value": 4.22
+     },
+     "kind": "changed"
+    },
+    {
+     "series": "effr",
+     "label": "EFFR",
+     "unit": "pct",
+     "dp": 2,
+     "source": "nyfed_original",
+     "start": {
+      "date": "2026-12-18",
+      "value": 4.14
+     },
+     "end": {
+      "date": "2026-12-24",
+      "value": 4.14
+     },
+     "kind": "unchanged"
+    },
+    {
+     "series": "iorb",
+     "label": "Interest on reserve balances",
+     "unit": "pct",
+     "dp": 2,
+     "source": "fed_prates",
+     "start": {
+      "date": "2026-12-20",
+      "value": 4.15
+     },
+     "end": {
+      "date": "2026-12-25",
+      "value": 4.15
+     },
+     "kind": "unchanged"
+    },
+    {
+     "series": "bill_4w",
+     "label": "Four-week Treasury bill",
+     "unit": "pct",
+     "dp": 2,
+     "source": "fed_h15",
+     "start": {
+      "date": "2026-12-18",
+      "value": 4.13
+     },
+     "end": {
+      "date": "2026-12-24",
+      "value": 4.16
+     },
+     "kind": "changed"
+    },
+    {
+     "series": "bill_3m",
+     "label": "Three-month Treasury bill",
+     "unit": "pct",
+     "dp": 2,
+     "source": "fed_h15",
+     "start": {
+      "date": "2026-12-18",
+      "value": 4.3
+     },
+     "end": {
+      "date": "2026-12-24",
+      "value": 4.34
+     },
+     "kind": "changed"
+    },
+    {
+     "series": "reserves",
+     "label": "Reserve balances",
+     "unit": "usd_b",
+     "dp": 1,
+     "source": "fed_h41",
+     "start": {
+      "date": "2026-12-16",
+      "value": 2995.71
+     },
+     "end": {
+      "date": "2026-12-23",
+      "value": 2950.37
+     },
+     "kind": "changed"
+    },
+    {
+     "series": "tga",
+     "label": "Treasury General Account",
+     "unit": "usd_b",
+     "dp": 1,
+     "source": "tga",
+     "start": {
+      "date": "2026-12-18",
+      "value": 902.93
+     },
+     "end": {
+      "date": "2026-12-24",
+      "value": 872.52
+     },
+     "kind": "changed"
+    },
+    {
+     "series": "on_rrp",
+     "label": "ON RRP take-up",
+     "unit": "usd_b",
+     "dp": 2,
+     "source": "nyfed_original",
+     "start": {
+      "date": "2026-12-18",
+      "value": 0.47
+     },
+     "end": {
+      "date": "2026-12-24",
+      "value": 0.85
+     },
+     "kind": "changed"
+    },
+    {
+     "series": "srf",
+     "label": "Standing Repo Facility accepted",
+     "unit": "usd_b",
+     "dp": 2,
+     "source": "nyfed_srf",
+     "start": {
+      "date": "2026-12-18",
+      "value": 1.0
+     },
+     "end": {
+      "date": "2026-12-24",
+      "value": 0.0
+     },
+     "kind": "changed"
+    },
+    {
+     "series": "discount_window",
+     "label": "Discount window lending",
+     "unit": "usd_b",
+     "dp": 1,
+     "source": "fed_h41",
+     "start": {
+      "date": "2026-12-16",
+      "value": 8.92
+     },
+     "end": {
+      "date": "2026-12-23",
+      "value": 10.25
+     },
+     "kind": "changed"
+    }
+   ],
+   "forms": {
+    "sofr": 1,
+    "bill_4w": 0,
+    "bill_3m": 1,
+    "reserves": 0,
+    "tga": 2,
+    "on_rrp": 0,
+    "srf": 1,
+    "discount_window": 0
+   },
+   "sources": [
+    {
+     "key": "fed_h15",
+     "publisher": "Board of Governors of the Federal Reserve System",
+     "attribution": "Source: Board of Governors of the Federal Reserve System (US).",
+     "terms_url": "https://www.federalreserve.gov/disclaimer.htm"
+    },
+    {
+     "key": "fed_h41",
+     "publisher": "Board of Governors of the Federal Reserve System",
+     "attribution": "Source: Board of Governors of the Federal Reserve System (US).",
+     "terms_url": "https://www.federalreserve.gov/disclaimer.htm"
+    },
+    {
+     "key": "fed_prates",
+     "publisher": "Board of Governors of the Federal Reserve System",
+     "attribution": "Source: Board of Governors of the Federal Reserve System (US).",
+     "terms_url": "https://www.federalreserve.gov/disclaimer.htm"
+    },
+    {
+     "key": "nyfed_original",
+     "publisher": "Federal Reserve Bank of New York",
+     "attribution": "Content from the New York Fed subject to the Terms of Use at newyorkfed.org.",
+     "terms_url": "https://www.newyorkfed.org/privacy/termsofuse"
+    },
+    {
+     "key": "nyfed_srf",
+     "publisher": "Federal Reserve Bank of New York",
+     "attribution": "Content from the New York Fed subject to the Terms of Use at newyorkfed.org.",
+     "terms_url": "https://www.newyorkfed.org/privacy/termsofuse"
+    },
+    {
+     "key": "tga",
+     "publisher": "U.S. Department of the Treasury",
+     "attribution": "Source: U.S. Department of the Treasury.",
+     "terms_url": "https://www.copyright.gov/title17/92chap1.html"
+    }
+   ],
+   "headline": "SOFR up 4 basis points to 4.22% in the week to 2026-12-25",
+   "prev_sha256": "5bbb92b2ec3f6e8ee7de8f2e88a5f24c6d9ce93a0cef84ac862f918f31f23031",
+   "sha256": "9a6488cf5e35829488688cb988878570526f285c133e3a69b5bfaa613eb37891"
   }
  ]
 }

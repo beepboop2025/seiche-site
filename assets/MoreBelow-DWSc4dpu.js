@@ -1,0 +1,1 @@
+import{u as n,r as a,j as r}from"./index-BAv2rKQk.js";function l(){const{depth:s,setDepth:o}=n(),e=a.useRef(null);return r.jsx("div",{className:"bd-more",ref:e,tabIndex:-1,children:s==="glance"&&r.jsx("button",{type:"button",className:"bd-down",onClick:()=>{var t;o("desk"),(t=e.current)==null||t.focus({preventScroll:!0})},children:"Show the whole page"})})}export{l as M};
